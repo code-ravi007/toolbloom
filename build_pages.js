@@ -21,6 +21,8 @@ function make(id,title,desc,ld){
   rep(/<meta name="description" content="[^"]*">/,'<meta name="description" content="'+esc(desc)+'">');
   rep(/<link rel="canonical" href="[^"]*">/,'<link rel="canonical" href="'+url+'">');
   rep(/<link rel="icon" href="favicon.svg"/,'<link rel="icon" href="../favicon.svg"');
+  rep(/<link rel="manifest" href="manifest.webmanifest">/,'<link rel="manifest" href="../manifest.webmanifest">');
+  rep(/<link rel="apple-touch-icon" href="icon-192.png">/,'<link rel="apple-touch-icon" href="../icon-192.png">');
   rep(/<meta property="og:title" content="[^"]*">/,'<meta property="og:title" content="'+esc(title)+' | Toolbloom">');
   rep(/<meta property="og:description" content="[^"]*">/,'<meta property="og:description" content="'+esc(desc)+'">');
   rep(/<meta property="og:url" content="[^"]*">/,'<meta property="og:url" content="'+url+'">');
