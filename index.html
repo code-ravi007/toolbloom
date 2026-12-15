@@ -3,8 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free Online Photo Tools: Photo Editor, Collage, Resize, Compress</title>
-<meta name="claude:search" content="A free online photo editor and toolkit with crop, filters, adjustments, collage maker, resizer, grid splitter, quote cards, compressor and color palette picker. The splitter cuts one picture into seamless Instagram swipe carousel slides (up to 20 slides, 1:1, 3:4 or 4:5) or into profile grid tiles like 3x1, 3x2, 3x3 and 3x4. Upload an image, pick a grid, preview the swipe, then download every slice or a ZIP. The collage maker places several photos into ready-made layouts with colors, borders, rounded corners and a handle text. Runs entirely in the browser with no login and no watermark. Also known as photo splitter, carousel maker or collage maker.">
+<title>Toolbloom: Free Online Photo Editor, Carousel Maker and Social Media Tools</title>
+<meta name="description" content="Free online photo and social media tools: photo editor, seamless carousel maker, collage maker, background remover, reel maker, poster designer, resize, compress and more. No sign-up, no watermark, runs in your browser.">
+<meta name="theme-color" content="#7c3aed">
+<link rel="canonical" href="https://code-ravi007.github.io/toolbloom/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Toolbloom">
+<meta property="og:title" content="Toolbloom: Free Online Photo and Social Media Tools">
+<meta property="og:description" content="Edit photos, make seamless Instagram carousels, collages, reels and posters. Free, no sign-up, no watermark, private in your browser.">
+<meta property="og:url" content="https://code-ravi007.github.io/toolbloom/"><meta property="og:image" content="https://code-ravi007.github.io/toolbloom/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Toolbloom: Free Online Photo and Social Media Tools"><meta name="twitter:image" content="https://code-ravi007.github.io/toolbloom/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Toolbloom","url":"https://code-ravi007.github.io/toolbloom/","description":"Free online photo and social media tools that run in your browser."}</script>
 <style>
 :root{
   --bg:#f6f6f8;--card:#fff;--ink:#16161d;--mute:#6b6b78;--line:#e4e4ea;
@@ -152,6 +161,12 @@ a.tcard:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(80,40,160,.
 .thead h1{font-size:clamp(1.5rem,3.5vw,2rem);letter-spacing:-.02em;margin:0 0 6px}
 .thead p{margin:0;color:var(--mute);max-width:700px}
 .more{margin-top:48px}.more h2{font-size:1.1rem;margin:0 0 14px}
+.band{margin-top:56px}.band h2{font-size:1.3rem;letter-spacing:-.01em;margin:0 0 16px}
+.whys,.hws{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.why,.hw{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}.why span{font-size:1.5rem}.why b,.hw b{display:block;margin:6px 0 4px}.why p,.hw p{margin:0;color:var(--mute);font-size:.9rem;line-height:1.5}.hw i{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;font-style:normal;font-weight:700}
+.faq{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 16px;margin-bottom:8px}.faq summary{cursor:pointer;font-weight:600;padding:14px 0;list-style:none}.faq summary::after{content:'+';float:right;color:var(--mute)}.faq[open] summary::after{content:'–'}.faq p{margin:0 0 14px;color:var(--mute);line-height:1.6}
+.doc{max-width:760px;margin:0 auto;padding-bottom:20px}.doc h1{font-size:clamp(1.7rem,4vw,2.3rem);letter-spacing:-.02em;margin:4px 0 14px}.doc h2{font-size:1.15rem;margin:26px 0 8px}.doc p,.doc li{line-height:1.7;color:var(--ink)}.doc li{margin-bottom:6px}.doc a{color:var(--acc);font-weight:600}.doc .upd{color:var(--mute);font-size:.88rem}.ctabox{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.ctabox .btn{text-decoration:none;color:#fff}.ctabox .btn.ghost{color:var(--ink);padding:11px 18px;font-size:1rem}
+.band a{color:var(--acc);font-weight:600}.foot2{text-align:left;background:var(--card);border-top:1px solid var(--line);margin-top:64px;padding:38px 20px 22px}.fgrid{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:2fr 1.3fr 1fr 1fr;gap:28px}.fgrid h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:0 0 10px}.fgrid p{color:var(--mute);font-size:.88rem;line-height:1.55;max-width:320px}.fl{display:flex;flex-direction:column;gap:7px}.fl a,.fbot a{color:var(--ink);text-decoration:none;font-size:.9rem}.fl a:hover,.fbot a:hover{color:var(--acc)}.fbot{max-width:1160px;margin:28px auto 0;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--mute);font-size:.84rem}.fbot a{color:var(--acc)}
+@media(max-width:700px){.fgrid{grid-template-columns:1fr 1fr}}
 .foot{max-width:1160px;margin:56px auto 0;padding:26px 20px 40px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--mute);font-size:.86rem}
 .foot a{color:var(--acc);text-decoration:none;font-weight:600}
 .card{border-radius:var(--r);padding:20px}
@@ -184,11 +199,16 @@ a.tcard:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(80,40,160,.
     <h1>Free online tools for your <span class="grad">photos and posts</span></h1>
     <p>Edit, resize, collage, split and compress images right in your browser. No sign-up, no watermark, and nothing is uploaded.</p>
     <div class="search"><input type="search" id="tsearch" placeholder="Search tools, e.g. crop, resize, collage" aria-label="Search tools"></div>
-    <div class="trust"><span>✓ 100% free</span><span>✓ Private, runs on your device</span><span>✓ No watermark</span></div>
+    <div class="trust"><span>✓ 100% free</span><span>✓ No sign-up</span><span>✓ Private, runs on your device</span><span>✓ No watermark</span></div>
   </div>
+  <section class="cat" id="pop"><h2>Most popular</h2><p class="sub">Start here. These are the tools people use most.</p><div class="cards" id="popular"></div></section>
   <div id="cats"></div>
+  <section class="band"><h2>Why Toolbloom</h2><div class="whys" id="whyBox"></div></section>
+  <section class="band"><h2>How it works</h2><div class="hws" id="howBox"></div></section>
+  <section class="band" id="home-faq"><h2>Questions, answered</h2><div id="faqBox"></div><p style="margin-top:14px"><a href="#faq">See all questions</a></p></section>
   <p class="none hidden" id="tnone">No tool matches that search yet.</p>
 </section>
+<section id="pageView" class="hidden"><article class="doc"><div class="crumb"><a href="#home">Home</a><span>›</span><b id="pgTitle2">Info</b></div><h1 id="pgTitle"></h1><div id="pgBody"></div></article></section>
 <section id="toolView" class="hidden">
   <div class="crumb"><a href="#home">Home</a><span>›</span><b id="toolName"></b></div>
   <div class="thead"><h1 id="toolH1"></h1><p id="toolLead"></p><div class="how" id="toolHow"></div></div>
@@ -843,7 +863,12 @@ link in bio</textarea><div class="lbl">Followers</div><input class="txt" id="fdI
   </div>
   <section class="more"><h2>More free tools</h2><div class="cards" id="moreCards"></div></section>
 </section>
-<footer class="foot"><div><b>Toolbloom</b> · Free tools that run in your browser. Your files never leave your device. Sample photos: <a href="https://picsum.photos" target="_blank" rel="noopener">Picsum</a> (Unsplash License, free to use).</div><div><a href="#home">All tools</a></div></footer>
+<footer class="foot2"><div class="fgrid">
+<div><a class="logo" href="#home"><span class="mark">✿</span>Toolbloom</a><p>Free online photo and social media tools. No sign-up, no watermark. Your files never leave your device.</p></div>
+<div><h3>Tools</h3><div class="fl" id="footTools"></div></div>
+<div><h3>Company</h3><div class="fl"><a href="#about">About</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a href="https://github.com/code-ravi007/toolbloom" target="_blank" rel="noopener">GitHub</a></div></div>
+<div><h3>Legal</h3><div class="fl"><a href="#privacy">Privacy Policy</a><a href="#terms">Terms of Use</a><a href="#cookies">Cookies &amp; tracking</a></div></div>
+</div><div class="fbot"><span>© <span id="yr"></span> Toolbloom. Made for creators.</span><span>Sample photos: <a href="https://picsum.photos" target="_blank" rel="noopener">Picsum</a> (Unsplash License).</span></div></footer>
 </div>
 <div id="toast"></div>
 
@@ -1075,8 +1100,10 @@ $('tsearch').oninput=function(){
 };
 function route(){
   var h=(location.hash||'#home').slice(1),t=TOOLS.filter(function(x){return x.id===h&&x.panel})[0];
+  $('pageView').classList.add('hidden');
+  if(PAGES[h]){showPage(h);return}
   if(!t){
-    $('toolView').classList.add('hidden');$('home').classList.remove('hidden');document.title='Toolbloom: Free Online Photo and Image Tools';
+    $('toolView').classList.add('hidden');$('home').classList.remove('hidden');document.title='Toolbloom: Free Online Photo Editor, Carousel Maker and Social Media Tools';
     var el=h.indexOf('cat-')===0?$(h):null;if(el)el.scrollIntoView({behavior:'smooth',block:'start'});else window.scrollTo(0,0);
     [].forEach.call($('tnav').children,function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+h)});return;
   }
@@ -2452,6 +2479,41 @@ function smpFile(c,i){return toBlob(c,'image/jpeg',.9).then(function(b){return n
   card.insertBefore(bar,steps[0]);card.classList.add('tabbed');sel(0);
   L.parentNode.dataset.tabs=[].map.call(bar.children,function(b){return b.textContent.replace(/^\d+\.\s*/,'')}).join('|');
 });
+
+
+/* ===== Company pages, FAQ, home sections ===== */
+var UPD='December 15, 2026',REPO='https://github.com/code-ravi007/toolbloom';
+var FAQS=[
+ ['Is Toolbloom really free?','Yes. Every tool is free, with no trial, no credits and no watermark on your downloads. There is nothing to sign up for.'],
+ ['Do you upload my photos?','No. Your photos are opened and edited inside your own browser, on your own device. They are never sent to our servers, because Toolbloom has no upload server at all.'],
+ ['Do I need an account or an app?','No account and no app. Open the site on your phone or computer and start. You can also add it to your home screen from your browser menu.'],
+ ['Which browsers and devices work?','Any recent version of Chrome, Edge, Safari or Firefox on phone, tablet or desktop. Reel maker video export works best in Chrome and Edge.'],
+ ['Why is the picture quality so high?','Downloads are created at full export size (for example 1080 × 1350 for an Instagram post) in your browser. We do not shrink or compress them unless you choose a quality setting.'],
+ ['What are the sample photos?','They come from Picsum, which serves photos under the Unsplash License. They are free to use, but they are only there so you can try the tools. Use your own photos for your posts.'],
+ ['Can I use what I make for my business?','Yes. What you create is yours. You are responsible for having the right to use the photos, music and text you add.'],
+ ['How do I ask for a new tool or report a bug?','Open an issue on our GitHub page. Tell us what you wanted to do and which device you used. We read every request.']
+];
+var PAGES={
+ about:['About Toolbloom','<p>Toolbloom is a growing set of free tools for photos and social media posts. We built it because most online editors hide their useful features behind a sign-up, a paywall or a watermark.</p><h2>What we believe</h2><ul><li><b>Free means free.</b> No trial, no credits, no watermark.</li><li><b>Private by design.</b> Everything runs in your browser. Your photos never leave your device.</li><li><b>Simple first.</b> Every tool is a few steps: add, adjust, download.</li><li><b>Made for creators.</b> Carousels, collages, stories, thumbnails, profile pictures, reels and more, in the sizes each platform needs.</li></ul><h2>How it works</h2><p>Toolbloom is a static website. There is no account system and no image server. The tools are written in plain JavaScript and use your browser’s canvas to edit images. When you press download, the file is created on your device.</p><h2>Open source</h2><p>The site is public on <a href="'+REPO+'" target="_blank" rel="noopener">GitHub</a>. You can read the code, report a problem or suggest a tool there.</p>'],
+ privacy:['Privacy Policy','<p class="upd">Last updated: '+UPD+'</p><p>Short version: Toolbloom does not collect your photos, your personal details or your usage. This page explains the details.</p><h2>Your images and files</h2><p>Images you open in a tool are processed locally in your browser. They are not uploaded, stored or shared by Toolbloom. When you close or reload the page they are gone.</p><h2>Information we collect</h2><p>We do not run accounts, forms, analytics, advertising or tracking scripts, and we do not set cookies. We do not know who uses the site.</p><h2>Third parties</h2><ul><li><b>Hosting.</b> The site is served by GitHub Pages. GitHub may keep standard server logs such as IP address and browser type under its own privacy statement.</li><li><b>Sample photos.</b> When you use sample photos, your browser requests them from picsum.photos, which can see your IP address and the request, like any website image.</li><li><b>QR code tool.</b> The QR code maker loads a small open-source library from cdnjs.cloudflare.com the first time you open it. The text you type for the QR code stays in your browser.</li><li><b>Links.</b> If you follow a link to another site, that site’s policy applies.</li></ul><h2>Children</h2><p>Toolbloom does not knowingly collect information from anyone, including children.</p><h2>Changes</h2><p>If this policy changes, we will update the date above.</p><h2>Contact</h2><p>Questions? Open an issue on <a href="'+REPO+'/issues" target="_blank" rel="noopener">GitHub</a>.</p>'],
+ terms:['Terms of Use','<p class="upd">Last updated: '+UPD+'</p><p>By using Toolbloom you agree to these terms. If you do not agree, please do not use the site.</p><h2>Using the tools</h2><p>You may use Toolbloom for personal and commercial work. Please do not use it to break the law, to infringe other people’s rights, or to create harmful, deceptive or abusive content.</p><h2>Your content</h2><p>You keep all rights to the images and text you use. Because processing happens on your device, we never receive your content. You are responsible for having the right to use anything you add, including photos, fonts, music and logos.</p><h2>Sample content</h2><p>Sample photos are provided by Picsum under the Unsplash License and are offered only to let you try the tools.</p><h2>No warranty</h2><p>The tools are provided “as is” and “as available”, without any warranty. Results can vary between browsers and devices. Please keep a copy of your original files.</p><h2>Limitation of liability</h2><p>To the fullest extent allowed by law, Toolbloom and its contributors are not liable for any loss or damage arising from your use of the site.</p><h2>Changes and availability</h2><p>We may change, add or remove tools at any time and may update these terms. Continued use means you accept the updated terms.</p><h2>Contact</h2><p>Open an issue on <a href="'+REPO+'/issues" target="_blank" rel="noopener">GitHub</a>.</p>'],
+ cookies:['Cookies and tracking','<p class="upd">Last updated: '+UPD+'</p><p><b>Toolbloom does not use cookies, advertising or analytics.</b> That is why you do not see a cookie banner.</p><h2>What is stored on your device</h2><p>Nothing is saved after you leave the page. Your edits live in memory and disappear when you close or reload the tab. We do not use local storage, session storage or cookies.</p><h2>Requests to other sites</h2><p>Sample photos load from picsum.photos, and the QR code tool loads a library from cdnjs.cloudflare.com. These sites receive a normal web request. See the <a href="#privacy">Privacy Policy</a> for details.</p>'],
+ contact:['Contact us','<p>We keep Toolbloom simple, and that includes support. The fastest way to reach us is on GitHub.</p><div class="ctabox"><a class="btn" href="'+REPO+'/issues/new" target="_blank" rel="noopener">Request a tool or report a bug</a><a class="btn ghost" href="'+REPO+'" target="_blank" rel="noopener">View the project</a></div><h2>Helpful details to include</h2><ul><li>The tool you were using</li><li>Your device and browser (for example iPhone Safari or Windows Chrome)</li><li>What you expected and what happened instead</li></ul><p>Please do not share private photos in public issues.</p>'],
+ faq:['Frequently asked questions','FAQ']
+};
+function faqHtml(){return FAQS.map(function(q){return '<details class="faq"><summary>'+esc(q[0])+'</summary><p>'+esc(q[1])+'</p></details>'}).join('')}
+(function(){
+  PAGES.faq[1]=faqHtml()+'<p style="margin-top:18px">Still stuck? <a href="#contact">Contact us</a>.</p>';
+  var pops=['photo-editor','seamless-carousel','collage-maker','background-remover','reel-maker','poster-maker'],pb=$('popular');
+  pops.forEach(function(id){var t=TOOLS.filter(function(x){return x.id===id})[0];if(t)pb.appendChild(tCard(t))});
+  $('whyBox').innerHTML=[['🔒','Private by design','Your photos never leave your device. There is no upload and no account.'],['🆓','Free, no catch','No watermark, no trial, no credits. Download in full quality.'],['⚡','Fast and simple','Open a tool, add a photo, download. Works on phone and desktop.'],['🎯','Made for social','Exact sizes for posts, stories, reels, covers and carousels.']].map(function(w){return '<div class="why"><span>'+w[0]+'</span><b>'+w[1]+'</b><p>'+w[2]+'</p></div>'}).join('');
+  $('howBox').innerHTML=[['1','Pick a tool','Search or browse photo, social and utility tools.'],['2','Add your photo','Upload your own or try a free sample photo.'],['3','Download','Get the finished file or a ZIP, no sign-up needed.']].map(function(w){return '<div class="hw"><i>'+w[0]+'</i><b>'+w[1]+'</b><p>'+w[2]+'</p></div>'}).join('');
+  $('faqBox').innerHTML=faqHtml();
+  var tl=$('footTools');['photo-editor','seamless-carousel','collage-maker','background-remover','reel-maker','poster-maker','grid-splitter','compress-convert'].forEach(function(id){var t=TOOLS.filter(function(x){return x.id===id})[0];if(!t)return;var a=document.createElement('a');a.href='#'+t.id;a.textContent=t.title;tl.appendChild(a)});
+  $('yr').textContent=new Date().getFullYear();
+})();
+function showPage(h){var p=PAGES[h];$('home').classList.add('hidden');$('toolView').classList.add('hidden');$('pageView').classList.remove('hidden');
+  $('pgTitle').textContent=p[0];$('pgTitle2').textContent=p[0];$('pgBody').innerHTML=p[1];document.title=p[0]+' | Toolbloom';window.scrollTo(0,0);[].forEach.call($('tnav').children,function(a){a.classList.remove('on')})}
 
 route();
 window.__t={DS:DS,FD:FD,DF:DF,SC:SC};
