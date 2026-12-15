@@ -102,16 +102,82 @@ textarea.txt{resize:vertical}
 .dt{pointer-events:none}
 .srcwrap canvas{max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}
 .layout>*{min-width:0}
+
+/* ---- site redesign ---- */
+:root{--r:16px;--bg:#f7f7fb}
+@media (prefers-color-scheme:dark){:root{--bg:#0e0e13}}
+body{background:var(--bg);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1160px;padding:0 20px 40px}
+.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.tb{max-width:1160px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:20px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1.15rem;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+.mark{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;font-size:1rem}
+.tnav{display:flex;gap:4px;flex:1}
+.tnav a{color:var(--mute);text-decoration:none;font-weight:600;font-size:.9rem;padding:6px 12px;border-radius:8px}
+.tnav a:hover,.tnav a.on{background:var(--accsoft);color:var(--acc)}
+.pill{font-size:.78rem;font-weight:700;color:var(--acc);background:var(--accsoft);padding:5px 12px;border-radius:99px;white-space:nowrap;margin-left:auto}
+.hero{text-align:center;padding:56px 0 36px}
+.hero h1{font-size:clamp(1.9rem,5vw,3rem);line-height:1.1;letter-spacing:-.03em;margin:0 auto 14px;max-width:760px}
+.grad{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mute);font-size:1.08rem;max-width:620px;margin:0 auto 24px}
+.search{max-width:520px;margin:0 auto}
+.search input{width:100%;padding:14px 18px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:1rem;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.search input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 4px var(--accsoft)}
+.trust{display:flex;gap:8px 22px;justify-content:center;flex-wrap:wrap;color:var(--mute);font-size:.88rem;margin-top:18px}
+.cat{margin-top:34px}
+.cat h2{font-size:1.15rem;margin:0 0 4px;letter-spacing:-.01em}
+.cat .sub{color:var(--mute);font-size:.9rem;margin:0 0 14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.tcard{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;text-decoration:none;color:var(--ink);transition:transform .15s,box-shadow .15s,border-color .15s;position:relative}
+a.tcard:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(80,40,160,.12);border-color:var(--acc)}
+.tcard b{font-size:1.02rem}
+.tcard .d{color:var(--mute);font-size:.88rem;line-height:1.45}
+.tcard em{position:absolute;top:14px;right:14px;font-style:normal;font-size:.7rem;font-weight:700;background:var(--line);color:var(--mute);padding:2px 8px;border-radius:99px}
+.tcard.soon{opacity:.6}
+.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:1.4rem;margin-bottom:6px}
+.c-photo{background:linear-gradient(135deg,#ede4ff,#ddd0ff)}.c-social{background:linear-gradient(135deg,#ffe3ef,#ffd0e2)}.c-utility{background:linear-gradient(135deg,#dff4ff,#cbeaff)}
+.none{text-align:center;color:var(--mute);margin-top:40px}
+.crumb{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:.88rem;padding:22px 0 6px}
+.crumb a{color:var(--mute);text-decoration:none}.crumb a:hover{color:var(--acc)}
+.thead{margin-bottom:18px}
+.thead h1{font-size:clamp(1.5rem,3.5vw,2rem);letter-spacing:-.02em;margin:0 0 6px}
+.thead p{margin:0;color:var(--mute);max-width:700px}
+.more{margin-top:48px}.more h2{font-size:1.1rem;margin:0 0 14px}
+.foot{max-width:1160px;margin:56px auto 0;padding:26px 20px 40px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--mute);font-size:.86rem}
+.foot a{color:var(--acc);text-decoration:none;font-weight:600}
+.card{border-radius:var(--r);padding:20px}
+.layout{gap:20px;grid-template-columns:minmax(0,360px) minmax(0,1fr)}
+.card h2{letter-spacing:.06em}
+.chip{padding:7px 13px;font-size:.9rem}
+@media(max-width:820px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .layout>div:last-child{order:-1}
+  .tnav{display:none}
+  .hero{padding:36px 0 22px}
+  .tb{padding:10px 16px}.wrap{padding:0 16px 32px}
+}
 </style>
 </head>
 <body>
+<header class="topbar"><div class="tb">
+  <a class="logo" href="#home"><span class="mark">✿</span>Toolbloom</a>
+  <nav class="tnav" id="tnav"></nav>
+  <span class="pill">Free · No login</span>
+</div></header>
 <div class="wrap">
-  <header>
-    <h1>Free Online Photo Tools</h1>
-    <p>Edit, crop, resize, collage, split and compress your photos. Free, no login, no watermark.</p>
-    <div class="badges"><span class="badge">100% in your browser</span><span class="badge">Nothing is uploaded</span><span class="badge">No watermark</span></div>
-  </header>
-  <nav class="tabs" id="tabs"><button class="tab on" data-tab="edit">Photo editor</button><button class="tab" data-tab="collage">Collage maker</button><button class="tab" data-tab="split">Grid splitter</button><button class="tab" data-tab="resize">Resize</button><button class="tab" data-tab="quote">Quote card</button><button class="tab" data-tab="comp">Compress &amp; convert</button><button class="tab" data-tab="pal">Color palette</button></nav>
+<section id="home">
+  <div class="hero">
+    <h1>Free online tools for your <span class="grad">photos and posts</span></h1>
+    <p>Edit, resize, collage, split and compress images right in your browser. No sign-up, no watermark, and nothing is uploaded.</p>
+    <div class="search"><input type="search" id="tsearch" placeholder="Search tools, e.g. crop, resize, collage" aria-label="Search tools"></div>
+    <div class="trust"><span>✓ 100% free</span><span>✓ Private, runs on your device</span><span>✓ No watermark</span></div>
+  </div>
+  <div id="cats"></div>
+  <p class="none hidden" id="tnone">No tool matches that search yet.</p>
+</section>
+<section id="toolView" class="hidden">
+  <div class="crumb"><a href="#home">Home</a><span>›</span><b id="toolName"></b></div>
+  <div class="thead"><h1 id="toolH1"></h1><p id="toolLead"></p></div>
 
   <div class="layout hidden" id="splitTab">
     <div class="card" id="controls">
@@ -450,7 +516,9 @@ textarea.txt{resize:vertical}
     </div>
    </div>
   </div>
-  <footer>Your images never leave this page.</footer>
+  <section class="more"><h2>More free tools</h2><div class="cards" id="moreCards"></div></section>
+</section>
+<footer class="foot"><div><b>Toolbloom</b> · Free tools that run in your browser. Your files never leave your device.</div><div><a href="#home">All tools</a></div></footer>
 </div>
 <div id="toast"></div>
 
@@ -637,13 +705,56 @@ var dr=$('drop');
 ['dragleave','drop'].forEach(function(t){dr.addEventListener(t,function(e){e.preventDefault();dr.classList.remove('over')})});
 dr.addEventListener('drop',function(e){loadFile(e.dataTransfer.files[0])});
 window.addEventListener('resize',function(){if(!$('collageTab').classList.contains('hidden'))cRender();if(S.img&&!$('splitTab').classList.contains('hidden')){S.L=layout();drawSource();updDots()}});
-/* ===== Tabs ===== */
-var PANELS={split:'splitTab',collage:'collageTab',resize:'resizeTab',edit:'editTab',quote:'quoteTab',comp:'compTab',pal:'palTab'};
-$('tabs').onclick=function(e){var b=e.target.closest('[data-tab]');if(!b)return;
-  [].forEach.call(this.children,function(x){x.classList.toggle('on',x===b)});
-  Object.keys(PANELS).forEach(function(k){$(PANELS[k]).classList.toggle('hidden',k!==b.dataset.tab)});
-  if(b.dataset.tab==='collage')cRender();else if(b.dataset.tab==='split'&&S.img)render();else if(b.dataset.tab==='quote')qPaint();
+/* ===== Site routing and home ===== */
+var CATS=[['photo','Photo editing','Fix, enhance and style a single photo.'],['social','Social media','Make posts, carousels and covers that fit every platform.'],['utility','Utilities','Small helpers for everyday image jobs.']];
+var TOOLS=[
+ {id:'photo-editor',panel:'editTab',cat:'photo',icon:'🖼️',title:'Photo editor',desc:'Crop, filters, auto enhance, sliders, borders, rounded corners and text.',h1:'Free online photo editor',lead:'Crop, enhance and style your photo. Everything runs in your browser, nothing is uploaded.'},
+ {id:'collage-maker',panel:'collageTab',cat:'social',icon:'🧩',title:'Collage maker',desc:'Ready-made layouts, swipe carousels, colors, borders and a handle text.',h1:'Free collage and layout maker',lead:'Drop in several photos, pick a layout and export posts, stories or a seamless swipe carousel.'},
+ {id:'grid-splitter',panel:'splitTab',cat:'social',icon:'🔳',title:'Grid splitter',desc:'Cut one image into up to 20 carousel slides or profile grid tiles.',h1:'Free Instagram grid and carousel splitter',lead:'Split one image into seamless swipe slides or profile grid tiles, with a live preview.'},
+ {id:'resize-image',panel:'resizeTab',cat:'social',icon:'📐',title:'Resize for social',desc:'One click sizes for Instagram, Facebook, X, LinkedIn, YouTube and more.',h1:'Free image resizer for every platform',lead:'Choose one or many sizes and download them together as a ZIP.'},
+ {id:'quote-card',panel:'quoteTab',cat:'social',icon:'💬',title:'Quote card maker',desc:'Turn a quote into a shareable post on a gradient, color or photo.',h1:'Free quote card maker',lead:'Type your text, pick a background and export for post, story or wide formats.'},
+ {id:'compress-convert',panel:'compTab',cat:'utility',icon:'🗜️',title:'Compress & convert',desc:'Shrink images and convert between JPG, PNG and WebP in bulk.',h1:'Free image compressor and converter',lead:'Reduce file size, change format and limit width for many images at once.'},
+ {id:'color-palette',panel:'palTab',cat:'utility',icon:'🎨',title:'Color palette picker',desc:'Pull the main colors from a photo and copy HEX codes.',h1:'Free color palette from image',lead:'Extract a palette from any image or tap the picture to pick exact colors.'},
+ {id:'bg-remover',cat:'photo',icon:'✂️',title:'Background remover',desc:'Cut out the subject of a photo automatically.',soon:1},
+ {id:'watermark',cat:'photo',icon:'💧',title:'Logo and watermark',desc:'Stamp your logo or name on many photos at once.',soon:1},
+ {id:'poster-maker',cat:'social',icon:'📣',title:'Poster maker',desc:'Text and shapes on a canvas for flyers and announcements.',soon:1},
+ {id:'story-templates',cat:'social',icon:'📱',title:'Story templates',desc:'Ready-made story layouts you fill with your photos.',soon:1},
+ {id:'qr-code',cat:'utility',icon:'🔲',title:'QR code maker',desc:'Create a QR code for a link, with your colors.',soon:1},
+ {id:'image-to-pdf',cat:'utility',icon:'📄',title:'Images to PDF',desc:'Combine photos into one PDF file.',soon:1}
+];
+var PANELS={};TOOLS.forEach(function(t){if(t.panel)PANELS[t.id]=t.panel});
+function tCard(t){var a=document.createElement(t.soon?'div':'a');a.className='tcard'+(t.soon?' soon':'');if(!t.soon)a.href='#'+t.id;
+  a.innerHTML='<span class="ico c-'+t.cat+'">'+t.icon+'</span><b>'+esc(t.title)+'</b><span class="d">'+esc(t.desc)+'</span>'+(t.soon?'<em>Coming soon</em>':'');a.dataset.s=(t.title+' '+t.desc).toLowerCase();return a}
+(function(){
+  var box=$('cats');
+  CATS.forEach(function(c){var sec=document.createElement('section');sec.className='cat';sec.id='cat-'+c[0];
+    sec.innerHTML='<h2>'+c[1]+'</h2><p class="sub">'+c[2]+'</p>';var g=document.createElement('div');g.className='cards';
+    TOOLS.filter(function(t){return t.cat===c[0]}).forEach(function(t){g.appendChild(tCard(t))});sec.appendChild(g);box.appendChild(sec)});
+  var nav=$('tnav');[['home','All tools'],['cat-photo','Photo'],['cat-social','Social media'],['cat-utility','Utilities']].forEach(function(n){var a=document.createElement('a');a.href='#'+n[0];a.textContent=n[1];nav.appendChild(a)});
+})();
+$('tsearch').oninput=function(){
+  var q=this.value.trim().toLowerCase(),any=false;
+  [].forEach.call(document.querySelectorAll('#cats .cat'),function(sec){var n=0;
+    [].forEach.call(sec.querySelectorAll('.tcard'),function(c){var m=!q||c.dataset.s.indexOf(q)>=0;c.classList.toggle('hidden',!m);if(m)n++});
+    sec.classList.toggle('hidden',!n);if(n)any=true});
+  $('tnone').classList.toggle('hidden',any);
 };
+function route(){
+  var h=(location.hash||'#home').slice(1),t=TOOLS.filter(function(x){return x.id===h&&x.panel})[0];
+  if(!t){
+    $('toolView').classList.add('hidden');$('home').classList.remove('hidden');document.title='Toolbloom: Free Online Photo and Image Tools';
+    var el=h.indexOf('cat-')===0?$(h):null;if(el)el.scrollIntoView({behavior:'smooth',block:'start'});else window.scrollTo(0,0);
+    [].forEach.call($('tnav').children,function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+h)});return;
+  }
+  $('home').classList.add('hidden');$('toolView').classList.remove('hidden');
+  Object.keys(PANELS).forEach(function(k){$(PANELS[k]).classList.toggle('hidden',k!==t.id)});
+  $('toolName').textContent=t.title;$('toolH1').textContent=t.h1;$('toolLead').textContent=t.lead;document.title=t.h1+' | Toolbloom';
+  var mc=$('moreCards');mc.innerHTML='';TOOLS.filter(function(x){return x.panel&&x.id!==t.id}).slice(0,4).forEach(function(x){mc.appendChild(tCard(x))});
+  [].forEach.call($('tnav').children,function(a){a.classList.remove('on')});
+  window.scrollTo(0,0);
+  if(t.id==='collage-maker')cRender();else if(t.id==='grid-splitter'&&S.img)render();else if(t.id==='quote-card')qPaint();else if(t.id==='photo-editor')edPaint();
+}
+window.addEventListener('hashchange',route);
 
 /* ===== Collage maker ===== */
 var C={fmt:'post',slides:3,tpl:'magazine',photos:[],asg:[],sel:0,bgMode:'photo',bg:'#8a8070',bw:14,bc:'#a8a08f',rad:8,gap:22,mar:34,shadow:true,text:'@yourhandle',tcol:'#ffffff',tpos:'tr',font:'serif',upper:true};
@@ -1243,6 +1354,7 @@ $('plCopy').onclick=function(){copyText(PL.cols.concat(PL.picked).map(function(h
 $('plCss').onclick=function(){copyText(':root{\n'+PL.cols.concat(PL.picked).map(function(h,i){return '  --color-'+(i+1)+': '+h+';'}).join('\n')+'\n}')};
 qPaint();
 
+route();
 window.__splitter={S:S,loadFile:loadFile,makeZip:makeZip};
 })();
 </script>
