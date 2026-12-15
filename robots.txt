@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://code-ravi007.github.io/toolbloom/sitemap.xml
