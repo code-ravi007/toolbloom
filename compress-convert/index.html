@@ -7,7 +7,7 @@
 <meta name="description" content="Reduce file size, change format and limit width for many images at once. Free, no sign-up, runs in your browser.">
 <meta name="theme-color" content="#7c3aed">
 <link rel="canonical" href="https://code-ravi007.github.io/toolbloom/compress-convert/">
-<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../icon-192.png">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Toolbloom">
 <meta property="og:title" content="Free image compressor and converter | Toolbloom">
 <meta property="og:description" content="Reduce file size, change format and limit width for many images at once. Free, no sign-up, runs in your browser.">
@@ -99,6 +99,7 @@ footer{margin-top:26px;text-align:center;color:var(--mute);font-size:.82rem}
 @media(min-width:821px){.layout>.card.tabbed{position:sticky;top:70px;max-height:calc(100vh - 90px);overflow:auto}}
 .icprev{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap;padding:10px 4px}.icit{display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--mute);font-size:.75rem}.icit canvas{background:repeating-conic-gradient(#e5e5ea 0 25%,#fff 0 50%) 0 0/12px 12px;border-radius:4px}
 .ftrow{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.ftrow:last-child{border:0}.ftl{flex:0 0 108px;font-size:.78rem;color:var(--mute);font-weight:600}.ftv{flex:1;min-width:0;font-size:1.15rem;word-break:break-word}
+.cts{background:var(--accsoft);border-radius:10px;padding:10px 14px;display:inline-flex;flex-direction:column;margin:0 8px 8px 0;min-width:84px}.cts b{font-size:1.3rem}.cts span{font-size:.75rem;color:var(--mute)}.ctl{margin-bottom:12px}.ctl>div:first-child{display:flex;justify-content:space-between;font-size:.88rem}.ctl .bar{margin-top:6px}
 .tpls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .tpls.wide{grid-template-columns:repeat(2,1fr)}
 .tpl{border:1.5px solid var(--line);background:transparent;border-radius:10px;padding:6px;cursor:pointer;color:var(--mute);font:inherit;font-size:.7rem;display:flex;flex-direction:column;align-items:center;gap:4px}
@@ -194,7 +195,7 @@ a.tcard:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(80,40,160,.
 <header class="topbar"><div class="tb">
   <a class="logo" href="#home"><span class="mark">✿</span>Toolbloom</a>
   <nav class="tnav" id="tnav"></nav>
-  <span class="pill">Free · No login</span>
+  <button class="pill hidden" id="instBtn" style="border:0;cursor:pointer">Install app</button><span class="pill">Free · No login</span>
 </div></header>
 <div class="wrap">
 <section id="home">
@@ -476,7 +477,7 @@ a.tcard:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(80,40,160,.
         <div class="chips" id="crAsp" style="margin-bottom:10px"><button class="chip" data-a="0" aria-pressed="true">Free</button><button class="chip" data-a="1" aria-pressed="false">1:1</button><button class="chip" data-a="0.8" aria-pressed="false">4:5</button><button class="chip" data-a="0.75" aria-pressed="false">3:4</button><button class="chip" data-a="1.5" aria-pressed="false">3:2</button><button class="chip" data-a="1.7778" aria-pressed="false">16:9</button><button class="chip" data-a="0.5625" aria-pressed="false">9:16</button></div>
         <div class="srcwrap"><canvas id="edCrop" style="touch-action:none;cursor:crosshair"></canvas></div>
         <div class="dlbar" style="margin-top:12px"><button class="btn" id="crApply">Apply crop</button><button class="btn ghost" id="crCancel">Cancel</button></div></div>
-      <div class="card" id="edPrevCard"><h2>Preview</h2><div class="empty" id="edEmpty" style="padding:40px 0">Choose an image to edit it.</div><div class="srcwrap"><canvas id="edPv" class="hidden" style="touch-action:none;cursor:move"></canvas></div></div>
+      <div class="card" id="edPrevCard"><h2>Preview <button class="btn ghost" id="edCmp" style="float:right;padding:3px 10px;touch-action:none">Hold to compare</button></h2><div class="empty" id="edEmpty" style="padding:40px 0">Choose an image to edit it.</div><div class="srcwrap"><canvas id="edPv" class="hidden" style="touch-action:none;cursor:move"></canvas></div></div>
       <div class="card" style="margin-top:16px" id="edDlCard"><h2>Download</h2>
         <div class="chips" id="edfmt" style="margin-bottom:10px"><button class="chip" data-f="png" aria-pressed="true">PNG</button><button class="chip" data-f="jpg" aria-pressed="false">JPG</button></div>
         <button class="btn" id="edDl">Download image</button><div class="hint" id="edInfo"></div></div>
@@ -701,6 +702,16 @@ a.tcard:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(80,40,160,.
    <div class="layout">
     <div class="card"><div class="step"><h2>Your text</h2><textarea id="ftIn" class="txt" rows="3" maxlength="200">Toolbloom</textarea><div class="hint">Type once, then tap any style to copy it. Paste it into your Instagram bio, TikTok name, captions or comments.</div></div></div>
     <div><div class="card"><h2>Pick a style</h2><div id="ftList"></div><div class="hint">Some apps and older phones may show a few of these styles as empty boxes.</div></div></div>
+   </div>
+  </div>
+
+  <div id="ctTab" class="hidden">
+   <div class="layout">
+    <div class="card"><div class="step"><h2>Your caption</h2><textarea id="ctIn" class="txt" rows="10" placeholder="Type or paste your caption, bio or post here."></textarea>
+      <div class="dlbar"><button class="btn" id="ctCopy">Copy</button><button class="btn ghost" id="ctIg">Keep line breaks on Instagram</button><button class="btn ghost" id="ctTags">Copy hashtags only</button><button class="btn ghost" id="ctClr">Clear</button></div>
+      <div class="hint">Instagram removes empty lines from captions. “Keep line breaks” fills them with an invisible character so your spacing survives. Paste the copied text into the app.</div></div></div>
+    <div><div class="card"><h2>Counts</h2><div class="ctstats" id="ctStats"></div></div>
+      <div class="card" style="margin-top:16px"><h2>Platform limits</h2><div id="ctLim"></div></div></div>
    </div>
   </div>
 
@@ -1153,6 +1164,7 @@ var TOOLS=[
  {id:'blur-censor',panel:'cnTab',cat:'photo',icon:'🫥',title:'Blur & hide areas',desc:'Blur, pixelate or black out faces, plates and private details.',h1:'Free blur and censor tool for photos',lead:'Draw a box over anything private and blur, pixelate or black it out before you share.'},
  {id:'icon-maker',panel:'icTab',cat:'utility',icon:'🧿',title:'Favicon & app icon maker',desc:'Turn a logo into favicon.ico and every icon size in a ZIP.',h1:'Free favicon and app icon generator',lead:'Upload a logo and get favicon.ico, Apple touch icon and PNG icons from 16 to 512 px.'},
  {id:'fancy-text',how:['Type your text','Tap Copy','Paste anywhere'],panel:'ftTab',cat:'social',icon:'𝓐',title:'Fancy text generator',desc:'Cool fonts for Instagram bios, captions and usernames. Tap to copy.',h1:'Free fancy text and cool font generator',lead:'Type your text and copy it in bold, script, gothic, bubble and many more styles.'},
+ {id:'caption-counter',panel:'ctTab',cat:'social',icon:'🔢',title:'Caption & character counter',desc:'Check limits for Instagram, X, TikTok and more. Keep line breaks.',h1:'Free caption and character counter',lead:'See how long your caption is for every platform, and keep your line breaks on Instagram.',how:['Type your caption','Check the limits','Copy it']},
  {id:'images-to-pdf',panel:'pdfTab',cat:'utility',icon:'📄',title:'Images to PDF',desc:'Combine photos into one PDF file.',h1:'Free images to PDF converter',lead:'Put your images in order and create a single PDF. Nothing is uploaded.'}
 ];
 var PANELS={};TOOLS.forEach(function(t){if(t.panel)PANELS[t.id]=t.panel});
@@ -1554,7 +1566,7 @@ function edRender(B,F,P){
     rg.addColorStop(0,'rgba(0,0,0,0)');rg.addColorStop(1,'rgba(0,0,0,'+(P.vig/100*.85)+')');g.fillStyle=rg;g.fillRect(0,0,W,H)}
 }
 function edCompose(){
-  var F=ES.F;if(!F)return null;
+  var F=ES.cmp&&ES.base?ES.base:ES.F;if(!F)return null;
   var bw=Math.round(ES.bd*F.width/100),W=F.width+2*bw,H=F.height+2*bw,rad=ES.rad*Math.min(W,H)/100;
   var cv=document.createElement('canvas');cv.width=W;cv.height=H;var g=cv.getContext('2d');
   if(!ES.T){g.fillStyle=ES.bg;g.fillRect(0,0,W,H)}
@@ -2582,7 +2594,7 @@ var PAGES={
  about:['About Toolbloom','<p>Toolbloom is a growing set of free tools for photos and social media posts. We built it because most online editors hide their useful features behind a sign-up, a paywall or a watermark.</p><h2>What we believe</h2><ul><li><b>Free means free.</b> No trial, no credits, no watermark.</li><li><b>Private by design.</b> Everything runs in your browser. Your photos never leave your device.</li><li><b>Simple first.</b> Every tool is a few steps: add, adjust, download.</li><li><b>Made for creators.</b> Carousels, collages, stories, thumbnails, profile pictures, reels and more, in the sizes each platform needs.</li></ul><h2>How it works</h2><p>Toolbloom is a static website. There is no account system and no image server. The tools are written in plain JavaScript and use your browser’s canvas to edit images. When you press download, the file is created on your device.</p><h2>Open source</h2><p>The site is public on <a href="'+REPO+'" target="_blank" rel="noopener">GitHub</a>. You can read the code, report a problem or suggest a tool there.</p>'],
  privacy:['Privacy Policy','<p class="upd">Last updated: '+UPD+'</p><p>Short version: Toolbloom does not collect your photos, your personal details or your usage. This page explains the details.</p><h2>Your images and files</h2><p>Images you open in a tool are processed locally in your browser. They are not uploaded, stored or shared by Toolbloom. When you close or reload the page they are gone.</p><h2>Information we collect</h2><p>We do not run accounts, forms, analytics, advertising or tracking scripts, and we do not set cookies. We do not know who uses the site.</p><h2>Third parties</h2><ul><li><b>Hosting.</b> The site is served by GitHub Pages. GitHub may keep standard server logs such as IP address and browser type under its own privacy statement.</li><li><b>Sample photos.</b> When you use sample photos, your browser requests them from picsum.photos, which can see your IP address and the request, like any website image.</li><li><b>QR code tool.</b> The QR code maker loads a small open-source library from cdnjs.cloudflare.com the first time you open it. The text you type for the QR code stays in your browser.</li><li><b>Links.</b> If you follow a link to another site, that site’s policy applies.</li></ul><h2>Children</h2><p>Toolbloom does not knowingly collect information from anyone, including children.</p><h2>Changes</h2><p>If this policy changes, we will update the date above.</p><h2>Contact</h2><p>Questions? Open an issue on <a href="'+REPO+'/issues" target="_blank" rel="noopener">GitHub</a>.</p>'],
  terms:['Terms of Use','<p class="upd">Last updated: '+UPD+'</p><p>By using Toolbloom you agree to these terms. If you do not agree, please do not use the site.</p><h2>Using the tools</h2><p>You may use Toolbloom for personal and commercial work. Please do not use it to break the law, to infringe other people’s rights, or to create harmful, deceptive or abusive content.</p><h2>Your content</h2><p>You keep all rights to the images and text you use. Because processing happens on your device, we never receive your content. You are responsible for having the right to use anything you add, including photos, fonts, music and logos.</p><h2>Sample content</h2><p>Sample photos are provided by Picsum under the Unsplash License and are offered only to let you try the tools.</p><h2>No warranty</h2><p>The tools are provided “as is” and “as available”, without any warranty. Results can vary between browsers and devices. Please keep a copy of your original files.</p><h2>Limitation of liability</h2><p>To the fullest extent allowed by law, Toolbloom and its contributors are not liable for any loss or damage arising from your use of the site.</p><h2>Changes and availability</h2><p>We may change, add or remove tools at any time and may update these terms. Continued use means you accept the updated terms.</p><h2>Contact</h2><p>Open an issue on <a href="'+REPO+'/issues" target="_blank" rel="noopener">GitHub</a>.</p>'],
- cookies:['Cookies and tracking','<p class="upd">Last updated: '+UPD+'</p><p><b>Toolbloom does not use cookies, advertising or analytics.</b> That is why you do not see a cookie banner.</p><h2>What is stored on your device</h2><p>Nothing is saved after you leave the page. Your edits live in memory and disappear when you close or reload the tab. We do not use local storage, session storage or cookies.</p><h2>Requests to other sites</h2><p>Sample photos load from picsum.photos, and the QR code tool loads a library from cdnjs.cloudflare.com. These sites receive a normal web request. See the <a href="#privacy">Privacy Policy</a> for details.</p>'],
+ cookies:['Cookies and tracking','<p class="upd">Last updated: '+UPD+'</p><p><b>Toolbloom does not use cookies, advertising or analytics.</b> That is why you do not see a cookie banner.</p><h2>What is stored on your device</h2><p>Your edits live in memory and disappear when you close or reload the tab. We do not use cookies, local storage or session storage. To let the site open faster and work offline, your browser keeps a copy of the site’s own files (its code and images) in its cache. You can clear that any time in your browser settings.</p><h2>Requests to other sites</h2><p>Sample photos load from picsum.photos, and the QR code tool loads a library from cdnjs.cloudflare.com. These sites receive a normal web request. See the <a href="#privacy">Privacy Policy</a> for details.</p>'],
  contact:['Contact us','<p>We keep Toolbloom simple, and that includes support. The fastest way to reach us is on GitHub.</p><div class="ctabox"><a class="btn" href="'+REPO+'/issues/new" target="_blank" rel="noopener">Request a tool or report a bug</a><a class="btn ghost" href="'+REPO+'" target="_blank" rel="noopener">View the project</a></div><h2>Helpful details to include</h2><ul><li>The tool you were using</li><li>Your device and browser (for example iPhone Safari or Windows Chrome)</li><li>What you expected and what happened instead</li></ul><p>Please do not share private photos in public issues.</p>'],
  faq:['Frequently asked questions','FAQ']
 };
@@ -2678,6 +2690,30 @@ var FTS=(function(){
   return[['Bold',map(rng(0x1D400,0x1D41A,0x1D7CE))],['Italic',map(rng(0x1D434,0x1D44E,0,it))],['Bold italic',map(rng(0x1D468,0x1D482,0x1D7CE))],['Script',map(rng(0x1D49C,0x1D4B6,0,sc))],['Bold script',map(rng(0x1D4D0,0x1D4EA,0x1D7CE))],['Gothic',map(rng(0x1D504,0x1D51E,0,fr))],['Double-struck',map(rng(0x1D538,0x1D552,0x1D7D8,ds))],['Sans bold',map(rng(0x1D5D4,0x1D5EE,0x1D7EC))],['Sans italic',map(rng(0x1D608,0x1D622,0x1D7E2))],['Monospace',map(rng(0x1D670,0x1D68A,0x1D7F6))],['Bubbles',map(circ)],['Squares',map(sq)],['Small caps',map(function(ch){var c=ch.toLowerCase().charCodeAt(0);return c>=97&&c<=122?sm[c-97]:ch})],['Wide',map(function(ch){var c=ch.charCodeAt(0);return c>32&&c<127?String.fromCodePoint(c+0xFEE0):c===32?'　':ch})],['Upside down',function(t){return Array.from(t.toLowerCase()).map(function(ch){return up[ch]||ch}).reverse().join('')}],['Strikethrough',map(function(ch){return ch===' '?ch:ch+'̶'})],['Underline',map(function(ch){return ch===' '?ch:ch+'̲'})],['Slash through',map(function(ch){return ch===' '?ch:ch+'̸'})]]})();
 var ftPaint=raf(function(){var t=$('ftIn').value||'Your text',b=$('ftList');b.innerHTML='';FTS.forEach(function(s){var r=document.createElement('div');r.className='ftrow';var l=document.createElement('span');l.className='ftl';l.textContent=s[0];var o=s[1](t),v=document.createElement('div');v.className='ftv';v.textContent=o;var c=document.createElement('button');c.className='btn ghost';c.textContent='Copy';c.onclick=function(){copyText(o)};r.appendChild(l);r.appendChild(v);r.appendChild(c);b.appendChild(r)})});
 $('ftIn').oninput=ftPaint;ftPaint();
+
+
+/* ===== Caption counter ===== */
+var CTL=[['Instagram caption',2200],['Instagram bio',150],['X (Twitter) post',280],['TikTok caption',4000],['LinkedIn post',3000],['Facebook post',63206],['YouTube title',100],['YouTube description',5000],['Pinterest description',500]];
+var ctPaint=raf(function(){var t=$('ctIn').value,n=Array.from(t).length,words=(t.trim().match(/\S+/g)||[]).length,tags=(t.match(/#[\p{L}\p{N}_]+/gu)||[]).length,ments=(t.match(/@[\w.]+/g)||[]).length,emo=(t.match(/\p{Extended_Pictographic}/gu)||[]).length,lines=t?t.split('\n').length:0;
+  $('ctStats').innerHTML=[['Characters',n],['Words',words],['Lines',lines],['Hashtags',tags],['Mentions',ments],['Emojis',emo]].map(function(x){return '<div class="cts"><b>'+x[1]+'</b><span>'+x[0]+'</span></div>'}).join('');
+  $('ctLim').innerHTML=CTL.map(function(l){var p=Math.min(100,n/l[1]*100),over=n>l[1];return '<div class="ctl"><div><span>'+l[0]+'</span><b style="color:'+(over?'#dc2626':'inherit')+'">'+n+' / '+l[1]+(over?' (over by '+(n-l[1])+')':'')+'</b></div><div class="bar"><i style="width:'+p+'%;'+(over?'background:#dc2626':'')+'"></i></div></div>'}).join('')});
+$('ctIn').oninput=ctPaint;ctPaint();
+$('ctCopy').onclick=function(){var t=$('ctIn').value;if(t)copyText(t);else toast('Nothing to copy yet')};
+$('ctIg').onclick=function(){var t=$('ctIn').value;if(!t){toast('Type something first');return}copyText(t.replace(/\n(?=\n)/g,'\n⠀').replace(/^\n/,'⠀\n'));};
+$('ctTags').onclick=function(){var m=$('ctIn').value.match(/#[\p{L}\p{N}_]+/gu);if(m)copyText(m.join(' '));else toast('No hashtags found')};
+$('ctClr').onclick=function(){$('ctIn').value='';ctPaint()};
+
+/* ===== Convenience: paste an image anywhere, install, offline ===== */
+document.addEventListener('paste',function(e){var fs=[].filter.call((e.clipboardData&&e.clipboardData.files)||[],isImg);if(!fs.length)return;
+  var h=(location.hash||'').slice(1),t=TOOLS.filter(function(x){return x.id===h&&x.panel})[0];if(!t)return;var inp=$(t.panel).querySelector('.drop input[type=file]');if(!inp)return;
+  var dt=new DataTransfer();(inp.multiple?fs:fs.slice(0,1)).forEach(function(f){dt.items.add(f)});inp.files=dt.files;inp.dispatchEvent(new Event('change'));toast('Pasted from clipboard');e.preventDefault()});
+var DEFERRED=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();DEFERRED=e;$('instBtn').classList.remove('hidden')});
+$('instBtn').onclick=function(){if(!DEFERRED)return;DEFERRED.prompt();DEFERRED.userChoice.then(function(){DEFERRED=null;$('instBtn').classList.add('hidden')})};
+window.addEventListener('appinstalled',function(){$('instBtn').classList.add('hidden')});
+if('serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register(new URL('sw.js',document.querySelector('link[rel=manifest]').href))}catch(e){}}
+
+/* hold to compare */
+(function(){var b=$('edCmp');function on(){ES.cmp=true;edPaint()}function off(){ES.cmp=false;edPaint()}b.addEventListener('pointerdown',on);['pointerup','pointerleave','pointercancel'].forEach(function(t){b.addEventListener(t,off)})})();
 
 route();
 window.__t={DS:DS,FD:FD,DF:DF,SC:SC};
