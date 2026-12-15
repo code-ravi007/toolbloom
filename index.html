@@ -1201,6 +1201,8 @@ function route(){
   if(t.id==='collage-maker')cRender();else if(t.id==='grid-splitter'&&S.img)render();else if(t.id==='quote-card')qPaint();else if(t.id==='photo-editor')edPaint();
 }
 window.addEventListener('hashchange',route);
+var SAMPLED='';window.addEventListener('hashchange',function(){SAMPLED=''});
+setTimeout(function(){if(/[?&]sample\b/.test(location.search)){var h=location.hash,pn=TOOLS.filter(function(x){return '#'+x.id===h&&x.panel})[0];if(pn){var b=$(pn.panel).querySelector('.sbtn,#csample,#fdSample');if(b)b.click()}}},400);
 
 /* ===== Collage maker ===== */
 var C={fmt:'post',slides:3,tpl:'magazine',photos:[],asg:[],sel:0,bgMode:'photo',bg:'#8a8070',bw:14,bc:'#a8a08f',rad:8,gap:22,mar:34,shadow:true,text:'@yourhandle',tcol:'#ffffff',tpos:'tr',font:'serif',upper:true};
