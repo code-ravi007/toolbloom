@@ -80,6 +80,7 @@ footer{margin-top:26px;text-align:center;color:var(--mute);font-size:.82rem}
 .tray img:hover{border-color:var(--acc)}
 .layers{display:flex;flex-direction:column;gap:4px}.lrow{display:flex;gap:4px;align-items:center;border:1.5px solid var(--line);border-radius:8px;padding:2px}.lrow.on{border-color:var(--acc);background:var(--accsoft)}.lrow .ln{flex:1;text-align:left;border:0;background:none;font:inherit;font-size:.85rem;padding:6px 8px;cursor:pointer;color:var(--ink);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.lrow .lb{border:0;background:none;cursor:pointer;padding:6px 9px;font:inherit;color:var(--mute)}
 .fdgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;background:#fff;padding:3px;border-radius:0 0 10px 10px}.fdt{position:relative;overflow:hidden;cursor:grab;outline:3px solid transparent;outline-offset:-3px}.fdt canvas{width:100%;height:100%;object-fit:cover;display:block}.fdt.on{outline-color:var(--acc)}.fdt span{position:absolute;left:4px;top:4px;background:rgba(0,0,0,.6);color:#fff;border-radius:6px;font-size:.7rem;padding:1px 6px}.fdhead{display:flex;gap:16px;align-items:center;background:#fff;color:#111;padding:14px;border-radius:10px 10px 0 0}.fdhead canvas{width:76px;height:76px;border-radius:50%}.fdhead .st{display:flex;gap:18px;font-size:.75rem;color:#555}.fdhead .st b{display:block;font-size:1rem;color:#111}
+.scswipe{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.scswipe canvas{flex:0 0 auto;width:min(78%,300px);height:auto;scroll-snap-align:start;border-radius:6px;box-shadow:0 1px 6px rgba(0,0,0,.25)}.tray canvas{width:54px;height:54px;border-radius:8px;border:2px solid transparent;cursor:pointer;display:block}.tray canvas:hover{border-color:var(--acc)}.tpl.on{border-color:var(--acc);background:var(--accsoft)}.tpl canvas{border-radius:4px}
 .tpls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .tpls.wide{grid-template-columns:repeat(2,1fr)}
 .tpl{border:1.5px solid var(--line);background:transparent;border-radius:10px;padding:6px;cursor:pointer;color:var(--mute);font:inherit;font-size:.7rem;display:flex;flex-direction:column;align-items:center;gap:4px}
@@ -567,6 +568,35 @@ a.tcard:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(80,40,160,.
    </div>
   </div>
 
+  <div id="scTab" class="hidden">
+   <div class="layout">
+    <div class="card">
+      <div class="step"><h2>1 · Your photos</h2>
+        <label class="drop" id="scDrop"><div class="dt"><strong>Tap to add photos</strong>or drag and drop. Sample images are shown until you add yours.</div><input type="file" accept="image/*" multiple class="hidden"></label>
+        <div class="tray" id="scTray"></div>
+        <div class="dlbar"><button class="btn ghost" id="scShuffle">Shuffle photos</button><button class="btn ghost" id="scClear">Clear my photos</button></div>
+        <div class="hint">Tap a frame in the preview, then tap a photo here to put it in that frame. For the panorama patterns use one wide, large photo.</div></div>
+      <div class="step"><h2>2 · Slides</h2><div class="row"><button class="step-btn" id="scMinus" aria-label="Fewer">−</button><span class="num" id="scNum">6</span><button class="step-btn" id="scPlus" aria-label="More">+</button></div>
+        <div class="chips" id="scRatio" style="margin-top:10px"><button class="chip" data-r="4:5" aria-pressed="true">4:5</button><button class="chip" data-r="1:1" aria-pressed="false">Square</button><button class="chip" data-r="3:4" aria-pressed="false">3:4</button></div></div>
+      <div class="step"><h2>3 · Pattern</h2><div class="tpls wide" id="scPats"></div></div>
+      <div class="step"><h2>4 · Style</h2>
+        <div class="lbl">Backdrop</div><div class="chips" id="scBgm"><button class="chip" data-m="solid" aria-pressed="true">Solid</button><button class="chip" data-m="grad" aria-pressed="false">Gradient</button><button class="chip" data-m="blur" aria-pressed="false">Blurred photo</button></div>
+        <div class="sws" id="scSw"></div><div class="sws hidden" id="scGr"></div>
+        <div class="row" id="scColRow" style="margin-top:8px"><span class="hint" style="margin:0">Custom color</span><input type="color" id="scCol" value="#f4efe6" class="col"></div>
+        <div class="lbl">Frame border <b id="scBwV"></b></div><input type="range" id="scBw" min="0" max="40" value="0" style="width:100%">
+        <div class="row" style="margin-top:6px"><span class="hint" style="margin:0">Border color</span><input type="color" id="scBc" value="#ffffff" class="col"></div>
+        <div class="lbl">Rounded corners <b id="scRadV"></b></div><input type="range" id="scRad" min="0" max="100" value="14" style="width:100%">
+        <label class="lbl" style="display:flex;gap:8px;align-items:center;cursor:pointer"><input type="checkbox" id="scShadow" checked> Soft shadow</label>
+        <label class="lbl" style="display:flex;gap:8px;align-items:center;cursor:pointer"><input type="checkbox" id="scArrow" checked> “Swipe →” hint on slide 1</label></div>
+    </div>
+    <div>
+      <div class="card"><h2>Whole carousel</h2><div class="srcwrap"><canvas id="scStrip" style="cursor:pointer"></canvas></div><div class="hint">Dashed lines show where one slide ends and the next begins. Pictures that cross a line continue on the next slide.</div></div>
+      <div class="card" style="margin-top:16px"><h2>Swipe preview</h2><div class="scswipe" id="scSwipe"></div><div class="hint" id="scSwLbl"></div></div>
+      <div class="card" style="margin-top:16px"><h2>Download</h2><div class="dlbar"><button class="btn" id="scZip">All slides (ZIP, in order)</button><button class="btn ghost" id="scFull">Full strip (JPG)</button></div><div class="hint" id="scInfo"></div></div>
+    </div>
+   </div>
+  </div>
+
   <div id="reelTab" class="hidden">
    <div class="layout">
     <div class="card">
@@ -991,6 +1021,7 @@ var TOOLS=[
  {id:'photo-frames',panel:'pfTab',cat:'photo',icon:'📷',title:'Photo frames',desc:'Polaroid, film strip, gallery mat, shadow card and phone frames.',h1:'Free photo frame maker',lead:'Put your photo in a Polaroid, film strip or phone frame in a click.'},
  {id:'before-after',panel:'baTab',cat:'photo',icon:'↔️',title:'Before & after',desc:'Compare two photos with a split, side by side or stacked.',h1:'Free before and after maker',lead:'Show a transformation with a slider-style split or a clean side-by-side.'},
  {id:'profile-picture',panel:'ppTab',cat:'photo',icon:'🙂',title:'Profile picture maker',desc:'Circle, rounded or hexagon crops with a colored ring.',h1:'Free profile picture maker',lead:'Crop your photo into a circle, rounded square or hexagon with an optional ring.'},
+ {id:'seamless-carousel',panel:'scTab',cat:'social',icon:'🎞️',title:'Seamless carousel maker',desc:'Pictures that flow across swipe slides. 20+ patterns, no login.',h1:'Free seamless carousel maker',lead:'Pick a pattern and your photos flow across every slide of a swipe post. Download all slides in order.'},
  {id:'collage-maker',panel:'collageTab',cat:'social',icon:'🧩',title:'Collage maker',desc:'Ready-made layouts, swipe carousels, colors, borders and a handle text.',h1:'Free collage and layout maker',lead:'Drop in several photos, pick a layout and export posts, stories or a seamless swipe carousel.'},
  {id:'grid-splitter',panel:'splitTab',cat:'social',icon:'🔳',title:'Grid splitter',desc:'Cut one image into up to 20 carousel slides or profile grid tiles.',h1:'Free Instagram grid and carousel splitter',lead:'Split one image into seamless swipe slides or profile grid tiles, with a live preview.'},
  {id:'resize-image',panel:'resizeTab',cat:'social',icon:'📐',title:'Resize for social',desc:'One click sizes for Instagram, Facebook, X, LinkedIn, YouTube and more.',h1:'Free image resizer for every platform',lead:'Choose one or many sizes and download them together as a ZIP.'},
@@ -1038,7 +1069,7 @@ function route(){
   [].forEach.call($('tnav').children,function(a){a.classList.remove('on')});
   window.scrollTo(0,0);
   if(t.preset)dsSetFmt(t.preset.fmt,t.preset.tpl);else if(t.panel==='studioTab')dsPaint();
-  if(t.id==='reel-maker')rlPaint();else if(t.id==='background-remover')bgPaint();else if(t.id==='qr-code')qrPaint();else if(t.id==='feed-preview')fdPaint();
+  if(t.id==='reel-maker')rlPaint();else if(t.id==='background-remover')bgPaint();else if(t.id==='qr-code')qrPaint();else if(t.id==='feed-preview')fdPaint();else if(t.id==='seamless-carousel')scPaint();
   if(t.id==='collage-maker')cRender();else if(t.id==='grid-splitter'&&S.img)render();else if(t.id==='quote-card')qPaint();else if(t.id==='photo-editor')edPaint();
 }
 window.addEventListener('hashchange',route);
@@ -2192,8 +2223,120 @@ $('fdDlZip').onclick=function(){
 };
 fdPaint();
 
+
+/* ===== Seamless carousel maker ===== */
+var SC={n:6,ratio:'4:5',pat:2,bgm:'solid',bg:'#f4efe6',bgg:0,bw:0,bc:'#ffffff',rad:14,shadow:true,arrow:true,photos:[],shift:0,asg:{},sel:-1,frames:[]};
+var SCS=null;
+function scSamples(){
+  if(SCS)return SCS;SCS=[];
+  for(var i=0;i<6;i++){var c=document.createElement('canvas');c.width=1400;c.height=1000;var g=c.getContext('2d'),h=[205,14,280,150,40,330][i];
+    var gr=g.createLinearGradient(0,0,0,1000);gr.addColorStop(0,'hsl('+h+',70%,70%)');gr.addColorStop(.6,'hsl('+((h+40)%360)+',80%,82%)');gr.addColorStop(1,'hsl('+((h+60)%360)+',65%,92%)');g.fillStyle=gr;g.fillRect(0,0,1400,1000);
+    g.fillStyle='rgba(255,255,255,.88)';g.beginPath();g.arc(260+(i*190)%900,250,95,0,7);g.fill();
+    for(var L=0;L<3;L++){g.fillStyle='hsl('+((h+25*L)%360)+','+(45+L*10)+'%,'+(58-L*15)+'%)';g.beginPath();g.moveTo(0,1000);for(var x=0;x<=1400;x+=20)g.lineTo(x,540+L*140+Math.sin(x/(190-L*35)+i*2+L)*(75-L*12)+Math.sin(x/55+i)*18);g.lineTo(1400,1000);g.closePath();g.fill()}
+    SCS.push(c)}
+  return SCS;
+}
+var SCW=null;
+function scPano(){if(SCW)return SCW;var c=document.createElement('canvas');c.width=4800;c.height=1000;var g=c.getContext('2d'),gr=g.createLinearGradient(0,0,4800,0);gr.addColorStop(0,'#fda4af');gr.addColorStop(.35,'#fcd34d');gr.addColorStop(.7,'#93c5fd');gr.addColorStop(1,'#a78bfa');g.fillStyle=gr;g.fillRect(0,0,4800,1000);
+  var ov=g.createLinearGradient(0,0,0,1000);ov.addColorStop(0,'rgba(255,255,255,0)');ov.addColorStop(1,'rgba(255,255,255,.5)');g.fillStyle=ov;g.fillRect(0,0,4800,1000);
+  g.fillStyle='rgba(255,255,255,.9)';g.beginPath();g.arc(1500,300,130,0,7);g.fill();g.fillStyle='rgba(255,255,255,.7)';g.beginPath();g.arc(3700,240,70,0,7);g.fill();
+  var cols=['#7c6fb0','#4a5fa8','#2b4a8c','#1e3a6e'];for(var L=0;L<4;L++){g.fillStyle=cols[L];g.beginPath();g.moveTo(0,1000);for(var x=0;x<=4800;x+=16)g.lineTo(x,430+L*130+Math.sin(x/(330-L*50)+L*2)*(120-L*15)+Math.sin(x/71+L)*22);g.lineTo(4800,1000);g.closePath();g.fill()}
+  return SCW=c}
+function scPh(){return SC.photos.length?SC.photos.map(function(p){return p.c}):scSamples()}
+function scF(x,y,w,h,o){return Object.assign({x:x,y:y,w:w,h:h,rot:0,s:'rect'},o||{})}
+function scRnd(seed){var s=seed;return function(){s=(s*1664525+1013904223)%4294967296;return s/4294967296}}
+var SCP=[
+ ['Panorama',function(N,w,h){return[scF(N*w/2,h/2,N*w,h,{flat:1})]}],
+ ['Framed panorama',function(N,w,h){var m=w*.07;return[scF(N*w/2,h/2,N*w-2*m,h-2*m,{pano:1})]}],
+ ['Bridges',function(N,w,h){var o=[];for(var i=0;i<=N;i++)o.push(scF(i*w,h*.5,w*.9,h*.66));for(var j=0;j<N;j++)o.push(scF((j+.5)*w,j%2?h*.82:h*.18,w*.34,h*.2));return o}],
+ ['Zigzag',function(N,w,h){var o=[],c=N*2;for(var k=0;k<c;k++)o.push(scF((k+.5)*w/2,k%2?h*.7:h*.3,w*.6,h*.4));return o}],
+ ['Film strip',function(N,w,h){var o=[scF(N*w/2,h/2,N*w,w*.74,{solid:'#141414'})],st=w*.68,c=Math.ceil(N*w/st)+1;for(var k=0;k<c;k++)o.push(scF(k*st+st*.35,h/2,w*.62,w*.62,{rad:.4}));return o}],
+ ['Staircase',function(N,w,h){var o=[],c=N*2;for(var k=0;k<c;k++)o.push(scF((k+.5)*N*w/c,h*.2+h*.6*k/(c-1),w*.74,h*.3));return o}],
+ ['Pop circles',function(N,w,h){var o=[];for(var i=0;i<=N;i++)o.push(scF(i*w,h*.5,w*.82,w*.82,{s:'ell'}));for(var j=0;j<N;j++)o.push(scF((j+.5)*w,j%2?h*.78:h*.22,w*.3,w*.3,{s:'ell'}));return o}],
+ ['Polaroids',function(N,w,h){var o=[],st=w*.56,c=Math.ceil((N*w-.2*w)/st);for(var k=0;k<c;k++)o.push(scF(w*.3+k*st,k%2?h*.37:h*.63,w*.6,w*.72,{pol:1,rot:k%2?-6:7}));return o}],
+ ['Scatter',function(N,w,h){var r=scRnd(7),o=[];for(var k=0;k<N*3;k++)o.push(scF((k+.5)*N*w/(N*3)+(r()-.5)*w*.2,h*(.22+r()*.56),w*(.4+r()*.14),w*(.5+r()*.14),{pol:1,rot:(r()-.5)*22}));return o}],
+ ['Brick rows',function(N,w,h){var o=[],rows=3,rh=h/rows-16,st=w*.74;for(var r=0;r<rows;r++)for(var k=-1;k<=Math.ceil(N*w/st);k++)o.push(scF(k*st+r*st*.5+st/2,(r+.5)*h/rows,st-14,rh));return o}],
+ ['Grid',function(N,w,h){var o=[],s=w/3,rows=Math.max(2,Math.floor(h/s)),y0=(h-rows*s)/2;for(var r=0;r<rows;r++)for(var c=0;c<N*3;c++)o.push(scF((c+.5)*s,y0+(r+.5)*s,s-10,s-10));return o}],
+ ['Hero + row',function(N,w,h){var m=w*.06,o=[scF(N*w/2,h*.34,N*w-2*m,h*.56)],st=w*.4,c=Math.ceil(N*w/st);for(var k=0;k<c;k++)o.push(scF(k*st+st*.55,h*.8,w*.34,w*.34));return o}],
+ ['Ribbons',function(N,w,h){var o=[];for(var k=0;k<=N;k++){var s=k%2?1:-1;o.push(scF(k*w*.9+w*.4,h*.5+s*h*.17,w*.95,h*.32,{rot:-s*8}))}return o}],
+ ['Arches',function(N,w,h){var o=[],st=w*.64,c=Math.ceil(N*w/st);for(var k=0;k<c;k++)o.push(scF(k*st+st*.5,h*.54,w*.56,h*.78,{s:'arch'}));return o}],
+ ['Wave dots',function(N,w,h){var o=[],st=w*.38,c=Math.ceil(N*w/st);for(var k=0;k<c;k++)o.push(scF(k*st+st*.5,h*.5+Math.sin(k*.85)*h*.2,w*.42,w*.42,{s:'ell'}));return o}],
+ ['Stacked cards',function(N,w,h){var o=[scF(w*.4,h*.5,w*.62,h*.78,{pol:1,rot:-4})];for(var i=1;i<N;i++){o.push(scF(i*w-w*.12,h*.5,w*.62,h*.76,{pol:1,rot:-6}));o.push(scF(i*w+w*.14,h*.5,w*.62,h*.78,{pol:1,rot:5}))}o.push(scF(N*w-w*.4,h*.5,w*.62,h*.78,{pol:1,rot:4}));return o}],
+ ['Diagonal bands',function(N,w,h){var T=N*w;return[scF(T/2,h*.5,T*1.06,h*.46,{rot:-4}),scF(T/2,h*.12,T*1.06,h*.14,{rot:-4}),scF(T/2,h*.88,T*1.06,h*.14,{rot:-4})]}],
+ ['Mosaic',function(N,w,h){var o=[];for(var i=0;i<=N;i++){o.push(scF(i*w,h*.5,w*.5,h*.86));o.push(scF(i*w-w*.5,h*.28,w*.42,h*.3));o.push(scF(i*w+w*.5,h*.72,w*.42,h*.3))}return o}],
+ ['Diamonds',function(N,w,h){var o=[],st=w*.5,c=Math.ceil(N*w/st)+1;for(var k=0;k<c;k++){o.push(scF(k*st,h*.5,w*.42,w*.42,{rot:45}));o.push(scF(k*st+st/2,h*.5-w*.36,w*.24,w*.24,{rot:45}));o.push(scF(k*st+st/2,h*.5+w*.36,w*.24,w*.24,{rot:45}))}return o}],
+ ['Tall strips',function(N,w,h){var o=[],st=w*.3,c=Math.ceil(N*w/st);for(var k=0;k<c;k++)o.push(scF(k*st+st/2,h*.5+(k%2?h*.04:-h*.04),st-12,h*.86));return o}]
+];
+function scDims(){return{sw:1080,sh:SC.ratio==='1:1'?1080:SC.ratio==='3:4'?1440:1350}}
+function scPath(g,f,ex){var w=f.w+ex*2,h=f.h+ex*2,x=-w/2,y=-h/2;
+  if(f.s==='ell'){g.beginPath();g.ellipse(0,0,w/2,h/2,0,0,7)}
+  else if(f.s==='arch'){var r=w/2;g.beginPath();g.moveTo(x,y+h);g.lineTo(x,y+r);g.arc(0,y+r,r,Math.PI,0);g.lineTo(x+w,y+h);g.closePath()}
+  else rr(g,x,y,w,h,f.flat?0:Math.min(w,h)/2*(f.rad!=null?f.rad:SC.rad/100)*(f.rad!=null?1:1))}
+/* draws strip region starting at ox, scaled by k. opt:{N,frames,asg,sel,ui,thumb} */
+function scDraw(g,k,ox,d,opt){
+  var N=opt.N,T=N*d.sw,ph=scPh(),np=ph.length;
+  g.save();g.scale(k,k);g.translate(-ox,0);
+  if(SC.bgm==='blur'){blurBg(g,ph[SC.shift%np],0,0,T,d.sh)}
+  else if(SC.bgm==='grad'){var p=DG[SC.bgg],gr=g.createLinearGradient(0,0,T,0);gr.addColorStop(0,p[0]);gr.addColorStop(1,p[1]);g.fillStyle=gr;g.fillRect(0,0,T,d.sh)}
+  else{g.fillStyle=SC.bg;g.fillRect(0,0,T,d.sh)}
+  opt.frames.forEach(function(f,i){
+    g.save();g.translate(f.x,f.y);g.rotate(f.rot*Math.PI/180);
+    var idx=(opt.asg&&opt.asg[i]!=null?opt.asg[i]:(i+SC.shift))%np,cv=((f.flat||f.pano)&&!SC.photos.length&&N>1?scPano():ph[idx]);
+    if(f.solid){g.fillStyle=f.solid;rr(g,-f.w/2,-f.h/2,f.w,f.h,0);g.fill()}
+    else if(f.pol){var pw=f.w*.055,bot=f.w*.2;
+      if(SC.shadow){g.shadowColor='rgba(0,0,0,.35)';g.shadowBlur=34*k;g.shadowOffsetY=10*k}
+      g.fillStyle='#fff';rr(g,-f.w/2,-f.h/2,f.w,f.h,6);g.fill();g.shadowColor='transparent';
+      var px=-f.w/2+pw,py=-f.h/2+pw,pwid=f.w-pw*2,phh=f.h-pw-bot;g.save();g.beginPath();g.rect(px,py,pwid,phh);g.clip();drawPhoto(g,cv,px,py,pwid,phh,{z:1,ox:0,oy:0});g.restore()}
+    else{
+      if(SC.shadow&&!f.flat){scPath(g,f,0);g.shadowColor='rgba(0,0,0,.35)';g.shadowBlur=34*k;g.shadowOffsetY=10*k;g.fillStyle='#000';g.fill();g.shadowColor='transparent'}
+      g.save();scPath(g,f,0);g.clip();drawPhoto(g,cv,-f.w/2,-f.h/2,f.w,f.h,{z:1,ox:0,oy:0});
+      if(SC.bw>0&&!f.flat){scPath(g,f,0);g.lineWidth=SC.bw*2;g.strokeStyle=SC.bc;g.stroke()}g.restore()}
+    if(opt.ui&&opt.sel===i){scPath(g,f,0);g.lineWidth=6/k*.5;g.strokeStyle='#7c3aed';g.stroke()}
+    g.restore()});
+  if(SC.arrow&&!opt.thumb){var ax=d.sw-60,ay=d.sh-70;g.font='700 34px '+DFONT.sans;var tw=g.measureText('SWIPE  →').width;g.fillStyle='rgba(0,0,0,.55)';rr(g,ax-tw-48,ay-36,tw+48,64,32);g.fill();g.fillStyle='#fff';g.textAlign='right';g.textBaseline='middle';g.fillText('SWIPE  →',ax-12,ay-4);g.textAlign='left';g.textBaseline='alphabetic'}
+  if(opt.ui){g.setLineDash([14/k*.5,10/k*.5]);g.strokeStyle='rgba(124,58,237,.9)';g.lineWidth=3/k*.5;for(var s=1;s<N;s++){g.beginPath();g.moveTo(s*d.sw,0);g.lineTo(s*d.sw,d.sh);g.stroke()}g.setLineDash([])}
+  g.restore();
+}
+function scBuild(){var d=scDims();SC.frames=SCP[SC.pat][1](SC.n,d.sw,d.sh);return d}
+var scPaint=raf(function(){
+  var d=scBuild(),T=SC.n*d.sw,cw=Math.min(1800,T),k=cw/T,cv=$('scStrip');cv.width=cw;cv.height=Math.round(d.sh*k);
+  scDraw(cv.getContext('2d'),k,0,d,{N:SC.n,frames:SC.frames,asg:SC.asg,sel:SC.sel,ui:true});
+  var sw=$('scSwipe');sw.innerHTML='';var cw2=380,k2=cw2/d.sw;
+  for(var i=0;i<SC.n;i++){var c=document.createElement('canvas');c.width=cw2;c.height=Math.round(d.sh*k2);scDraw(c.getContext('2d'),k2,i*d.sw,d,{N:SC.n,frames:SC.frames,asg:SC.asg});sw.appendChild(c)}
+  scLbl();
+  var pb=$('scPats').children;for(var p=0;p<pb.length;p++){var tc=pb[p].firstChild,td={sw:d.sw,sh:d.sh},fr=SCP[p][1](4,td.sw,td.sh),tk=tc.width/(4*td.sw);tc.height=Math.round(td.sh*tk);scDraw(tc.getContext('2d'),tk,0,td,{N:4,frames:fr,thumb:true});pb[p].classList.toggle('on',p===SC.pat)}
+  var tr=$('scTray');tr.innerHTML='';scPh().forEach(function(p,i){var c=document.createElement('canvas');c.width=108;c.height=108;drawPhoto(c.getContext('2d'),p,0,0,108,108,{z:1,ox:0,oy:0});c.onclick=function(){if(SC.sel<0){toast('Tap a frame in the preview first');return}SC.asg[SC.sel]=i;scPaint()};tr.appendChild(c)});
+  $('scNum').textContent=SC.n;$('scInfo').textContent=SC.n+' slides · 1080 × '+d.sh+' px each · '+(SC.photos.length?SC.photos.length+' photo'+(SC.photos.length>1?'s':''):'sample images (add your own)');
+});
+function scLbl(){var sw=$('scSwipe');if(!sw.firstChild)return;var i=Math.round(sw.scrollLeft/(sw.firstChild.offsetWidth+10))+1;$('scSwLbl').textContent='Slide '+Math.min(i,SC.n)+' of '+SC.n}
+$('scSwipe').addEventListener('scroll',scLbl);
+(function(){var b=$('scPats');SCP.forEach(function(p,i){var x=document.createElement('button');x.className='tpl';x.title=p[0];var c=document.createElement('canvas');c.width=360;c.height=112;x.appendChild(c);var l=document.createElement('span');l.textContent=p[0];x.appendChild(l);x.onclick=function(){SC.pat=i;SC.asg={};SC.sel=-1;scPaint()};b.appendChild(x)});
+  var sw=$('scSw');['#f4efe6','#ffffff','#111111','#fbcfe8','#bfdbfe','#bbf7d0','#fde68a','#7c3aed'].forEach(function(c){var x=document.createElement('button');x.className='sw';x.style.background=c;x.onclick=function(){SC.bg=c;$('scCol').value=c;scPaint()};sw.appendChild(x)});
+  var gr=$('scGr');DG.forEach(function(p,i){var x=document.createElement('button');x.className='sw g';x.style.background='linear-gradient(135deg,'+p[0]+','+p[1]+')';x.onclick=function(){SC.bgg=i;scPaint()};gr.appendChild(x)})})();
+function scBgUI(){$('scSw').classList.toggle('hidden',SC.bgm!=='solid');$('scColRow').classList.toggle('hidden',SC.bgm!=='solid');$('scGr').classList.toggle('hidden',SC.bgm!=='grad')}
+bindChips('scBgm','data-m',function(v){SC.bgm=v;scBgUI();scPaint()});
+bindChips('scRatio','data-r',function(v){SC.ratio=v;scPaint()});
+$('scCol').oninput=function(){SC.bg=this.value;scPaint()};$('scBc').oninput=function(){SC.bc=this.value;scPaint()};
+bindSlider('scBw',function(v){SC.bw=v;scPaint()});bindSlider('scRad',function(v){SC.rad=v;scPaint()});
+$('scShadow').onchange=function(){SC.shadow=this.checked;scPaint()};$('scArrow').onchange=function(){SC.arrow=this.checked;scPaint()};
+function scN(v){SC.n=Math.max(2,Math.min(10,v));SC.asg={};SC.sel=-1;scPaint()}
+$('scMinus').onclick=function(){scN(SC.n-1)};$('scPlus').onclick=function(){scN(SC.n+1)};
+$('scShuffle').onclick=function(){SC.shift++;SC.asg={};scPaint()};
+$('scClear').onclick=function(){SC.photos=[];SC.asg={};scPaint()};
+bindDrop('scDrop',function(fs){Promise.all(fs.map(function(f){return readImg(f,3200).then(function(c){return{c:c}},function(){return null})})).then(function(a){a.forEach(function(x){if(x)SC.photos.push(x)});SC.asg={};scPaint()})});
+$('scStrip').addEventListener('pointerdown',function(ev){
+  var r=this.getBoundingClientRect(),d=scDims(),T=SC.n*d.sw,x=(ev.clientX-r.left)/r.width*T,y=(ev.clientY-r.top)/r.width*T;SC.sel=-1;
+  for(var i=SC.frames.length-1;i>=0;i--){var f=SC.frames[i];if(f.solid)continue;var a=-f.rot*Math.PI/180,dx=x-f.x,dy=y-f.y,lx=dx*Math.cos(a)-dy*Math.sin(a),ly=dx*Math.sin(a)+dy*Math.cos(a);if(Math.abs(lx)<=f.w/2&&Math.abs(ly)<=f.h/2){SC.sel=i;break}}
+  scPaint()});
+function scSlideBlob(i,d){var c=document.createElement('canvas');c.width=d.sw;c.height=d.sh;scDraw(c.getContext('2d'),1,i*d.sw,d,{N:SC.n,frames:SC.frames,asg:SC.asg});return toBlob(c,'image/jpeg',.93)}
+$('scZip').onclick=function(){var b=this,d=scBuild(),files=[],p=Promise.resolve();b.disabled=true;
+  for(var i=0;i<SC.n;i++)(function(i){p=p.then(function(){return scSlideBlob(i,d)}).then(function(bl){return bl.arrayBuffer()}).then(function(ab){files.push({name:'slide-'+pad(i+1)+'.jpg',data:new Uint8Array(ab)})})})(i);
+  p.then(function(){return saveBlob('seamless-carousel-'+SC.n+'-slides.zip',makeZip(files))}).catch(function(e){toast('Something went wrong: '+e.message)}).then(function(){b.disabled=false})};
+$('scFull').onclick=function(){var d=scBuild(),c=document.createElement('canvas');c.width=d.sw*SC.n;c.height=d.sh;scDraw(c.getContext('2d'),1,0,d,{N:SC.n,frames:SC.frames,asg:SC.asg});toBlob(c,'image/jpeg',.92).then(function(b){return saveBlob('seamless-strip.jpg',b)})};
+scBgUI();
+
 route();
-window.__t={DS:DS,FD:FD,DF:DF};
+window.__t={DS:DS,FD:FD,DF:DF,SC:SC};
 window.__splitter={S:S,loadFile:loadFile,makeZip:makeZip};
 })();
 </script>
