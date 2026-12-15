@@ -80,7 +80,7 @@ footer{margin-top:26px;text-align:center;color:var(--mute);font-size:.82rem}
 .tray img:hover{border-color:var(--acc)}
 .layers{display:flex;flex-direction:column;gap:4px}.lrow{display:flex;gap:4px;align-items:center;border:1.5px solid var(--line);border-radius:8px;padding:2px}.lrow.on{border-color:var(--acc);background:var(--accsoft)}.lrow .ln{flex:1;text-align:left;border:0;background:none;font:inherit;font-size:.85rem;padding:6px 8px;cursor:pointer;color:var(--ink);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.lrow .lb{border:0;background:none;cursor:pointer;padding:6px 9px;font:inherit;color:var(--mute)}
 .fdgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;background:#fff;padding:3px;border-radius:0 0 10px 10px}.fdt{position:relative;overflow:hidden;cursor:grab;outline:3px solid transparent;outline-offset:-3px}.fdt canvas{width:100%;height:100%;object-fit:cover;display:block}.fdt.on{outline-color:var(--acc)}.fdt span{position:absolute;left:4px;top:4px;background:rgba(0,0,0,.6);color:#fff;border-radius:6px;font-size:.7rem;padding:1px 6px}.fdhead{display:flex;gap:16px;align-items:center;background:#fff;color:#111;padding:14px;border-radius:10px 10px 0 0}.fdhead canvas{width:76px;height:76px;border-radius:50%}.fdhead .st{display:flex;gap:18px;font-size:.75rem;color:#555}.fdhead .st b{display:block;font-size:1rem;color:#111}
-.scswipe{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.gal{max-height:min(52vh,460px);overflow:auto;padding:2px}.scswipe canvas{flex:0 0 auto;width:min(78%,240px);height:auto;scroll-snap-align:start;border-radius:6px;box-shadow:0 1px 6px rgba(0,0,0,.25)}.tray canvas{width:54px;height:54px;border-radius:8px;border:2px solid transparent;cursor:pointer;display:block}.tray canvas:hover{border-color:var(--acc)}.tpl.on{border-color:var(--acc);background:var(--accsoft)}.tpl canvas{border-radius:4px}
+.scswipe{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.gal{max-height:min(52vh,460px);overflow:auto;padding:2px}.scswipe canvas{flex:0 0 auto;width:min(78%,240px);height:auto;scroll-snap-align:start;border-radius:6px;box-shadow:0 1px 6px rgba(0,0,0,.25)}.tray canvas{width:54px;height:54px;border-radius:8px;border:2px solid transparent;cursor:pointer;display:block}.tray canvas:hover{border-color:var(--acc)}.tpl[aria-pressed=true]{border-color:var(--acc);background:var(--accsoft)}.tpl.on{border-color:var(--acc);background:var(--accsoft)}.tpl canvas{border-radius:4px}
 .tabs{display:flex;gap:4px;overflow-x:auto;margin:-4px 0 14px;padding-bottom:2px;scrollbar-width:none}.tab{flex:1 0 auto;border:0;background:transparent;font:inherit;font-weight:700;font-size:.8rem;padding:8px 10px;border-radius:9px;color:var(--mute);cursor:pointer;white-space:nowrap}.tab.on{background:var(--accsoft);color:var(--acc)}
 .tabOff{display:none!important}.tabbed .step+.step{border:0;margin-top:0;padding-top:0}.tabbed .step>h2{display:none}
 .nextbtn{display:block;margin:16px 0 0 auto;border:0;background:none;color:var(--acc);font:inherit;font-weight:700;font-size:.85rem;cursor:pointer;padding:4px 0}
@@ -417,29 +417,40 @@ a.tcard:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(80,40,160,.
       <div class="step"><h2>1 · Your image</h2>
         <label class="drop" id="edDrop"><div class="dt"><strong>Tap to choose an image</strong>or drag and drop it here</div><input type="file" accept="image/*" class="hidden"></label>
         <div class="chips" style="margin-top:10px"><button class="chip" id="edCropBtn">✂ Crop</button><button class="chip" id="edAuto">✨ Auto enhance</button><button class="chip" id="edRotL">⟲ Rotate</button><button class="chip" id="edRotR">⟳ Rotate</button><button class="chip" id="edFlipH">⇋ Flip</button><button class="chip" id="edFlipV">⇅ Flip</button></div>
+        <div class="lbl">Straighten <b id="edangV"></b></div><input type="range" id="edang" min="-45" max="45" step=".5" value="0" style="width:100%">
       </div>
-      <div class="step"><h2>2 · Filters</h2>
-        <div class="chips" id="edPre"></div>
+      <div class="step"><h2>2 · Looks</h2>
+        <div class="hint" style="margin:0 0 10px">Tap a look. It shows on your own photo once you add one.</div>
+        <div class="tpls gal" id="edPre"></div>
+      </div>
+      <div class="step"><h2>3 · Tune</h2>
+        <div class="dlbar" style="margin:0 0 6px"><button class="btn ghost" id="edAuto2">✨ Auto enhance</button><button class="btn ghost" id="edReset">Reset</button></div>
+        <div class="lbl" style="font-weight:700">Light and color</div>
         <div class="lbl">Brightness <b id="edbV"></b></div><input type="range" id="edb" min="-100" max="100" value="0" style="width:100%">
         <div class="lbl">Contrast <b id="edcV"></b></div><input type="range" id="edc" min="-100" max="100" value="0" style="width:100%">
         <div class="lbl">Color intensity <b id="edsV"></b></div><input type="range" id="eds" min="-100" max="100" value="0" style="width:100%">
         <div class="lbl">Warmth <b id="edwV"></b></div><input type="range" id="edw" min="-100" max="100" value="0" style="width:100%">
+        <div class="lbl">Tint (green ↔ magenta) <b id="edtintV"></b></div><input type="range" id="edtint" min="-100" max="100" value="0" style="width:100%">
         <div class="lbl">Highlights <b id="edhlV"></b></div><input type="range" id="edhl" min="-100" max="100" value="0" style="width:100%">
         <div class="lbl">Shadows <b id="edshV"></b></div><input type="range" id="edsh" min="-100" max="100" value="0" style="width:100%">
+        <div class="lbl">Fade <b id="edfadeV"></b></div><input type="range" id="edfade" min="0" max="100" value="0" style="width:100%">
+        <div class="lbl" style="font-weight:700;margin-top:14px">Detail</div>
+        <div class="lbl">Structure (local contrast) <b id="edstrV"></b></div><input type="range" id="edstr" min="0" max="100" value="0" style="width:100%">
         <div class="lbl">Sharpen <b id="edshpV"></b></div><input type="range" id="edshp" min="0" max="100" value="0" style="width:100%">
         <div class="lbl">Soften / glow <b id="edsoftV"></b></div><input type="range" id="edsoft" min="0" max="100" value="0" style="width:100%">
+        <div class="lbl" style="font-weight:700;margin-top:14px">Effects</div>
+        <div class="lbl">Lens blur (focus on center) <b id="edblurV"></b></div><input type="range" id="edblur" min="0" max="100" value="0" style="width:100%">
         <div class="lbl">Vignette <b id="edvigV"></b></div><input type="range" id="edvig" min="0" max="100" value="0" style="width:100%">
         <div class="lbl">Film grain <b id="edgrV"></b></div><input type="range" id="edgr" min="0" max="100" value="0" style="width:100%">
-        <button class="btn ghost" id="edReset" style="margin-top:12px">Reset adjustments</button>
       </div>
-      <div class="step"><h2>3 · Border and corners</h2>
+      <div class="step"><h2>4 · Border and corners</h2>
         <div class="lbl">Border <b id="edbdV"></b></div><input type="range" id="edbd" min="0" max="15" step=".5" value="0" style="width:100%">
         <div class="row" style="margin-top:8px"><span class="hint" style="margin:0">Border color</span><input type="color" id="edbdc" value="#ffffff" class="col"></div>
         <div class="lbl">Rounded corners <b id="edradV"></b> <span class="hint" style="margin:0">(50 = circle on a square)</span></div><input type="range" id="edrad" min="0" max="50" value="0" style="width:100%">
         <label class="lbl" style="display:flex;gap:8px;align-items:center;cursor:pointer"><input type="checkbox" id="edT" checked> Transparent outside corners (PNG)</label>
         <div class="row"><span class="hint" style="margin:0">Fill color otherwise</span><input type="color" id="edbg" value="#ffffff" class="col"></div>
       </div>
-      <div class="step"><h2>4 · Text</h2>
+      <div class="step"><h2>5 · Text</h2>
         <input type="text" id="edtxt" class="txt" placeholder="Type your text (drag it on the preview)" maxlength="80">
         <div class="lbl">Size <b id="edtszV"></b></div><input type="range" id="edtsz" min="2" max="25" value="8" style="width:100%">
         <div class="chips" id="edfont" style="margin-top:8px"><button class="chip" data-n="sans" aria-pressed="true">Sans</button><button class="chip" data-n="serif" aria-pressed="false">Serif</button><button class="chip" data-n="mono" aria-pressed="false">Mono</button></div>
@@ -1394,38 +1405,50 @@ $('rzDl').onclick=function(){
 };
 
 /* ===== Edit photo ===== */
-var EP=[['none','Original',0,0,0,0,0,0],['vivid','Vivid',5,15,35,0,0,0],['warm','Warm',3,5,10,40,0,0],['cool','Cool',0,5,0,-40,0,0],['bw','Black & white',0,15,0,0,1,0],['sepia','Sepia',0,0,0,0,0,1],['fade','Fade',12,-25,-20,0,0,0],['drama','Dramatic',-8,40,-10,-10,0,0]];
-var ES={base:null,F:null,b:0,c:0,s:0,w:0,hl:0,sh:0,shp:0,soft:0,vig:0,grain:0,gray:0,sepia:0,bd:0,bdc:'#ffffff',rad:0,T:true,bg:'#ffffff',txt:'',tsz:8,tcol:'#ffffff',font:'sans',bold:true,tx:.5,ty:.85,fmt:'png'};
-(function(){var b=$('edPre');EP.forEach(function(p,i){var x=document.createElement('button');x.className='chip';x.dataset.p=i;x.textContent=p[1];x.setAttribute('aria-pressed',i===0?'true':'false');b.appendChild(x)})})();
-bindChips('edPre','data-p',function(i){var p=EP[i];ES.b=p[2];ES.c=p[3];ES.s=p[4];ES.w=p[5];ES.gray=p[6];ES.sepia=p[7];
-  [['edb',ES.b],['edc',ES.c],['eds',ES.s],['edw',ES.w]].forEach(function(x){$(x[0]).value=x[1];$(x[0]+'V').textContent=x[1]});edFilter();edPaint()});
-function edFilter(){
-  var B=ES.base;if(!B)return;
-  var F=ES.F||(ES.F=document.createElement('canvas'));F.width=B.width;F.height=B.height;
-  var g=F.getContext('2d'),W=F.width,H=F.height;g.drawImage(B,0,0);
-  if(ES.soft){var f=2+ES.soft/12,sm=document.createElement('canvas');sm.width=Math.max(1,Math.round(W/f));sm.height=Math.max(1,Math.round(H/f));
-    var sg=sm.getContext('2d');sg.imageSmoothingQuality='high';sg.drawImage(B,0,0,sm.width,sm.height);g.imageSmoothingQuality='high';g.globalAlpha=Math.min(1,ES.soft/100*.9);g.drawImage(sm,0,0,W,H);g.globalAlpha=1}
-  var tone=ES.b||ES.c||ES.s||ES.w||ES.hl||ES.sh||ES.shp||ES.grain||ES.gray||ES.sepia;
+var EZ={b:0,c:0,s:0,w:0,hl:0,sh:0,shp:0,soft:0,vig:0,grain:0,str:0,fade:0,tint:0,blur:0,gray:0,sepia:0};
+var EP=[['Original',{}],['Pop',{c:18,s:30,str:25}],['Portrait',{b:6,c:-5,s:8,w:8,soft:12,sh:12}],['Smooth',{soft:30,c:-8,b:4}],['Accentuate',{str:40,s:18,c:10}],['Faded glow',{fade:30,soft:35,b:8,s:-10,w:10}],['Morning',{w:25,b:10,hl:-10,soft:15,s:10}],['Bright',{b:20,c:6,s:12,sh:20}],['Fine art',{c:22,s:-25,str:35,vig:20,fade:12}],['Drama',{c:35,s:-10,str:60,vig:25,shp:20}],['HDR',{str:70,sh:35,hl:-25,s:20}],['Sunset',{w:40,s:25,tint:12,vig:15}],['Cool',{w:-35,s:8,c:8}],['Vintage',{w:25,fade:25,s:-12,vig:30,grain:25,tint:8}],['Film',{fade:18,c:8,grain:35,w:6,s:-8}],['Moody',{b:-10,c:20,s:-20,w:-10,vig:30,fade:10}],['Noir',{gray:1,c:35,vig:35,grain:20}],['Silver',{gray:1,c:12,fade:15,soft:10}],['Sepia',{sepia:1,c:5,vig:15}]];
+var ES={base:null,F:null,b:0,c:0,s:0,w:0,hl:0,sh:0,shp:0,soft:0,vig:0,grain:0,gray:0,sepia:0,bd:0,bdc:'#ffffff',rad:0,T:true,bg:'#ffffff',txt:'',tsz:8,tcol:'#ffffff',font:'sans',bold:true,tx:.5,ty:.85,fmt:'png',str:0,fade:0,tint:0,blur:0,ang:0};
+(function(){var b=$('edPre');EP.forEach(function(p,i){var x=document.createElement('button');x.className='tpl';x.dataset.p=i;x.setAttribute('aria-pressed',i===0?'true':'false');var c=document.createElement('canvas');c.width=110;c.height=110;x.appendChild(c);var l=document.createElement('span');l.textContent=p[0];x.appendChild(l);b.appendChild(x)})})();
+function edThumbs(){var base=ES.base||scSamples()[0],k=110/Math.max(base.width,base.height),sm=document.createElement('canvas');sm.width=Math.max(1,Math.round(base.width*k));sm.height=Math.max(1,Math.round(base.height*k));sm.getContext('2d').drawImage(base,0,0,sm.width,sm.height);
+  [].forEach.call($('edPre').children,function(btn,i){var P=Object.assign({},EZ,EP[i][1]),F=btn.firstChild;P.ang=0;edRender(sm,F,P)})}
+edThumbs();
+bindChips('edPre','data-p',function(i){var p=Object.assign({},EZ,EP[i][1]);EDS.forEach(function(q){if(q[1]!=='ang')ES[q[1]]=p[q[1]]||0});ES.gray=p.gray||0;ES.sepia=p.sepia||0;edSyncUI();edFilter();edPaint()});
+function edFilter(){var B=ES.base;if(!B)return;edRender(B,ES.F||(ES.F=document.createElement('canvas')),ES)}
+function edRender(B,F,P){
+  var W=B.width,H=B.height;F.width=W;F.height=H;var g=F.getContext('2d');
+  if(P.ang){var an=P.ang*Math.PI/180,sc=Math.abs(Math.cos(an))+Math.abs(Math.sin(an))*Math.max(W/H,H/W);g.save();g.translate(W/2,H/2);g.rotate(an);g.scale(sc,sc);g.drawImage(B,-W/2,-H/2);g.restore()}else g.drawImage(B,0,0);
+  if(P.soft){var f=2+P.soft/12,sm=document.createElement('canvas');sm.width=Math.max(1,Math.round(W/f));sm.height=Math.max(1,Math.round(H/f));
+    var sg=sm.getContext('2d');sg.imageSmoothingQuality='high';sg.drawImage(F,0,0,sm.width,sm.height);g.imageSmoothingQuality='high';g.globalAlpha=Math.min(1,P.soft/100*.9);g.drawImage(sm,0,0,W,H);g.globalAlpha=1}
+  var tone=P.b||P.c||P.s||P.w||P.hl||P.sh||P.shp||P.grain||P.gray||P.sepia||P.fade||P.tint;
   if(tone){
-    var id=g.getImageData(0,0,W,H),d=id.data,br=ES.b*2.55,c2=ES.c*2.55,cf=(259*(c2+255))/(255*(259-c2)),sat=1+ES.s/100,wm=ES.w*.5,hl=ES.hl*.6,sh=ES.sh*.6,gr=ES.grain*.9;
+    var id=g.getImageData(0,0,W,H),d=id.data,br=P.b*2.55,c2=P.c*2.55,cf=(259*(c2+255))/(255*(259-c2)),sat=1+P.s/100,wm=P.w*.5,hl=P.hl*.6,sh=P.sh*.6,gr=P.grain*.9,fd=P.fade/100,tn=P.tint;
     for(var i=0;i<d.length;i+=4){
-      var r=d[i]+br+wm,gg=d[i+1]+br,b=d[i+2]+br-wm;
+      var r=d[i]+br+wm+tn*.15,gg=d[i+1]+br-tn*.3,b=d[i+2]+br-wm+tn*.15;
       if(hl||sh){var l=(.299*r+.587*gg+.114*b)/255;l=l<0?0:l>1?1:l;var k=sh*(1-l)*(1-l)+hl*l*l;r+=k;gg+=k;b+=k}
       r=cf*(r-128)+128;gg=cf*(gg-128)+128;b=cf*(b-128)+128;
       var y=.299*r+.587*gg+.114*b;
       r=y+(r-y)*sat;gg=y+(gg-y)*sat;b=y+(b-y)*sat;
-      if(ES.gray){var y2=.299*r+.587*gg+.114*b;r=gg=b=y2}
-      if(ES.sepia){var sr=.393*r+.769*gg+.189*b,sg=.349*r+.686*gg+.168*b,sb=.272*r+.534*gg+.131*b;r=sr;gg=sg;b=sb}
+      if(fd){r=r*(1-.16*fd)+40*fd;gg=gg*(1-.16*fd)+40*fd;b=b*(1-.16*fd)+44*fd}
+      if(P.gray){var y2=.299*r+.587*gg+.114*b;r=gg=b=y2}
+      if(P.sepia){var sr=.393*r+.769*gg+.189*b,sg=.349*r+.686*gg+.168*b,sb=.272*r+.534*gg+.131*b;r=sr;gg=sg;b=sb}
       if(gr){var n=(Math.random()-.5)*gr;r+=n;gg+=n;b+=n}
       d[i]=r;d[i+1]=gg;d[i+2]=b;
     }
-    if(ES.shp){var a=ES.shp/100*.8,src=new Uint8ClampedArray(d),w4=W*4;
+    if(P.shp){var a=P.shp/100*.8,src=new Uint8ClampedArray(d),w4=W*4;
       for(var yy=1;yy<H-1;yy++)for(var xx=1;xx<W-1;xx++){var p=yy*w4+xx*4;
         for(var ch=0;ch<3;ch++){var q=p+ch;d[q]=src[q]*(1+4*a)-a*(src[q-4]+src[q+4]+src[q-w4]+src[q+w4])}}}
     g.putImageData(id,0,0);
   }
-  if(ES.vig){var m=Math.min(W,H),dg=Math.sqrt(W*W+H*H),rg=g.createRadialGradient(W/2,H/2,m*.25,W/2,H/2,dg*.55);
-    rg.addColorStop(0,'rgba(0,0,0,0)');rg.addColorStop(1,'rgba(0,0,0,'+(ES.vig/100*.85)+')');g.fillStyle=rg;g.fillRect(0,0,W,H)}
+  if(P.str){var bw=Math.max(8,Math.round(Math.max(W,H)/22)),bs=document.createElement('canvas');bs.width=Math.max(8,Math.round(W*bw/Math.max(W,H)));bs.height=Math.max(8,Math.round(H*bw/Math.max(W,H)));
+    var bg=bs.getContext('2d');bg.imageSmoothingQuality='high';bg.drawImage(F,0,0,bs.width,bs.height);var bl=document.createElement('canvas');bl.width=W;bl.height=H;var bg2=bl.getContext('2d');bg2.imageSmoothingQuality='high';bg2.drawImage(bs,0,0,W,H);
+    var o=g.getImageData(0,0,W,H),od=o.data,bd=bg2.getImageData(0,0,W,H).data,am=P.str/100*1.6;
+    for(var j=0;j<od.length;j+=4){od[j]+=(od[j]-bd[j])*am;od[j+1]+=(od[j+1]-bd[j+1])*am;od[j+2]+=(od[j+2]-bd[j+2])*am}
+    g.putImageData(o,0,0)}
+  if(P.blur){var f2=4+P.blur/6,t1=document.createElement('canvas');t1.width=Math.max(2,Math.round(W/f2));t1.height=Math.max(2,Math.round(H/f2));var tg=t1.getContext('2d');tg.imageSmoothingQuality='high';tg.drawImage(F,0,0,t1.width,t1.height);
+    var t2=document.createElement('canvas');t2.width=W;t2.height=H;var t2g=t2.getContext('2d');t2g.imageSmoothingQuality='high';t2g.drawImage(t1,0,0,W,H);
+    var mm=Math.min(W,H),mg=t2g.createRadialGradient(W/2,H/2,mm*.18,W/2,H/2,mm*.62);mg.addColorStop(0,'rgba(0,0,0,0)');mg.addColorStop(1,'rgba(0,0,0,1)');t2g.globalCompositeOperation='destination-in';t2g.fillStyle=mg;t2g.fillRect(0,0,W,H);g.drawImage(t2,0,0)}
+  if(P.vig){var m=Math.min(W,H),dg=Math.sqrt(W*W+H*H),rg=g.createRadialGradient(W/2,H/2,m*.25,W/2,H/2,dg*.55);
+    rg.addColorStop(0,'rgba(0,0,0,0)');rg.addColorStop(1,'rgba(0,0,0,'+(P.vig/100*.85)+')');g.fillStyle=rg;g.fillRect(0,0,W,H)}
 }
 function edCompose(){
   var F=ES.F;if(!F)return null;
@@ -1452,18 +1475,19 @@ var edPaint=raf(function(){
   cv.getContext('2d').drawImage(c,0,0,cv.width,cv.height);
   $('edInfo').textContent=c.width+' × '+c.height+' px';
 });
-function edLoad(c){crClose();ES.base=c;edFilter();edPaint()}
+function edLoad(c){crClose();ES.base=c;edFilter();edPaint();edThumbs()}
 bindDrop('edDrop',function(fs){readImg(fs[0],3000).then(function(c){setDrop('edDrop',fs[0].name);edLoad(c)},function(e){toast(e.message)})});
-function edTransform(fn){if(!ES.base)return;var B=ES.base,c=document.createElement('canvas'),g;fn(B,c);ES.base=c;edFilter();edPaint()}
+function edTransform(fn){if(!ES.base)return;var B=ES.base,c=document.createElement('canvas'),g;fn(B,c);ES.base=c;edFilter();edPaint();edThumbs()}
 $('edRotR').onclick=function(){edTransform(function(B,c){c.width=B.height;c.height=B.width;var g=c.getContext('2d');g.translate(c.width,0);g.rotate(Math.PI/2);g.drawImage(B,0,0)})};
 $('edRotL').onclick=function(){edTransform(function(B,c){c.width=B.height;c.height=B.width;var g=c.getContext('2d');g.translate(0,c.height);g.rotate(-Math.PI/2);g.drawImage(B,0,0)})};
 $('edFlipH').onclick=function(){edTransform(function(B,c){c.width=B.width;c.height=B.height;var g=c.getContext('2d');g.translate(c.width,0);g.scale(-1,1);g.drawImage(B,0,0)})};
 $('edFlipV').onclick=function(){edTransform(function(B,c){c.width=B.width;c.height=B.height;var g=c.getContext('2d');g.translate(0,c.height);g.scale(1,-1);g.drawImage(B,0,0)})};
 var edFilterRaf=raf(function(){edFilter();edPaint()});
-var EDS=[['edb','b'],['edc','c'],['eds','s'],['edw','w'],['edhl','hl'],['edsh','sh'],['edshp','shp'],['edsoft','soft'],['edvig','vig'],['edgr','grain']];
+var EDS=[['edtint','tint'],['edfade','fade'],['edstr','str'],['edblur','blur'],['edang','ang'],['edb','b'],['edc','c'],['eds','s'],['edw','w'],['edhl','hl'],['edsh','sh'],['edshp','shp'],['edsoft','soft'],['edvig','vig'],['edgr','grain']];
 EDS.forEach(function(p){bindSlider(p[0],function(v){ES[p[1]]=v;edFilterRaf()})});
 function edSyncUI(){EDS.forEach(function(p){$(p[0]).value=ES[p[1]];$(p[0]+'V').textContent=ES[p[1]]})}
 $('edReset').onclick=function(){EDS.forEach(function(p){ES[p[1]]=0});ES.gray=0;ES.sepia=0;edSyncUI();pick('edPre','data-p','0');edFilter();edPaint()};
+$('edAuto2').onclick=function(){$('edAuto').click()};
 $('edAuto').onclick=function(){
   if(!ES.base){toast('Choose an image first');return}
   var B=ES.base,s=Math.min(1,100/Math.max(B.width,B.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(B.width*s));c.height=Math.max(1,Math.round(B.height*s));
@@ -1538,7 +1562,7 @@ $('edCropBtn').onclick=crOpen;$('crCancel').onclick=crClose;
 $('crApply').onclick=function(){
   var c=document.createElement('canvas');c.width=Math.max(1,Math.round(CR.w));c.height=Math.max(1,Math.round(CR.h));
   c.getContext('2d').drawImage(ES.base,Math.round(CR.x),Math.round(CR.y),c.width,c.height,0,0,c.width,c.height);
-  ES.base=c;edFilter();edPaint();crClose();
+  ES.base=c;edFilter();edPaint();crClose();edThumbs();
 };
 
 /* ===== Quote card ===== */
