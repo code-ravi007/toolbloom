@@ -96,6 +96,8 @@ footer{margin-top:26px;text-align:center;color:var(--mute);font-size:.82rem}
 .sbtn{display:block;width:100%;margin-top:8px;border:0;background:none;color:var(--acc);font:inherit;font-weight:600;font-size:.82rem;cursor:pointer;padding:4px;text-align:center}.sbtn:disabled{opacity:.6}
 .how{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-size:.82rem;color:var(--mute)}.how b{background:var(--accsoft);color:var(--acc);border-radius:99px;padding:3px 10px;font-weight:700}
 @media(min-width:821px){.layout>.card.tabbed{position:sticky;top:70px;max-height:calc(100vh - 90px);overflow:auto}}
+.icprev{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap;padding:10px 4px}.icit{display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--mute);font-size:.75rem}.icit canvas{background:repeating-conic-gradient(#e5e5ea 0 25%,#fff 0 50%) 0 0/12px 12px;border-radius:4px}
+.ftrow{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.ftrow:last-child{border:0}.ftl{flex:0 0 108px;font-size:.78rem;color:var(--mute);font-weight:600}.ftv{flex:1;min-width:0;font-size:1.15rem;word-break:break-word}
 .tpls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .tpls.wide{grid-template-columns:repeat(2,1fr)}
 .tpl{border:1.5px solid var(--line);background:transparent;border-radius:10px;padding:6px;cursor:pointer;color:var(--mute);font:inherit;font-size:.7rem;display:flex;flex-direction:column;align-items:center;gap:4px}
@@ -635,6 +637,81 @@ a.tcard:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(80,40,160,.
    </div>
   </div>
 
+  <div id="psTab" class="hidden">
+   <div class="layout">
+    <div class="card">
+      <div class="step"><h2>1 · Your photo</h2><label class="drop" id="psDrop"><div class="dt"><strong>Tap to choose a photo</strong>A front-facing photo of your face works best</div><input type="file" accept="image/*" class="hidden"></label>
+        <div class="hint">Tip: stand in front of a plain light wall, face the camera and keep a neutral expression.</div></div>
+      <div class="step"><h2>2 · Size</h2><div class="chips" id="psSize"></div><div class="hint" id="psSizeInfo"></div></div>
+      <div class="step"><h2>3 · Position</h2>
+        <div class="lbl">Zoom <b id="psZV"></b></div><input type="range" id="psZ" min="100" max="300" value="100" style="width:100%">
+        <div class="lbl">Brightness <b id="psBrV"></b></div><input type="range" id="psBr" min="-30" max="30" value="0" style="width:100%">
+        <div class="hint">Drag the photo in the preview to move it. Keep the head inside the oval guide.</div>
+        <label class="lbl" style="display:flex;gap:8px;align-items:center;cursor:pointer"><input type="checkbox" id="psGuide" checked> Show the face guide</label></div>
+    </div>
+    <div>
+      <div class="card"><h2>Preview</h2><div class="srcwrap"><canvas id="psPv" style="touch-action:none;cursor:grab;max-height:70vh"></canvas></div><div class="hint" id="psInfo">Add a photo to start.</div></div>
+      <div class="card" style="margin-top:16px"><h2>Download</h2><div class="dlbar"><button class="btn" id="psDl">Single photo (JPG)</button><button class="btn" id="psSheet">Print sheet 4×6 in (JPG)</button></div><div class="hint">The print sheet repeats your photo as many times as fit, ready to print at a photo shop or at home at 300 dpi. Check your country’s rules before you submit it.</div></div>
+    </div>
+   </div>
+  </div>
+
+  <div id="upTab" class="hidden">
+   <div class="layout">
+    <div class="card">
+      <div class="step"><h2>1 · Your image</h2><label class="drop" id="upDrop"><div class="dt"><strong>Tap to choose an image</strong>or drag and drop it here</div><input type="file" accept="image/*" class="hidden"></label></div>
+      <div class="step"><h2>2 · Enlarge</h2><div class="lbl">Make it</div><div class="chips" id="upScale"><button class="chip" data-s="2" aria-pressed="true">2× bigger</button><button class="chip" data-s="3" aria-pressed="false">3× bigger</button><button class="chip" data-s="4" aria-pressed="false">4× bigger</button></div>
+        <div class="lbl">Sharpen <b id="upShV"></b></div><input type="range" id="upSh" min="0" max="100" value="40" style="width:100%">
+        <div class="lbl">Output</div><div class="chips" id="upFmt"><button class="chip" data-f="png" aria-pressed="true">PNG</button><button class="chip" data-f="jpg" aria-pressed="false">JPG</button></div>
+        <button class="btn" id="upGo" style="margin-top:14px">Enlarge image</button>
+        <div class="hint">This enlarges with smooth resampling and sharpening. It makes pictures bigger and crisper for printing and posting, but it cannot invent detail the way AI upscalers do. The largest side is capped at 8000 px.</div></div>
+    </div>
+    <div>
+      <div class="card"><h2>Result</h2><div class="empty" id="upEmpty" style="padding:40px 0">Add an image, then press Enlarge.</div><div class="srcwrap"><canvas id="upPv" class="hidden"></canvas></div><div class="hint" id="upInfo"></div></div>
+      <div class="card hidden" style="margin-top:16px" id="upDlCard"><h2>Download</h2><button class="btn" id="upDl">Download enlarged image</button></div>
+    </div>
+   </div>
+  </div>
+
+  <div id="cnTab" class="hidden">
+   <div class="layout">
+    <div class="card">
+      <div class="step"><h2>1 · Your image</h2><label class="drop" id="cnDrop"><div class="dt"><strong>Tap to choose an image</strong>Hide faces, plates, addresses or screens</div><input type="file" accept="image/*" class="hidden"></label></div>
+      <div class="step"><h2>2 · Hide areas</h2><div class="chips" id="cnMode"><button class="chip" data-m="blur" aria-pressed="true">Blur</button><button class="chip" data-m="pixel" aria-pressed="false">Pixelate</button><button class="chip" data-m="black" aria-pressed="false">Black box</button></div>
+        <div class="lbl">Strength <b id="cnStV"></b></div><input type="range" id="cnSt" min="1" max="100" value="60" style="width:100%">
+        <div class="dlbar"><button class="btn ghost" id="cnUndo">Undo last</button><button class="btn ghost" id="cnClear">Clear all</button></div>
+        <div class="hint">Drag on the picture to draw a box over the part you want to hide.</div></div>
+    </div>
+    <div>
+      <div class="card"><h2>Picture</h2><div class="empty" id="cnEmpty" style="padding:40px 0">Add an image to start.</div><div class="srcwrap"><canvas id="cnPv" class="hidden" style="touch-action:none;cursor:crosshair"></canvas></div></div>
+      <div class="card" style="margin-top:16px"><h2>Download</h2><button class="btn" id="cnDl">Download image</button><div class="hint">Pixelate and Black box are the safest. Light blur can sometimes be reversed, so use a strong setting for sensitive details.</div></div>
+    </div>
+   </div>
+  </div>
+
+  <div id="icTab" class="hidden">
+   <div class="layout">
+    <div class="card">
+      <div class="step"><h2>1 · Logo or image</h2><label class="drop" id="icDrop"><div class="dt"><strong>Tap to choose your logo</strong>A square image works best</div><input type="file" accept="image/*" class="hidden"></label></div>
+      <div class="step"><h2>2 · Style</h2><div class="lbl">Shape</div><div class="chips" id="icShape"><button class="chip" data-s="sq" aria-pressed="false">Square</button><button class="chip" data-s="rd" aria-pressed="true">Rounded</button><button class="chip" data-s="ci" aria-pressed="false">Circle</button></div>
+        <div class="lbl">Padding <b id="icPadV"></b></div><input type="range" id="icPad" min="0" max="30" value="8" style="width:100%">
+        <div class="lbl">Background</div><div class="chips" id="icBgm"><button class="chip" data-b="none" aria-pressed="true">Transparent</button><button class="chip" data-b="color" aria-pressed="false">Color</button></div>
+        <div class="row" style="margin-top:8px"><span class="hint" style="margin:0">Color</span><input type="color" id="icBg" value="#ffffff" class="col"></div></div>
+    </div>
+    <div>
+      <div class="card"><h2>Preview</h2><div class="icprev" id="icPrev"><div class="empty" style="padding:40px 0">Add a logo to preview your icons.</div></div></div>
+      <div class="card" style="margin-top:16px"><h2>Download</h2><button class="btn" id="icDl">Download icon pack (ZIP)</button><div class="hint">Includes favicon.ico, PNGs from 16 to 512 px, an Apple touch icon and the HTML tags to paste in your site.</div></div>
+    </div>
+   </div>
+  </div>
+
+  <div id="ftTab" class="hidden">
+   <div class="layout">
+    <div class="card"><div class="step"><h2>Your text</h2><textarea id="ftIn" class="txt" rows="3" maxlength="200">Toolbloom</textarea><div class="hint">Type once, then tap any style to copy it. Paste it into your Instagram bio, TikTok name, captions or comments.</div></div></div>
+    <div><div class="card"><h2>Pick a style</h2><div id="ftList"></div><div class="hint">Some apps and older phones may show a few of these styles as empty boxes.</div></div></div>
+   </div>
+  </div>
+
   <div id="reelTab" class="hidden">
    <div class="layout">
     <div class="card">
@@ -1079,6 +1156,11 @@ var TOOLS=[
  {id:'color-palette',panel:'palTab',cat:'utility',icon:'🎨',title:'Color palette picker',desc:'Pull the main colors from a photo and copy HEX codes.',h1:'Free color palette from image',lead:'Extract a palette from any image or tap the picture to pick exact colors.'},
  {id:'qr-code',panel:'qrTab',cat:'utility',icon:'🔲',title:'QR code maker',desc:'Create a QR code for a link or Wi-Fi, with your colors.',h1:'Free QR code generator',lead:'Make a QR code for a link, text or Wi-Fi and download it as a PNG.'},
  {id:'feed-preview',panel:'fdTab',cat:'social',icon:'🧩',title:'Instagram feed planner',desc:'Preview how your next posts look in your profile grid.',h1:'Free Instagram feed preview and planner',lead:'Add your photos, drag to reorder and see your profile grid before you post. Download them in posting order.'},
+ {id:'passport-photo',panel:'psTab',cat:'photo',icon:'🪪',title:'Passport photo maker',desc:'Crop to passport and visa sizes and print a 4×6 sheet.',h1:'Free passport photo maker',lead:'Crop your photo to the right size for your passport or visa and download a ready-to-print sheet.'},
+ {id:'enlarge-image',panel:'upTab',cat:'photo',icon:'🔍',title:'Enlarge & sharpen',desc:'Make small pictures 2×, 3× or 4× bigger and crisper.',h1:'Free image enlarger and sharpener',lead:'Make a small picture bigger with smooth resampling and sharpening. Good for printing and posting.'},
+ {id:'blur-censor',panel:'cnTab',cat:'photo',icon:'🫥',title:'Blur & hide areas',desc:'Blur, pixelate or black out faces, plates and private details.',h1:'Free blur and censor tool for photos',lead:'Draw a box over anything private and blur, pixelate or black it out before you share.'},
+ {id:'icon-maker',panel:'icTab',cat:'utility',icon:'🧿',title:'Favicon & app icon maker',desc:'Turn a logo into favicon.ico and every icon size in a ZIP.',h1:'Free favicon and app icon generator',lead:'Upload a logo and get favicon.ico, Apple touch icon and PNG icons from 16 to 512 px.'},
+ {id:'fancy-text',how:['Type your text','Tap Copy','Paste anywhere'],panel:'ftTab',cat:'social',icon:'𝓐',title:'Fancy text generator',desc:'Cool fonts for Instagram bios, captions and usernames. Tap to copy.',h1:'Free fancy text and cool font generator',lead:'Type your text and copy it in bold, script, gothic, bubble and many more styles.'},
  {id:'images-to-pdf',panel:'pdfTab',cat:'utility',icon:'📄',title:'Images to PDF',desc:'Combine photos into one PDF file.',h1:'Free images to PDF converter',lead:'Put your images in order and create a single PDF. Nothing is uploaded.'}
 ];
 var PANELS={};TOOLS.forEach(function(t){if(t.panel)PANELS[t.id]=t.panel});
@@ -1109,7 +1191,7 @@ function route(){
   }
   $('home').classList.add('hidden');$('toolView').classList.remove('hidden');
   var shown=t.panel;TOOLS.forEach(function(x){if(x.panel&&x.panel!==shown)$(x.panel).classList.add('hidden')});$(shown).classList.remove('hidden');
-  var hw=$(shown).dataset.tabs,hx=$('toolHow');hx.innerHTML='';(hw?hw.split('|').concat(['Download']):['Add your image','Adjust','Download']).forEach(function(x,i,a){var b=document.createElement('b');b.textContent=(i+1)+' '+x;hx.appendChild(b)});var fr=document.createElement('span');fr.textContent='Free · no login · stays on your device';hx.appendChild(fr);
+  var hw=$(shown).dataset.tabs,hx=$('toolHow');hx.innerHTML='';(t.how?t.how:hw?hw.split('|').concat(['Download']):['Add your image','Adjust','Download']).forEach(function(x,i,a){var b=document.createElement('b');b.textContent=(i+1)+' '+x;hx.appendChild(b)});var fr=document.createElement('span');fr.textContent='Free · no login · stays on your device';hx.appendChild(fr);
   $('toolName').textContent=t.title;$('toolH1').textContent=t.h1;$('toolLead').textContent=t.lead;document.title=t.h1+' | Toolbloom';
   var mc=$('moreCards');mc.innerHTML='';TOOLS.filter(function(x){return x.panel&&x.id!==t.id}).slice(0,4).forEach(function(x){mc.appendChild(tCard(x))});
   [].forEach.call($('tnav').children,function(a){a.classList.remove('on')});
@@ -2514,6 +2596,85 @@ function faqHtml(){return FAQS.map(function(q){return '<details class="faq"><sum
 })();
 function showPage(h){var p=PAGES[h];$('home').classList.add('hidden');$('toolView').classList.add('hidden');$('pageView').classList.remove('hidden');
   $('pgTitle').textContent=p[0];$('pgTitle2').textContent=p[0];$('pgBody').innerHTML=p[1];document.title=p[0]+' | Toolbloom';window.scrollTo(0,0);[].forEach.call($('tnav').children,function(a){a.classList.remove('on')})}
+
+
+/* ===== Passport photo ===== */
+var PS={img:null,sz:0,z:1,ox:0,oy:0,br:0,g:true},PSZ=[['US passport 2×2 in',600,600],['UK / EU / India 35×45 mm',413,531],['Canada 50×70 mm',591,827],['China visa 33×48 mm',390,567],['Square 1:1',800,800]];
+(function(){var b=$('psSize');PSZ.forEach(function(p,i){var x=document.createElement('button');x.className='chip';x.dataset.i=i;x.textContent=p[0];x.setAttribute('aria-pressed',i?'false':'true');b.appendChild(x)})})();
+function psRender(cv,w,h,guide){cv.width=w;cv.height=h;var g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,w,h);
+  if(PS.img){drawPhoto(g,PS.img,0,0,w,h,{z:PS.z,ox:PS.ox,oy:PS.oy});if(PS.br){g.fillStyle=PS.br>0?'rgba(255,255,255,'+PS.br/75+')':'rgba(0,0,0,'+(-PS.br)/75+')';g.fillRect(0,0,w,h)}}
+  if(guide&&PS.g){g.strokeStyle='rgba(255,255,255,.95)';g.lineWidth=Math.max(2,w/140);g.setLineDash([w/30,w/40]);g.beginPath();g.ellipse(w/2,h*.46,w*.27,h*.31,0,0,7);g.stroke();g.strokeStyle='rgba(0,0,0,.35)';g.lineWidth=Math.max(1,w/300);g.stroke();g.setLineDash([])}}
+var psPaint=raf(function(){var z=PSZ[PS.sz],k=Math.min(1,420/z[1]);psRender($('psPv'),Math.round(z[1]*k),Math.round(z[2]*k),true);$('psSizeInfo').textContent=z[1]+' × '+z[2]+' px at 300 dpi';$('psZV').textContent=Math.round(PS.z*100)+'%';$('psBrV').textContent=PS.br;if(PS.img)$('psInfo').textContent='Drag to position. Output: '+z[1]+' × '+z[2]+' px'});
+bindDrop('psDrop',function(fs){readImg(fs[0],3000).then(function(c){PS.img=c;PS.z=1;PS.ox=0;PS.oy=0;$('psZ').value=100;setDrop('psDrop',fs[0].name);psPaint()},function(e){toast(e.message)})});
+bindChips('psSize','data-i',function(v){PS.sz=+v;psPaint()});
+$('psZ').oninput=function(){PS.z=this.value/100;psPaint()};$('psBr').oninput=function(){PS.br=+this.value;psPaint()};$('psGuide').onchange=function(){PS.g=this.checked;psPaint()};
+(function(){var pv=$('psPv'),d=null;pv.addEventListener('pointerdown',function(e){if(!PS.img)return;d={x:e.clientX,y:e.clientY,ox:PS.ox,oy:PS.oy};pv.setPointerCapture(e.pointerId);pv.style.cursor='grabbing'});
+  pv.addEventListener('pointermove',function(e){if(!d)return;var r=pv.getBoundingClientRect(),w=pv.width,h=pv.height,im=PS.img,s=Math.max(w/im.width,h/im.height)*PS.z,vw=w/s,vh=h/s,Rx=im.width-vw,Ry=im.height-vh,dx=(e.clientX-d.x)/r.width*w,dy=(e.clientY-d.y)/r.height*h;
+    if(Rx>1)PS.ox=Math.max(-1,Math.min(1,d.ox-2*dx/s/Rx));if(Ry>1)PS.oy=Math.max(-1,Math.min(1,d.oy-2*dy/s/Ry));psPaint()});
+  pv.addEventListener('pointerup',function(){d=null;pv.style.cursor='grab'});pv.addEventListener('pointercancel',function(){d=null})})();
+$('psDl').onclick=function(){if(!PS.img){toast('Add a photo first');return}var z=PSZ[PS.sz],c=document.createElement('canvas');psRender(c,z[1],z[2],false);toBlob(c,'image/jpeg',.95).then(function(b){return saveBlob('passport-photo.jpg',b)})};
+$('psSheet').onclick=function(){if(!PS.img){toast('Add a photo first');return}var z=PSZ[PS.sz],t=document.createElement('canvas');psRender(t,z[1],z[2],false);
+  var W=1800,H=1200,gap=24,m=30,cols=Math.max(1,Math.floor((W-2*m+gap)/(z[1]+gap))),rows=Math.max(1,Math.floor((H-2*m+gap)/(z[2]+gap)));
+  if(z[1]>H-2*m){W=1200;H=1800;cols=Math.max(1,Math.floor((W-2*m+gap)/(z[1]+gap)));rows=Math.max(1,Math.floor((H-2*m+gap)/(z[2]+gap)))}
+  var c=document.createElement('canvas');c.width=W;c.height=H;var g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,W,H);var gw=cols*z[1]+(cols-1)*gap,gh=rows*z[2]+(rows-1)*gap,x0=(W-gw)/2,y0=(H-gh)/2;
+  for(var r=0;r<rows;r++)for(var q=0;q<cols;q++){var x=x0+q*(z[1]+gap),y=y0+r*(z[2]+gap);g.drawImage(t,x,y);g.strokeStyle='#d0d0d0';g.lineWidth=1;g.strokeRect(x-.5,y-.5,z[1]+1,z[2]+1)}
+  toBlob(c,'image/jpeg',.95).then(function(b){return saveBlob('passport-print-sheet-'+cols*rows+'-photos.jpg',b)})};
+psPaint();
+
+/* ===== Enlarge and sharpen ===== */
+var UP={img:null,s:2,fmt:'png',out:null};
+bindDrop('upDrop',function(fs){readImg(fs[0],4096).then(function(c){UP.img=c;UP.out=null;setDrop('upDrop',fs[0].name);$('upInfo').textContent='Original: '+c.width+' × '+c.height+' px. Press Enlarge.'},function(e){toast(e.message)})});
+bindChips('upScale','data-s',function(v){UP.s=+v});bindChips('upFmt','data-f',function(v){UP.fmt=v});bindSlider('upSh',function(){});
+$('upGo').onclick=function(){if(!UP.img){toast('Add an image first');return}var b=this;b.disabled=true;b.textContent='Working…';
+  setTimeout(function(){try{var im=UP.img,s=UP.s,m=Math.max(im.width,im.height);if(m*s>8000)s=8000/m;var W=Math.round(im.width*s),H=Math.round(im.height*s),cur=im;
+    while(cur.width<W-1){var nw=Math.min(W,Math.round(cur.width*1.5)),nh=Math.round(nw*H/W),t=document.createElement('canvas');t.width=nw;t.height=nh;var g=t.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(cur,0,0,nw,nh);cur=t}
+    var c=document.createElement('canvas');c.width=W;c.height=H;var cg=c.getContext('2d');cg.imageSmoothingQuality='high';cg.drawImage(cur,0,0,W,H);
+    var a=$('upSh').value/100*1.1;if(a>0){var id=cg.getImageData(0,0,W,H),d=id.data,src=new Uint8ClampedArray(d),w4=W*4;for(var y=1;y<H-1;y++)for(var x=1;x<W-1;x++){var p=y*w4+x*4;for(var ch=0;ch<3;ch++){var q=p+ch;d[q]=src[q]*(1+4*a)-a*(src[q-4]+src[q+4]+src[q-w4]+src[q+w4])}}cg.putImageData(id,0,0)}
+    UP.out=c;var pv=$('upPv'),k=Math.min(1,900/W);pv.width=Math.round(W*k);pv.height=Math.round(H*k);pv.getContext('2d').drawImage(c,0,0,pv.width,pv.height);pv.classList.remove('hidden');$('upEmpty').classList.add('hidden');$('upDlCard').classList.remove('hidden');
+    $('upInfo').textContent='Enlarged from '+im.width+' × '+im.height+' to '+W+' × '+H+' px. The preview is scaled down to fit.'}catch(e){toast('Could not enlarge: '+e.message)}b.disabled=false;b.textContent='Enlarge image'},30)};
+$('upDl').onclick=function(){if(!UP.out)return;var j=UP.fmt==='jpg';toBlob(UP.out,j?'image/jpeg':'image/png',.95).then(function(b){return saveBlob('enlarged.'+(j?'jpg':'png'),b)})};
+
+/* ===== Blur / pixelate ===== */
+var CN={img:null,mode:'blur',st:60,rects:[],cur:null};
+function cnApply(g,im,k){CN.rects.concat(CN.cur?[CN.cur]:[]).forEach(function(r){var x=Math.round(r.x*k),y=Math.round(r.y*k),w=Math.round(r.w*k),h=Math.round(r.h*k);if(w<2||h<2)return;
+  if(r.m==='black'){g.fillStyle='#000';g.fillRect(x,y,w,h);return}
+  var f=r.m==='pixel'?Math.max(4,r.s/100*Math.min(w,h)/4+4):Math.max(3,r.s/100*Math.min(w,h)/3+3),t=document.createElement('canvas');t.width=Math.max(1,Math.round(w/f));t.height=Math.max(1,Math.round(h/f));var tg=t.getContext('2d');tg.imageSmoothingQuality='high';tg.drawImage(im,r.x,r.y,r.w,r.h,0,0,t.width,t.height);
+  g.save();g.beginPath();g.rect(x,y,w,h);g.clip();g.imageSmoothingEnabled=r.m!=='pixel';g.imageSmoothingQuality='high';g.drawImage(t,x,y,w,h);g.restore()})}
+var cnPaint=raf(function(){var im=CN.img,pv=$('cnPv');if(!im){pv.classList.add('hidden');$('cnEmpty').classList.remove('hidden');return}$('cnEmpty').classList.add('hidden');pv.classList.remove('hidden');
+  var k=Math.min(1,900/im.width);pv.width=Math.round(im.width*k);pv.height=Math.round(im.height*k);var g=pv.getContext('2d');g.drawImage(im,0,0,pv.width,pv.height);cnApply(g,im,k);
+  if(CN.cur){g.strokeStyle='#7c3aed';g.lineWidth=2;g.setLineDash([6,4]);g.strokeRect(CN.cur.x*k,CN.cur.y*k,CN.cur.w*k,CN.cur.h*k);g.setLineDash([])}});
+bindDrop('cnDrop',function(fs){readImg(fs[0],4096).then(function(c){CN.img=c;CN.rects=[];setDrop('cnDrop',fs[0].name);cnPaint()},function(e){toast(e.message)})});
+bindChips('cnMode','data-m',function(v){CN.mode=v});bindSlider('cnSt',function(v){CN.st=v});
+$('cnUndo').onclick=function(){CN.rects.pop();cnPaint()};$('cnClear').onclick=function(){CN.rects=[];cnPaint()};
+(function(){var pv=$('cnPv'),st=null;function pt(e){var r=pv.getBoundingClientRect();return{x:Math.max(0,Math.min(CN.img.width,(e.clientX-r.left)/r.width*CN.img.width)),y:Math.max(0,Math.min(CN.img.height,(e.clientY-r.top)/r.height*CN.img.height))}}
+  pv.addEventListener('pointerdown',function(e){if(!CN.img)return;st=pt(e);pv.setPointerCapture(e.pointerId)});
+  pv.addEventListener('pointermove',function(e){if(!st)return;var p=pt(e);CN.cur={x:Math.min(st.x,p.x),y:Math.min(st.y,p.y),w:Math.abs(p.x-st.x),h:Math.abs(p.y-st.y),m:CN.mode,s:CN.st};cnPaint()});
+  pv.addEventListener('pointerup',function(){if(CN.cur&&CN.cur.w>4&&CN.cur.h>4)CN.rects.push(CN.cur);CN.cur=null;st=null;cnPaint()});pv.addEventListener('pointercancel',function(){CN.cur=null;st=null;cnPaint()})})();
+$('cnDl').onclick=function(){if(!CN.img){toast('Add an image first');return}var im=CN.img,c=document.createElement('canvas');c.width=im.width;c.height=im.height;var g=c.getContext('2d');g.drawImage(im,0,0);cnApply(g,im,1);toBlob(c,'image/png').then(function(b){return saveBlob('hidden-areas.png',b)})};
+
+/* ===== Icon maker ===== */
+var IC={img:null,shape:'rd',pad:8,bgm:'none',bg:'#ffffff'};
+function icRender(n){var c=document.createElement('canvas');c.width=n;c.height=n;var g=c.getContext('2d'),r=IC.shape==='ci'?n/2:IC.shape==='rd'?n*.22:0;g.save();rr(g,0,0,n,n,r);g.clip();if(IC.bgm==='color'){g.fillStyle=IC.bg;g.fillRect(0,0,n,n)}
+  if(IC.img){var p=n*IC.pad/100,s=n-2*p,im=IC.img,k=Math.min(s/im.width,s/im.height);g.imageSmoothingQuality='high';g.drawImage(im,(n-im.width*k)/2,(n-im.height*k)/2,im.width*k,im.height*k)}g.restore();return c}
+var icPaint=raf(function(){var b=$('icPrev');if(!IC.img){return}b.innerHTML='';[16,32,64,128,192].forEach(function(n){var d=document.createElement('div');d.className='icit';var c=icRender(n);c.style.width=Math.max(n,32)+'px';d.appendChild(c);var l=document.createElement('span');l.textContent=n+' px';d.appendChild(l);b.appendChild(d)})});
+bindDrop('icDrop',function(fs){readImg(fs[0],2048).then(function(c){IC.img=c;setDrop('icDrop',fs[0].name);icPaint()},function(e){toast(e.message)})});
+bindChips('icShape','data-s',function(v){IC.shape=v;icPaint()});bindChips('icBgm','data-b',function(v){IC.bgm=v;icPaint()});bindSlider('icPad',function(v){IC.pad=v;icPaint()});$('icBg').oninput=function(){IC.bg=this.value;IC.bgm='color';pick('icBgm','data-b','color');icPaint()};
+function icoBuild(l){var n=l.length,h=6+16*n,tot=h,i;l.forEach(function(p){tot+=p.data.length});var buf=new Uint8Array(tot),dv=new DataView(buf.buffer);dv.setUint16(2,1,true);dv.setUint16(4,n,true);var off=h;l.forEach(function(p,i){var e=6+16*i;buf[e]=p.size>=256?0:p.size;buf[e+1]=buf[e];dv.setUint16(e+4,1,true);dv.setUint16(e+6,32,true);dv.setUint32(e+8,p.data.length,true);dv.setUint32(e+12,off,true);buf.set(p.data,off);off+=p.data.length});return buf}
+$('icDl').onclick=function(){if(!IC.img){toast('Add a logo first');return}var btn=this;btn.disabled=true;var sizes=[16,32,48,64,128,180,192,256,512],files=[],p=Promise.resolve(),png={};
+  sizes.forEach(function(n){p=p.then(function(){return toBlob(icRender(n),'image/png')}).then(function(b){return b.arrayBuffer()}).then(function(ab){var d=new Uint8Array(ab);png[n]=d;files.push({name:(n===180?'apple-touch-icon.png':'icon-'+n+'.png'),data:d})})});
+  p.then(function(){files.push({name:'favicon.ico',data:icoBuild([16,32,48].map(function(n){return{size:n,data:png[n]}}))});var html='<link rel="icon" href="/favicon.ico" sizes="any">\n<link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">\n';files.push({name:'paste-in-head.html',data:new TextEncoder().encode(html)});return saveBlob('icon-pack.zip',makeZip(files))}).catch(function(e){toast('Something went wrong: '+e.message)}).then(function(){btn.disabled=false})};
+
+/* ===== Fancy text ===== */
+var FTS=(function(){
+  function rng(A,a,D,ex){return function(ch){var c=ch.charCodeAt(0),o=ex&&ex[ch];if(o)return String.fromCodePoint(o);if(c>=65&&c<=90)return String.fromCodePoint(A+c-65);if(c>=97&&c<=122)return a?String.fromCodePoint(a+c-97):ch;if(D&&c>=48&&c<=57)return String.fromCodePoint(D+c-48);return ch}}
+  var sc={B:0x212C,E:0x2130,F:0x2131,H:0x210B,I:0x2110,L:0x2112,M:0x2133,R:0x211B,e:0x212F,g:0x210A,o:0x2134},fr={C:0x212D,H:0x210C,I:0x2111,R:0x211C,Z:0x2128},ds={C:0x2102,H:0x210D,N:0x2115,P:0x2119,Q:0x211A,R:0x211D,Z:0x2124},it={h:0x210E};
+  var sm='ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀsᴛᴜᴠᴡxʏᴢ',up={a:'ɐ',b:'q',c:'ɔ',d:'p',e:'ǝ',f:'ɟ',g:'ƃ',h:'ɥ',i:'ᴉ',j:'ɾ',k:'ʞ',l:'l',m:'ɯ',n:'u',o:'o',p:'d',q:'b',r:'ɹ',s:'s',t:'ʇ',u:'n',v:'ʌ',w:'ʍ',x:'x',y:'ʎ',z:'z','?':'¿','!':'¡','.':'˙',',':"'"};
+  function map(f){return function(t){return Array.from(t).map(f).join('')}}
+  function circ(ch){var c=ch.charCodeAt(0);if(c>=65&&c<=90)return String.fromCodePoint(0x24B6+c-65);if(c>=97&&c<=122)return String.fromCodePoint(0x24D0+c-97);if(c===48)return '⓪';if(c>=49&&c<=57)return String.fromCodePoint(0x2460+c-49);return ch}
+  function sq(ch){var c=ch.toUpperCase().charCodeAt(0);return c>=65&&c<=90&&ch.length===1?String.fromCodePoint(0x1F130+c-65):ch}
+  return[['Bold',map(rng(0x1D400,0x1D41A,0x1D7CE))],['Italic',map(rng(0x1D434,0x1D44E,0,it))],['Bold italic',map(rng(0x1D468,0x1D482,0x1D7CE))],['Script',map(rng(0x1D49C,0x1D4B6,0,sc))],['Bold script',map(rng(0x1D4D0,0x1D4EA,0x1D7CE))],['Gothic',map(rng(0x1D504,0x1D51E,0,fr))],['Double-struck',map(rng(0x1D538,0x1D552,0x1D7D8,ds))],['Sans bold',map(rng(0x1D5D4,0x1D5EE,0x1D7EC))],['Sans italic',map(rng(0x1D608,0x1D622,0x1D7E2))],['Monospace',map(rng(0x1D670,0x1D68A,0x1D7F6))],['Bubbles',map(circ)],['Squares',map(sq)],['Small caps',map(function(ch){var c=ch.toLowerCase().charCodeAt(0);return c>=97&&c<=122?sm[c-97]:ch})],['Wide',map(function(ch){var c=ch.charCodeAt(0);return c>32&&c<127?String.fromCodePoint(c+0xFEE0):c===32?'　':ch})],['Upside down',function(t){return Array.from(t.toLowerCase()).map(function(ch){return up[ch]||ch}).reverse().join('')}],['Strikethrough',map(function(ch){return ch===' '?ch:ch+'̶'})],['Underline',map(function(ch){return ch===' '?ch:ch+'̲'})],['Slash through',map(function(ch){return ch===' '?ch:ch+'̸'})]]})();
+var ftPaint=raf(function(){var t=$('ftIn').value||'Your text',b=$('ftList');b.innerHTML='';FTS.forEach(function(s){var r=document.createElement('div');r.className='ftrow';var l=document.createElement('span');l.className='ftl';l.textContent=s[0];var o=s[1](t),v=document.createElement('div');v.className='ftv';v.textContent=o;var c=document.createElement('button');c.className='btn ghost';c.textContent='Copy';c.onclick=function(){copyText(o)};r.appendChild(l);r.appendChild(v);r.appendChild(c);b.appendChild(r)})});
+$('ftIn').oninput=ftPaint;ftPaint();
 
 route();
 window.__t={DS:DS,FD:FD,DF:DF,SC:SC};
