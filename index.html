@@ -2777,6 +2777,15 @@ function curvePaint(){var cv=$('edCurve'),g=cv.getContext('2d'),S=cv.width,col={
 /* export options */
 ES.q=95;ES.mx=0;bindSlider('edQ',function(v){ES.q=v});bindChips('edMax','data-w',function(v){ES.mx=+v});
 
+
+(function(){var old=$('edAuto').onclick;$('edAuto').onclick=function(){old();if(!ES.base)return;var b=ES.base,w=Math.min(300,b.width),h=Math.max(1,Math.round(b.height*w/b.width)),c=document.createElement('canvas');c.width=w;c.height=h;var g=c.getContext('2d');g.drawImage(b,0,0,w,h);var d=g.getImageData(0,0,w,h).data,n=w*h,H=[0,1,2].map(function(){return new Array(256).fill(0)}),mean=[0,0,0],i,k;
+ for(i=0;i<d.length;i+=4)for(k=0;k<3;k++){H[k][d[i+k]]++;mean[k]+=d[i+k]}
+ var gm=0;for(k=0;k<3;k++){mean[k]/=n;gm+=mean[k]/3}
+ ['r','g','b'].forEach(function(ch,k){var a=0,t=n*.004,j,lo,hi;for(j=0;j<256;j++){a+=H[k][j];if(a>t)break}lo=j;a=0;for(j=255;j>=0;j--){a+=H[k][j];if(a>t)break}hi=j;if(hi-lo<60){lo=0;hi=255}
+  var bal=Math.max(.9,Math.min(1.1,gm/Math.max(1,mean[k]))),mid=(lo+hi)/2,y=Math.max(2,Math.min(253,Math.round(127.5*bal)));
+  CVS.pts[ch]=(lo===0&&hi===255&&bal===1)?[[0,0],[255,255]]:[[lo,0],[Math.round(mid),y],[hi,255]]});
+ CVS.pts.m=[[0,0],[255,255]];curveApply()}})();
+(function(){var o=$('edReset').onclick;$('edReset').onclick=function(){o();$('edCreset').click()}})();
 route();
 window.__t={DS:DS,FD:FD,DF:DF,SC:SC};
 window.__splitter={S:S,loadFile:loadFile,makeZip:makeZip};
