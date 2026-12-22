@@ -260,9 +260,9 @@ body.lxOn header,body.lxOn .topbar{visibility:hidden}
         <div id="carOpts">
           <div class="lbl">Slide shape</div>
           <div class="chips" id="ratios">
-            <button class="chip" data-r="1:1" aria-pressed="false">1:1</button>
-            <button class="chip" data-r="3:4" aria-pressed="false">3:4</button>
-            <button class="chip" data-r="4:5" aria-pressed="true">4:5</button>
+            <button class="chip" data-r="1:1" aria-pressed="false">Square · 1080×1080</button>
+            <button class="chip" data-r="3:4" aria-pressed="false">3:4 · 1080×1440</button>
+            <button class="chip" data-r="4:5" aria-pressed="true">4:5 · 1080×1350</button>
           </div>
           <div class="lbl">Number of slides</div>
           <div class="row">
@@ -348,10 +348,10 @@ body.lxOn header,body.lxOn .topbar{visibility:hidden}
       <div class="step">
         <h2>2 · Format</h2>
         <div class="chips" id="cfmt">
-          <button class="chip" data-f="post" aria-pressed="true">Post 4:5</button>
-          <button class="chip" data-f="square" aria-pressed="false">Square</button>
-          <button class="chip" data-f="story" aria-pressed="false">Story 9:16</button>
-          <button class="chip" data-f="carousel" aria-pressed="false">Swipe carousel</button>
+          <button class="chip" data-f="post" aria-pressed="true">Post 4:5 · 1080×1350</button>
+          <button class="chip" data-f="square" aria-pressed="false">Square · 1080×1080</button>
+          <button class="chip" data-f="story" aria-pressed="false">Story 9:16 · 1080×1920</button>
+          <button class="chip" data-f="carousel" aria-pressed="false">Swipe carousel · 1080×1350 each</button>
         </div>
         <div id="cslidesRow" class="hidden">
           <div class="lbl">Number of slides</div>
@@ -615,7 +615,7 @@ body.lxOn header,body.lxOn .topbar{visibility:hidden}
     <div class="card">
       <div class="step"><h2>1 · Format</h2>
         <div class="chips" id="dsFmt">
-          <button class="chip" data-f="post" aria-pressed="true">Post 4:5</button><button class="chip" data-f="square" aria-pressed="false">Square</button><button class="chip" data-f="story" aria-pressed="false">Story 9:16</button><button class="chip" data-f="thumb" aria-pressed="false">Thumbnail 16:9</button><button class="chip" data-f="poster" aria-pressed="false">Poster A4</button><button class="chip" data-f="fbcover" aria-pressed="false">Facebook cover</button><button class="chip" data-f="xhead" aria-pressed="false">X header</button>
+          <button class="chip" data-f="post" aria-pressed="true">Post 4:5 · 1080×1350</button><button class="chip" data-f="square" aria-pressed="false">Square · 1080×1080</button><button class="chip" data-f="story" aria-pressed="false">Story 9:16 · 1080×1920</button><button class="chip" data-f="thumb" aria-pressed="false">Thumbnail · 1280×720</button><button class="chip" data-f="poster" aria-pressed="false">Poster A4 · 1240×1754</button><button class="chip" data-f="fbcover" aria-pressed="false">Facebook cover · 1640×624</button><button class="chip" data-f="xhead" aria-pressed="false">X header · 1500×500</button>
         </div></div>
       <div class="step"><h2>2 · Start from a template</h2><div class="tpls" id="dsTpls"></div></div>
       <div class="step"><h2>3 · Add</h2>
@@ -665,7 +665,7 @@ body.lxOn header,body.lxOn .topbar{visibility:hidden}
         <div class="dlbar"><button class="btn ghost" id="scShuffle">Shuffle photos</button><button class="btn ghost" id="scClear">Clear my photos</button></div>
         <div class="hint">Tap a frame in the preview, then tap a photo here to put it in that frame. For the panorama patterns use one wide, large photo.</div></div>
       <div class="step"><h2>3 · Slides</h2><div class="row"><button class="step-btn" id="scMinus" aria-label="Fewer">−</button><span class="num" id="scNum">6</span><button class="step-btn" id="scPlus" aria-label="More">+</button></div>
-        <div class="chips" id="scRatio" style="margin-top:10px"><button class="chip" data-r="4:5" aria-pressed="true">4:5</button><button class="chip" data-r="1:1" aria-pressed="false">Square</button><button class="chip" data-r="3:4" aria-pressed="false">3:4</button></div></div>
+        <div class="chips" id="scRatio" style="margin-top:10px"><button class="chip" data-r="4:5" aria-pressed="true">4:5 · 1080×1350</button><button class="chip" data-r="1:1" aria-pressed="false">Square · 1080×1080</button><button class="chip" data-r="3:4" aria-pressed="false">3:4 · 1080×1440</button></div></div>
       <div class="step"><h2>4 · Pattern</h2><div class="chips" id="scCats" style="margin-bottom:10px"></div><div class="tpls wide gal" id="scPats"></div></div>
       <div class="step"><h2>5 · Style</h2>
         <div class="lbl">Backdrop</div><div class="chips" id="scBgm"><button class="chip" data-m="solid" aria-pressed="true">Solid</button><button class="chip" data-m="grad" aria-pressed="false">Gradient</button><button class="chip" data-m="blur" aria-pressed="false">Blurred photo</button></div>
