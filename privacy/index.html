@@ -36,6 +36,7 @@ header p{margin:0 0 18px;color:var(--mute)}
 .card h2{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:0 0 10px;font-weight:700}
 .step+.step{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
+.veTl{position:relative;display:flex;gap:2px;height:40px;margin-top:10px}.veSeg{border:2px solid var(--line);background:var(--accsoft);color:var(--ink);border-radius:8px;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;min-width:26px;padding:0;overflow:hidden}.veSeg.on{border-color:var(--acc)}.vePh{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1px;background:var(--acc);border-radius:2px;pointer-events:none}
 .chip{border:1.5px solid var(--line);background:transparent;color:var(--ink);padding:8px 14px;border-radius:10px;font:inherit;font-weight:600;cursor:pointer}
 .chip[aria-pressed=true]{border-color:var(--acc);background:var(--accsoft);color:var(--acc)}
 .chip:disabled{opacity:.45;cursor:not-allowed}
@@ -759,6 +760,81 @@ a.tcard:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(80,40,160,.
    </div>
   </div>
 
+  <div id="veTab" class="hidden">
+   <div class="layout">
+    <div class="card">
+      <div class="step"><h2>1 · Video</h2>
+        <label class="drop" id="veDrop"><div class="dt"><strong>Tap to choose a video</strong>or drag and drop (MP4, MOV, WebM)</div><input type="file" accept="video/*" class="hidden"></label>
+        <button class="btn ghost sbtn" id="veSample" type="button" style="margin-top:10px">Try a sample clip</button>
+        <div class="hint" id="veInfo">Your video stays on your device. Nothing is uploaded.</div>
+      </div>
+      <div class="step"><h2>2 · Trim and cut</h2>
+        <div class="lbl">Pieces of your video (tap one to edit it)</div><div class="chips" id="veSegs"></div>
+        <div class="lbl">Start <b id="veAV"></b> s</div><input type="range" id="veA" min="0" max="10" step=".05" value="0" style="width:100%">
+        <div class="lbl">End <b id="veBV"></b> s</div><input type="range" id="veB" min="0" max="10" step=".05" value="10" style="width:100%">
+        <div class="dlbar" style="margin-top:10px;justify-content:flex-start"><button class="btn ghost" id="veSplit" type="button">✂ Split here</button><button class="btn ghost" id="veDup" type="button">Duplicate</button><button class="btn ghost" id="veDel" type="button">Delete</button></div>
+        <div class="dlbar" style="margin-top:8px;justify-content:flex-start"><button class="btn ghost" id="veL" type="button">← Move earlier</button><button class="btn ghost" id="veR" type="button">Move later →</button></div>
+        <div class="lbl">Speed of this piece</div><div class="chips" id="veSpd"><button class="chip" data-s="0.25" aria-pressed="false">0.25×</button><button class="chip" data-s="0.5" aria-pressed="false">0.5×</button><button class="chip" data-s="1" aria-pressed="true">1×</button><button class="chip" data-s="1.5" aria-pressed="false">1.5×</button><button class="chip" data-s="2" aria-pressed="false">2×</button><button class="chip" data-s="3" aria-pressed="false">3×</button><button class="chip" data-s="4" aria-pressed="false">4×</button></div>
+        <div class="hint">Move the playhead, press Split to cut a piece in two, then trim, delete or speed up each piece. Press Space to play and S to split.</div>
+      </div>
+      <div class="step"><h2>3 · Look</h2>
+        <div class="lbl">Filter</div><div class="chips" id="veFl"></div>
+        <div class="lbl">Brightness <b id="veBrV"></b></div><input type="range" id="veBr" min="50" max="150" value="100" style="width:100%">
+        <div class="lbl">Contrast <b id="veCoV"></b></div><input type="range" id="veCo" min="50" max="150" value="100" style="width:100%">
+        <div class="lbl">Color <b id="veSaV"></b></div><input type="range" id="veSa" min="0" max="200" value="100" style="width:100%">
+        <div class="lbl">Warmth <b id="veWaV"></b></div><input type="range" id="veWa" min="-100" max="100" value="0" style="width:100%">
+        <label class="lbl" style="display:flex;gap:8px;align-items:center;cursor:pointer"><input type="checkbox" id="veVig"> Dark edges (vignette)</label>
+        <div class="lbl">Fade in <b id="veFiV"></b> s</div><input type="range" id="veFi" min="0" max="3" step=".25" value="0" style="width:100%">
+        <div class="lbl">Fade out <b id="veFoV"></b> s</div><input type="range" id="veFo" min="0" max="3" step=".25" value="0" style="width:100%">
+        <button class="btn ghost" id="veLookReset" type="button" style="margin-top:10px">Reset look</button>
+      </div>
+      <div class="step"><h2>4 · Size and frame</h2>
+        <div class="lbl">Shape</div><div class="chips" id="veFmt"><button class="chip" data-f="orig" aria-pressed="true">Original</button><button class="chip" data-f="9:16" aria-pressed="false">Reel · Story · TikTok 9:16</button><button class="chip" data-f="4:5" aria-pressed="false">Feed post 4:5</button><button class="chip" data-f="1:1" aria-pressed="false">Square 1:1</button><button class="chip" data-f="16:9" aria-pressed="false">YouTube 16:9</button></div>
+        <div class="lbl">Fit</div><div class="chips" id="veFit"><button class="chip" data-f="fill" aria-pressed="true">Fill (crop)</button><button class="chip" data-f="blur" aria-pressed="false">Fit + blurred background</button><button class="chip" data-f="black" aria-pressed="false">Fit + black bars</button></div>
+        <div class="lbl">Zoom <b id="veZoV"></b>%</div><input type="range" id="veZo" min="100" max="300" value="100" style="width:100%">
+        <div class="lbl">Move left / right <b id="vePxV"></b></div><input type="range" id="vePx" min="-50" max="50" value="0" style="width:100%">
+        <div class="lbl">Move up / down <b id="vePyV"></b></div><input type="range" id="vePy" min="-50" max="50" value="0" style="width:100%">
+        <div class="dlbar" style="margin-top:10px;justify-content:flex-start"><button class="btn ghost" id="veRot" type="button">⟳ Rotate</button><button class="btn ghost" id="veFlip" type="button">⇋ Flip</button></div>
+        <div class="lbl">Quality</div><div class="chips" id="veQ"><button class="chip" data-q="480" aria-pressed="false">480p · small</button><button class="chip" data-q="720" aria-pressed="true">720p · HD</button><button class="chip" data-q="1080" aria-pressed="false">1080p · Full HD</button></div>
+      </div>
+      <div class="step"><h2>5 · Text and stickers</h2>
+        <div class="chips"><button class="chip" id="veAddT" type="button">＋ Title</button><button class="chip" id="veAddC" type="button">＋ Caption</button><button class="chip" id="veAddL" type="button">＋ Lower third</button></div>
+        <div class="lbl">Stickers</div><div class="chips" id="veStk"></div>
+        <div class="lbl">Your text and stickers</div><div class="chips" id="veLays"><span class="hint" style="margin:0">None yet.</span></div>
+        <div id="veLEd" class="hidden">
+          <textarea id="veLTxt" class="txt" rows="2" maxlength="200" placeholder="Type your text" style="width:100%"></textarea>
+          <div class="lbl">Size <b id="veLSzV"></b></div><input type="range" id="veLSz" min="2" max="40" step=".5" value="8" style="width:100%">
+          <div class="row" style="margin-top:8px"><span class="hint" style="margin:0">Text</span><input type="color" id="veLCol" value="#ffffff" class="col"><span class="hint" style="margin:0">Box</span><input type="color" id="veLBg" value="#000000" class="col"><label style="display:flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox" id="veLBgOn"> Box</label><label style="display:flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox" id="veLOut" checked> Outline</label></div>
+          <div class="lbl">Font</div><div class="chips" id="veLFont"><button class="chip" data-f="sans" aria-pressed="true">Clean</button><button class="chip" data-f="serif" aria-pressed="false">Serif</button><button class="chip" data-f="display" aria-pressed="false">Bold</button><button class="chip" data-f="hand" aria-pressed="false">Hand</button><button class="chip" data-f="mono" aria-pressed="false">Mono</button></div>
+          <div class="lbl">Entrance</div><div class="chips" id="veLAn"><button class="chip" data-a="none" aria-pressed="false">None</button><button class="chip" data-a="fade" aria-pressed="true">Fade</button><button class="chip" data-a="pop" aria-pressed="false">Pop</button><button class="chip" data-a="slide" aria-pressed="false">Slide up</button></div>
+          <div class="lbl">Show from <b id="veLSV"></b> s</div><input type="range" id="veLS" min="0" max="10" step=".1" value="0" style="width:100%">
+          <div class="lbl">Show until <b id="veLEV"></b> s</div><input type="range" id="veLE" min="0" max="10" step=".1" value="10" style="width:100%">
+          <div class="dlbar" style="margin-top:10px;justify-content:flex-start"><button class="btn ghost" id="veLHere" type="button">Start at playhead</button><button class="btn ghost" id="veLDup" type="button">Duplicate</button><button class="btn ghost" id="veLDel" type="button">Delete</button></div>
+          <div class="hint">Drag the text on the preview to move it.</div>
+        </div>
+        <div class="lbl">Subtitles file (.srt)</div><label class="btn ghost" style="display:inline-flex">Import subtitles<input type="file" accept=".srt,text/plain" id="veSrt" class="hidden"></label>
+      </div>
+      <div class="step"><h2>6 · Sound</h2>
+        <div class="lbl">Video sound <b id="veVoV"></b>%</div><input type="range" id="veVo" min="0" max="200" value="100" style="width:100%">
+        <div class="lbl">Background music (optional)</div><label class="btn ghost" style="display:inline-flex">Choose audio file<input type="file" accept="audio/*" id="veMus" class="hidden"></label><button class="btn ghost" id="veMusX" type="button" style="margin-left:8px">Remove</button><div class="hint" id="veMusName"></div>
+        <div class="lbl">Music volume <b id="veMVV"></b>%</div><input type="range" id="veMV" min="0" max="100" value="60" style="width:100%">
+      </div>
+    </div>
+    <div>
+      <div class="card"><h2>Preview</h2>
+        <div class="srcwrap"><canvas id="vePv" style="max-height:62vh;touch-action:none"></canvas></div>
+        <input type="range" id="veScrub" min="0" max="1000" value="0" style="width:100%;margin-top:10px" aria-label="Position">
+        <div class="veTl" id="veTl"></div>
+        <div class="dlbar" style="margin-top:12px"><button class="btn ghost" id="veBack" type="button" title="Back 1 second">⏪ 1s</button><button class="btn ghost" id="vePlay" type="button">▶ Play</button><button class="btn ghost" id="veFwd" type="button" title="Forward 1 second">1s ⏩</button><span class="hint" style="margin:0 0 0 auto" id="veTime">0:00 / 0:00</span></div>
+        <div class="dlbar" style="margin-top:8px"><button class="btn" id="veMake" type="button">Create video</button><button class="btn ghost" id="veShot" type="button">Save this frame as picture</button></div>
+        <div class="hint" id="veNote">Choose a video to begin.</div><div id="veBar" class="bar hidden"><i id="veBarI"></i></div></div>
+      <div class="card hidden" style="margin-top:16px" id="veOutCard"><h2>Your video</h2><video id="veOut" controls playsinline style="max-width:100%;max-height:60vh;border-radius:10px;display:block;margin:0 auto"></video><div class="dlbar" style="margin-top:12px"><button class="btn" id="veDl" type="button">Download video</button></div><div class="hint" id="veOutInfo"></div></div>
+    </div>
+   </div>
+   <video id="veVid" playsinline preload="auto" style="display:none"></video>
+  </div>
+
+
   <div id="bgTab" class="hidden">
    <div class="layout">
     <div class="card">
@@ -1168,6 +1244,7 @@ var TOOLS=[
  {id:'thumbnail-maker',panel:'studioTab',cat:'social',icon:'▶️',title:'YouTube thumbnail maker',desc:'Bold 16:9 thumbnails with big text and your photo.',h1:'Free YouTube thumbnail maker',lead:'Make a bold 1280×720 thumbnail with big text, shapes, emoji and your own image.',preset:{fmt:'thumb',tpl:5}},
  {id:'cover-maker',panel:'studioTab',cat:'social',icon:'🖼',title:'Facebook cover maker',desc:'Wide banners for Facebook, X and LinkedIn headers.',h1:'Free cover and banner maker',lead:'Design a wide cover for your page or profile with text and images.',preset:{fmt:'fbcover',tpl:2}},
  {id:'reel-maker',panel:'reelTab',cat:'social',icon:'🎬',title:'Reel & slideshow maker',desc:'Turn photos into a vertical video with transitions and music.',h1:'Free photo slideshow and reel maker',lead:'Add photos, choose transitions and music, then create a video for Reels, Shorts or TikTok.'},
+ {id:'video-editor',panel:'veTab',cat:'social',icon:'✂️',title:'Video editor',desc:'Trim, cut, speed up, filter, add text and music. Export for Reels, Shorts and TikTok.',h1:'Free online video editor',lead:'Trim and split your clip, change speed, add filters, text, stickers, subtitles and music, then export for Reels, Shorts, TikTok or YouTube. Runs in your browser, no upload, no watermark.'},
  {id:'meme-maker',panel:'mmTab',cat:'social',icon:'😂',title:'Meme maker',desc:'Top and bottom text in the classic meme style.',h1:'Free meme maker',lead:'Add classic bold meme text to any image.'},
  {id:'compress-convert',panel:'compTab',cat:'utility',icon:'🗜️',title:'Compress & convert',desc:'Shrink images and convert between JPG, PNG and WebP in bulk.',h1:'Free image compressor and converter',lead:'Reduce file size, change format and limit width for many images at once.'},
  {id:'color-palette',panel:'palTab',cat:'utility',icon:'🎨',title:'Color palette picker',desc:'Pull the main colors from a photo and copy HEX codes.',h1:'Free color palette from image',lead:'Extract a palette from any image or tap the picture to pick exact colors.'},
@@ -2071,6 +2148,254 @@ $('rlMake').onclick=function(){rlRun(true)};
 $('rlDl').onclick=function(){if(RL.out)saveBlob('reel.'+RL.out.ext,RL.out.blob)};
 rlPaint();
 
+/* ===== Video editor ===== */
+var VE={v:null,url:'',dur:0,vw:0,vh:0,segs:[],sel:0,idx:0,fmt:'orig',fit:'fill',zoom:100,px:0,py:0,rot:0,flip:false,q:720,fl:'none',br:100,co:100,sa:100,wa:0,vig:false,fi:0,fo:0,vol:100,mvol:60,layers:[],ls:-1,outT:0,playing:false,rec:false,out:null,ac:null,endCb:null,W:405,H:720,mAud:null,mSrc:null,seeking:false};
+var VE_FILT={none:'',vivid:'saturate(1.5) contrast(1.1)',warm:'sepia(.25) saturate(1.2) hue-rotate(-8deg)',cool:'hue-rotate(12deg) saturate(1.1) brightness(1.03)',mono:'grayscale(1) contrast(1.15)',vintage:'sepia(.5) contrast(.9) brightness(1.05) saturate(.9)',cinema:'contrast(1.2) saturate(.85) brightness(.95) hue-rotate(-6deg)',fade:'contrast(.82) brightness(1.1) saturate(.8)',drama:'contrast(1.35) saturate(1.1) brightness(.92)',sunny:'brightness(1.1) saturate(1.3) sepia(.15)',noir:'grayscale(1) contrast(1.5) brightness(.9)',pastel:'saturate(.7) brightness(1.12) contrast(.9)'};
+var VE_FONT={sans:'"Helvetica Neue",Arial,sans-serif',serif:'Georgia,"Times New Roman",serif',display:'Impact,"Arial Black",sans-serif',hand:'"Comic Sans MS","Segoe Print",cursive',mono:'"Courier New",monospace'};
+var VE_STK=['❤️','🔥','😂','😍','✨','👍','🎉','⭐','👀','💯','🙌','😎','🎬','📍','🛒','⬇️','👆','➡️'];
+VE.v=$('veVid');
+VE.cv=$('vePv');VE.g=VE.cv.getContext('2d');
+function veFmtT(t){t=Math.max(0,t);var m=Math.floor(t/60),s=t-m*60;return m+':'+(s<10?'0':'')+s.toFixed(1)}
+function veDur(s){return (s.b-s.a)/s.s}
+function veTotal(){return VE.segs.reduce(function(a,s){return a+veDur(s)},0)}
+function veStarts(){var o=[],t=0;VE.segs.forEach(function(s){o.push(t);t+=veDur(s)});return o}
+function veLocate(t){var st=veStarts(),i=VE.segs.length-1;for(var k=0;k<VE.segs.length;k++){if(t<st[k]+veDur(VE.segs[k])-1e-6){i=k;break}}var s=VE.segs[i];return{i:i,src:Math.min(s.b,s.a+Math.max(0,t-st[i])*s.s)}}
+function veDims(){
+  var rw=VE.rot%180?VE.vh:VE.vw,rh=VE.rot%180?VE.vw:VE.vh,r=VE.fmt==='orig'?(rw/rh||9/16):({'9:16':9/16,'4:5':4/5,'1:1':1,'16:9':16/9})[VE.fmt],w,h;
+  if(r>=1){h=VE.q;w=Math.round(VE.q*r)}else{w=VE.q;h=Math.round(VE.q/r)}
+  return[w-w%2,h-h%2];
+}
+function veApplySize(){var d=veDims();if(VE.cv.width!==d[0]||VE.cv.height!==d[1]){VE.cv.width=d[0];VE.cv.height=d[1]}VE.W=d[0];VE.H=d[1]}
+function veFilter(){
+  var f='brightness('+VE.br/100+') contrast('+VE.co/100+') saturate('+VE.sa/100+')';
+  if(VE.wa>0)f+=' sepia('+(VE.wa/220).toFixed(3)+') saturate(1.1)';else if(VE.wa<0)f+=' hue-rotate('+(-VE.wa*.18).toFixed(1)+'deg)';
+  return f+' '+VE_FILT[VE.fl];
+}
+function veEase(x){x=Math.max(0,Math.min(1,x));return 1-Math.pow(1-x,3)}
+function veLayer(g,L,t){
+  if(t<L.s-1e-6||(L.e!=null&&t>L.e))return;
+  var age=t-L.s,a=1,sc=1,dy=0,W=VE.W,H=VE.H;
+  if(L.an==='fade')a=veEase(age/.4);else if(L.an==='pop'){var p=Math.min(1,age/.35);sc=p<1?(0.4+0.6*veEase(p)+Math.sin(p*Math.PI)*.15):1;a=Math.min(1,age/.15)}else if(L.an==='slide'){var q=veEase(age/.45);dy=(1-q)*H*.06;a=q}
+  var px=L.sz/100*H,lines=L.t.split('\n');
+  g.save();g.globalAlpha=a;g.font=(L.f==='display'?'400 ':'700 ')+px+'px '+VE_FONT[L.f];g.textAlign='center';g.textBaseline='middle';
+  var lh=px*1.2,wmax=0;lines.forEach(function(l){wmax=Math.max(wmax,g.measureText(l).width)});
+  var cx=L.x*W,cy=L.y*H+dy,bh=lines.length*lh,pad=px*.35;
+  g.translate(cx,cy);g.scale(sc,sc);
+  if(L.bgOn){g.fillStyle=L.bg;g.globalAlpha=a*.7;var bw=wmax+pad*2,bhh=bh+pad*.8,r=Math.min(px*.4,bhh/2);g.beginPath();if(g.roundRect)g.roundRect(-bw/2,-bhh/2,bw,bhh,r);else g.rect(-bw/2,-bhh/2,bw,bhh);g.fill();g.globalAlpha=a}
+  lines.forEach(function(l,i){var y=(i-(lines.length-1)/2)*lh;
+    if(L.out&&!L.bgOn){g.lineJoin='round';g.lineWidth=Math.max(2,px*.14);g.strokeStyle='rgba(0,0,0,.75)';g.strokeText(l,0,y)}
+    g.fillStyle=L.c;g.fillText(l,0,y)});
+  g.restore();
+  L._b=[cx-(wmax/2+pad)*sc,cy-(bh/2+pad)*sc,(wmax+pad*2)*sc,(bh+pad*2)*sc];
+}
+function veDraw(g,t,hideUI){
+  var W=VE.W,H=VE.H,v=VE.v;g.save();g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.filter='none';g.fillStyle='#000';g.fillRect(0,0,W,H);
+  if(VE.vw&&v.readyState>=2){
+    var rw=VE.rot%180?VE.vh:VE.vw,rh=VE.rot%180?VE.vw:VE.vh;
+    if(VE.fit==='blur'){g.save();g.filter='blur(22px) brightness(.65)';var s0=Math.max(W/rw,H/rh)*1.1;g.translate(W/2,H/2);g.rotate(VE.rot*Math.PI/180);g.scale(s0,s0);g.drawImage(v,-VE.vw/2,-VE.vh/2,VE.vw,VE.vh);g.restore()}
+    var sc=(VE.fit==='fill'?Math.max(W/rw,H/rh):Math.min(W/rw,H/rh))*VE.zoom/100;
+    g.save();g.filter=veFilter().trim();g.translate(W/2+VE.px/100*W,H/2+VE.py/100*H);g.rotate(VE.rot*Math.PI/180);g.scale(sc*(VE.flip?-1:1),sc);g.drawImage(v,-VE.vw/2,-VE.vh/2,VE.vw,VE.vh);g.restore();
+  }
+  g.filter='none';
+  if(VE.vig){var gr=g.createRadialGradient(W/2,H/2,Math.min(W,H)*.3,W/2,H/2,Math.max(W,H)*.75);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,0,0,.6)');g.fillStyle=gr;g.fillRect(0,0,W,H)}
+  VE.layers.forEach(function(L){veLayer(g,L,t)});
+  var tot=veTotal(),fa=1;if(VE.fi>0)fa=Math.min(fa,t/VE.fi);if(VE.fo>0)fa=Math.min(fa,(tot-t)/VE.fo);
+  if(fa<1){g.fillStyle='rgba(0,0,0,'+(1-Math.max(0,fa))+')';g.fillRect(0,0,W,H)}
+  if(!hideUI&&VE.ls>=0&&VE.layers[VE.ls]&&VE.layers[VE.ls]._b&&!VE.playing&&!VE.rec){var b=VE.layers[VE.ls]._b,L=VE.layers[VE.ls];if(t>=L.s&&(L.e==null||t<=L.e)){g.strokeStyle='#6c5ce7';g.lineWidth=Math.max(2,W/300);g.setLineDash([8,6]);g.strokeRect(b[0],b[1],b[2],b[3])}}
+  g.restore();
+}
+function veFade(t){var tot=veTotal(),fa=1;if(VE.fi>0)fa=Math.min(fa,t/VE.fi);if(VE.fo>0)fa=Math.min(fa,(tot-t)/VE.fo);return Math.max(0,Math.min(1,fa))}
+function vePaint(){veApplySize();veDraw(VE.g,VE.outT);veUi()}
+function veUi(){
+  var tot=veTotal();$('veTime').textContent=veFmtT(VE.outT)+' / '+veFmtT(tot);
+  if(!VE.scrubbing)$('veScrub').value=tot?Math.round(VE.outT/tot*1000):0;
+  var tl=$('veTl'),st=veStarts();if(tl.dataset.k!==VE.segs.length+':'+VE.sel+':'+tot.toFixed(3)){tl.dataset.k=VE.segs.length+':'+VE.sel+':'+tot.toFixed(3);tl.innerHTML='';
+    VE.segs.forEach(function(s,i){var b=document.createElement('button');b.type='button';b.className='veSeg'+(i===VE.sel?' on':'');b.style.flex=(veDur(s)||.01)+' 1 0';b.title='Piece '+(i+1);b.textContent=s.s!==1?s.s+'×':(i+1);b.onclick=function(){veSelect(i);veSeek(st[i])};tl.appendChild(b)});
+    var ph=document.createElement('i');ph.className='vePh';tl.appendChild(ph)}
+  var ph=tl.querySelector('.vePh');if(ph)ph.style.left=(tot?VE.outT/tot*100:0)+'%';
+}
+function veEnabled(on){['veSplit','veDup','veDel','veL','veR','vePlay','veMake','veShot','veBack','veFwd'].forEach(function(id){$(id).disabled=!on})}
+function veSegsUi(){
+  var box=$('veSegs');box.innerHTML='';
+  VE.segs.forEach(function(s,i){var b=document.createElement('button');b.className='chip';b.type='button';b.setAttribute('aria-pressed',i===VE.sel?'true':'false');b.textContent=(i+1)+' · '+veDur(s).toFixed(1)+'s'+(s.s!==1?' · '+s.s+'×':'');b.onclick=function(){veSelect(i);veSeek(veStarts()[i])};box.appendChild(b)});
+  var s=VE.segs[VE.sel];if(!s)return;var a=$('veA'),b=$('veB');a.max=b.max=VE.dur||10;a.value=s.a;b.value=s.b;$('veAV').textContent=(+s.a).toFixed(2);$('veBV').textContent=(+s.b).toFixed(2);
+  pick('veSpd','data-s',String(s.s));
+  var tot=veTotal();$('veNote').textContent=VE.vw?'Length '+veFmtT(tot)+' · '+VE.W+'×'+VE.H+(tot<=60?' · short enough for any Story, Short or Reel':''):'Choose a video to begin.';
+  ['veLS','veLE'].forEach(function(id){$(id).max=Math.max(.1,tot).toFixed(1)});
+}
+function veSelect(i){VE.sel=Math.max(0,Math.min(VE.segs.length-1,i));$('veTl').dataset.k='';veSegsUi();veUi()}
+function veSeek(t){
+  var tot=veTotal();t=Math.max(0,Math.min(tot,t));VE.outT=t;var p=veLocate(t);VE.idx=p.i;VE.sel=p.i;
+  return new Promise(function(res){var v=VE.v,done=false,fin=function(){if(done)return;done=true;v.removeEventListener('seeked',fin);vePaint();res()};
+    if(!VE.vw){vePaint();res();return}
+    v.addEventListener('seeked',fin);v.currentTime=p.src;setTimeout(fin,700)});
+}
+function veTick(){
+  if(!VE.playing)return;
+  var s=VE.segs[VE.idx],v=VE.v,ct=v.currentTime,st=veStarts(),tot=veTotal();
+  if(ct>=s.b-.03||(v.ended&&ct>=s.b-.5)){
+    if(VE.idx+1<VE.segs.length){VE.idx++;var n=VE.segs[VE.idx];v.playbackRate=n.s;v.currentTime=n.a;VE.outT=st[VE.idx];VE.sel=VE.idx;VE.segKey=''}
+    else{VE.outT=tot;vePaint();veEnd();return}
+  }else if(!v.seeking)VE.outT=Math.min(tot,st[VE.idx]+(ct-s.a)/s.s);
+  veAudioLevel();vePaint();
+  if(VE.rec)$('veBarI').style.width=Math.min(100,VE.outT/tot*100)+'%';
+  if(VE.mAud&&!VE.mAud.paused&&Math.abs(VE.mAud.currentTime-VE.outT)>1.5&&VE.mAud.duration){VE.mAud.currentTime=VE.outT%VE.mAud.duration}
+  requestAnimationFrame(veTick);
+}
+function veAudioLevel(){if(!VE.gV)return;var f=veFade(VE.outT);VE.gV.gain.value=VE.vol/100*f;VE.gM.gain.value=VE.mvol/100*f}
+function veAudio(){
+  if(VE.ac)return;try{
+    var AC=window.AudioContext||window.webkitAudioContext;VE.ac=new AC();VE.dst=VE.ac.createMediaStreamDestination();VE.spk=VE.ac.createGain();VE.spk.connect(VE.ac.destination);
+    VE.gV=VE.ac.createGain();VE.gM=VE.ac.createGain();VE.ac.createMediaElementSource(VE.v).connect(VE.gV);VE.gV.connect(VE.dst);VE.gV.connect(VE.spk);VE.gM.connect(VE.dst);VE.gM.connect(VE.spk);
+  }catch(e){VE.ac=null}
+}
+function vePlay(){
+  if(!VE.vw)return;if(VE.playing)return;
+  veAudio();if(VE.ac&&VE.ac.state==='suspended')VE.ac.resume();
+  if(VE.outT>=veTotal()-.05)VE.outT=0;
+  var p=veLocate(VE.outT);VE.idx=p.i;var s=VE.segs[p.i];VE.v.playbackRate=s.s;
+  var go=function(){VE.playing=true;$('vePlay').textContent='❚❚ Pause';VE.v.play().catch(function(){});if(VE.mAud){try{VE.mAud.currentTime=VE.mAud.duration?VE.outT%VE.mAud.duration:0}catch(e){}VE.mAud.play().catch(function(){})}requestAnimationFrame(veTick)};
+  if(Math.abs(VE.v.currentTime-p.src)>.05){var f=function(){VE.v.removeEventListener('seeked',f);go()};VE.v.addEventListener('seeked',f);VE.v.currentTime=p.src;setTimeout(function(){if(!VE.playing){VE.v.removeEventListener('seeked',f);go()}},700)}else go();
+}
+function veStop(){VE.playing=false;if(VE.v){VE.v.pause()}if(VE.mAud)VE.mAud.pause();var b=$('vePlay');if(b)b.textContent='▶ Play'}
+function veEnd(){
+  veStop();var cb=VE.endCb;VE.endCb=null;if(cb){cb();return}
+  VE.outT=0;veSeek(0);
+}
+$('vePlay').onclick=function(){if(VE.playing)veStop();else vePlay()};
+$('veBack').onclick=function(){veStop();veSeek(VE.outT-1)};$('veFwd').onclick=function(){veStop();veSeek(VE.outT+1)};
+$('veScrub').addEventListener('input',function(){VE.scrubbing=true;veStop();veSeek(this.value/1000*veTotal());});
+$('veScrub').addEventListener('change',function(){VE.scrubbing=false});
+VE.v.addEventListener('seeked',function(){if(!VE.playing)vePaint()});
+/* loading */
+function veLoad(file){
+  veStop();if(VE.url)URL.revokeObjectURL(VE.url);VE.url=URL.createObjectURL(file);var v=VE.v;
+  v.onerror=function(){if(v.getAttribute('src'))toast('This video format is not supported by your browser. Try MP4 (H.264) or WebM.')};
+  v.onloadedmetadata=function(){
+    if(!isFinite(v.duration)){v.ontimeupdate=function(){v.ontimeupdate=null;fin()};v.currentTime=1e7}else fin()};
+  function fin(){
+    VE.dur=v.duration;VE.vw=v.videoWidth;VE.vh=v.videoHeight;if(!VE.vw){toast('No video picture found in this file');return}
+    VE.segs=[{a:0,b:VE.dur,s:1}];VE.sel=0;VE.idx=0;VE.outT=0;VE.layers=[];VE.ls=-1;VE.out=null;$('veOutCard').classList.add('hidden');
+    veLayersUi();veEnabled(true);$('veTl').dataset.k='';veApplySize();veSegsUi();
+    $('veInfo').textContent=(VE.vw+'×'+VE.vh)+' · '+veFmtT(VE.dur)+' · '+fmtB(file.size);
+    veSeek(0)}
+  v.src=VE.url;
+}
+(function(){var dr=$('veDrop'),inp=dr.querySelector('input');
+  function take(f){if(!f)return;if(f.type&&f.type.indexOf('video')!==0&&!/\.(mp4|mov|m4v|webm|mkv|ogv)$/i.test(f.name)){toast('Please choose a video file');return}$('veDrop').querySelector('.dt').innerHTML='<strong>'+esc(f.name)+'</strong>Tap to change video';veLoad(f)}
+  inp.onchange=function(){var f=inp.files[0];inp.value='';take(f)};
+  ['dragenter','dragover'].forEach(function(t){dr.addEventListener(t,function(e){e.preventDefault();dr.classList.add('over')})});
+  ['dragleave','drop'].forEach(function(t){dr.addEventListener(t,function(e){e.preventDefault();dr.classList.remove('over')})});
+  dr.addEventListener('drop',function(e){take(e.dataTransfer.files[0])});
+})();
+$('veSample').onclick=function(){
+  if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){toast('Sample clip is not supported in this browser');return}
+  var b=this;b.disabled=true;b.textContent='Making sample clip…';
+  var c=document.createElement('canvas');c.width=360;c.height=640;var g=c.getContext('2d'),st=performance.now(),ch=[],rec=new MediaRecorder(c.captureStream(30),{mimeType:MediaRecorder.isTypeSupported('video/webm')?'video/webm':''});
+  rec.ondataavailable=function(e){if(e.data.size)ch.push(e.data)};
+  rec.onstop=function(){b.disabled=false;b.textContent='Try a sample clip';veLoad(new File([new Blob(ch,{type:'video/webm'})],'sample-clip.webm',{type:'video/webm'}));$('veDrop').querySelector('.dt').innerHTML='<strong>sample-clip.webm</strong>Tap to choose your own video'};
+  rec.start(200);
+  (function f(){var t=(performance.now()-st)/1000;
+    var gr=g.createLinearGradient(0,0,360,640);gr.addColorStop(0,'hsl('+(t*40%360)+',80%,55%)');gr.addColorStop(1,'hsl('+((t*40+120)%360)+',80%,35%)');g.fillStyle=gr;g.fillRect(0,0,360,640);
+    for(var i=0;i<6;i++){g.fillStyle='rgba(255,255,255,.18)';g.beginPath();g.arc(180+Math.sin(t*1.3+i*1.7)*130,320+Math.cos(t*.9+i*2.1)*220,34+i*8,0,7);g.fill()}
+    g.fillStyle='#fff';g.font='700 64px sans-serif';g.textAlign='center';g.fillText(Math.floor(t)+'s',180,340);g.font='600 22px sans-serif';g.fillText('Toolbloom sample',180,380);
+    if(t<6)requestAnimationFrame(f);else rec.stop()})();
+};
+/* trim and cut */
+function veRange(){var s=VE.segs[VE.sel];if(!s)return;var a=+$('veA').value,b=+$('veB').value;if(this.id==='veA'&&a>b-.2)a=b-.2;if(this.id==='veB'&&b<a+.2)b=a+.2;a=Math.max(0,a);b=Math.min(VE.dur,b);s.a=a;s.b=b;veSegsUi();$('veTl').dataset.k='';veSeek(veStarts()[VE.sel]+(this.id==='veB'?Math.max(0,veDur(s)-.05):0))}
+$('veA').addEventListener('input',veRange);$('veB').addEventListener('input',veRange);
+bindChips('veSpd','data-s',function(v){var s=VE.segs[VE.sel];if(!s)return;s.s=+v;VE.v.playbackRate=s.s;$('veTl').dataset.k='';veSegsUi();veUi()});
+$('veSplit').onclick=function(){
+  var p=veLocate(VE.outT),s=VE.segs[p.i];if(p.src<=s.a+.15||p.src>=s.b-.15){toast('Move the playhead inside a piece first');return}
+  VE.segs.splice(p.i+1,0,{a:p.src,b:s.b,s:s.s});s.b=p.src;VE.sel=p.i+1;$('veTl').dataset.k='';veSegsUi();veUi();toast('Split into two pieces')};
+$('veDup').onclick=function(){var s=VE.segs[VE.sel];VE.segs.splice(VE.sel+1,0,{a:s.a,b:s.b,s:s.s});VE.sel++;$('veTl').dataset.k='';veSegsUi();veUi()};
+$('veDel').onclick=function(){if(VE.segs.length<2){toast('You need at least one piece');return}veStop();VE.segs.splice(VE.sel,1);VE.sel=Math.min(VE.sel,VE.segs.length-1);$('veTl').dataset.k='';veSegsUi();veSeek(Math.min(VE.outT,veTotal()))};
+function veMove(d){var j=VE.sel+d;if(j<0||j>=VE.segs.length)return;var t=VE.segs[VE.sel];VE.segs[VE.sel]=VE.segs[j];VE.segs[j]=t;VE.sel=j;$('veTl').dataset.k='';veSegsUi();veUi()}
+$('veL').onclick=function(){veMove(-1)};$('veR').onclick=function(){veMove(1)};
+/* look */
+(function(){var box=$('veFl');Object.keys(VE_FILT).forEach(function(k){var b=document.createElement('button');b.className='chip';b.type='button';b.setAttribute('data-f',k);b.setAttribute('aria-pressed',k==='none'?'true':'false');b.textContent=k==='none'?'Original':k[0].toUpperCase()+k.slice(1);box.appendChild(b)})})();
+bindChips('veFl','data-f',function(v){VE.fl=v;if(!('filter' in CanvasRenderingContext2D.prototype))toast('Filters need Chrome, Edge or Firefox');vePaint()});
+[['veBr','br'],['veCo','co'],['veSa','sa'],['veWa','wa'],['veZo','zoom'],['vePx','px'],['vePy','py'],['veVo','vol'],['veMV','mvol']].forEach(function(x){bindSlider(x[0],function(v){VE[x[1]]=v;if(x[1]==='vol'||x[1]==='mvol')veAudioLevel();else vePaint()})});
+['veFi:fi','veFo:fo'].forEach(function(x){var p=x.split(':');bindSlider(p[0],function(v){VE[p[1]]=v;vePaint()})});
+$('veVig').onchange=function(){VE.vig=this.checked;vePaint()};
+$('veLookReset').onclick=function(){VE.fl='none';VE.br=VE.co=VE.sa=100;VE.wa=0;VE.vig=false;VE.fi=VE.fo=0;['veBr','veCo','veSa'].forEach(function(i){$(i).value=100;$(i+'V').textContent=100});$('veWa').value=0;$('veWaV').textContent=0;$('veFi').value=0;$('veFo').value=0;$('veFiV').textContent=0;$('veFoV').textContent=0;$('veVig').checked=false;pick('veFl','data-f','none');vePaint()};
+/* frame */
+bindChips('veFmt','data-f',function(v){VE.fmt=v;vePaint();veSegsUi()});bindChips('veFit','data-f',function(v){VE.fit=v;vePaint()});bindChips('veQ','data-q',function(v){VE.q=+v;vePaint();veSegsUi()});
+$('veRot').onclick=function(){VE.rot=(VE.rot+90)%360;vePaint();veSegsUi()};$('veFlip').onclick=function(){VE.flip=!VE.flip;vePaint()};
+/* text layers */
+(function(){var box=$('veStk');VE_STK.forEach(function(e){var b=document.createElement('button');b.className='chip';b.type='button';b.textContent=e;b.onclick=function(){veAddLayer({t:e,sz:14,x:.5,y:.4,out:false,an:'pop'})};box.appendChild(b)})})();
+function veAddLayer(o){
+  var d=veTotal();var L=Object.assign({t:'Your text',x:.5,y:.5,sz:8,c:'#ffffff',bg:'#000000',bgOn:false,out:true,f:'sans',an:'fade',s:Math.min(VE.outT,Math.max(0,d-.5)),e:null},o);
+  VE.layers.push(L);VE.ls=VE.layers.length-1;veLayersUi();vePaint()}
+$('veAddT').onclick=function(){veAddLayer({t:'Your title',y:.2,sz:9,f:'display',an:'pop'})};
+$('veAddC').onclick=function(){veAddLayer({t:'Your caption',y:.84,sz:5,bgOn:true,an:'fade'})};
+$('veAddL').onclick=function(){veAddLayer({t:'Name\nsubtitle',x:.3,y:.78,sz:5.5,bgOn:true,bg:'#6c5ce7',an:'slide'})};
+function veLayersUi(){
+  var box=$('veLays');box.innerHTML='';
+  if(!VE.layers.length){var h=document.createElement('span');h.className='hint';h.style.margin=0;h.textContent='None yet.';box.appendChild(h)}
+  VE.layers.forEach(function(L,i){var b=document.createElement('button');b.className='chip';b.type='button';b.setAttribute('aria-pressed',i===VE.ls?'true':'false');b.textContent=(L.t.replace(/\s+/g,' ').slice(0,14)||'…');b.onclick=function(){VE.ls=i;veLayersUi();if(VE.vw){if(VE.outT>=L.s&&(L.e==null||VE.outT<=L.e))vePaint();else veSeek(L.s+.6)}};box.appendChild(b)});
+  var L=VE.layers[VE.ls];$('veLEd').classList.toggle('hidden',!L);if(!L)return;
+  $('veLTxt').value=L.t;$('veLSz').value=L.sz;$('veLSzV').textContent=L.sz;$('veLCol').value=L.c;$('veLBg').value=L.bg;$('veLBgOn').checked=L.bgOn;$('veLOut').checked=L.out;pick('veLFont','data-f',L.f);pick('veLAn','data-a',L.an);
+  $('veLS').value=L.s;$('veLSV').textContent=(+L.s).toFixed(1);var e=L.e==null?veTotal():L.e;$('veLE').value=e;$('veLEV').textContent=(+e).toFixed(1);
+}
+function veLy(fn){return function(){var L=VE.layers[VE.ls];if(!L)return;fn(L,this);vePaint()}}
+$('veLTxt').oninput=veLy(function(L,el){L.t=el.value||' ';var c=$('veLays').children[VE.ls];if(c)c.textContent=L.t.replace(/\s+/g,' ').slice(0,14)||'…'});
+$('veLSz').oninput=veLy(function(L,el){L.sz=+el.value;$('veLSzV').textContent=L.sz});
+$('veLCol').oninput=veLy(function(L,el){L.c=el.value});$('veLBg').oninput=veLy(function(L,el){L.bg=el.value;L.bgOn=true;$('veLBgOn').checked=true});
+$('veLBgOn').onchange=veLy(function(L,el){L.bgOn=el.checked});$('veLOut').onchange=veLy(function(L,el){L.out=el.checked});
+$('veLS').oninput=veLy(function(L,el){L.s=+el.value;$('veLSV').textContent=L.s.toFixed(1)});
+$('veLE').oninput=veLy(function(L,el){var v=+el.value;L.e=v>=veTotal()-.05?null:v;$('veLEV').textContent=v.toFixed(1)});
+bindChips('veLFont','data-f',function(v){var L=VE.layers[VE.ls];if(L){L.f=v;vePaint()}});bindChips('veLAn','data-a',function(v){var L=VE.layers[VE.ls];if(L){L.an=v;veSeek(L.s+.6)}});
+$('veLHere').onclick=function(){var L=VE.layers[VE.ls];if(!L)return;L.s=VE.outT;veLayersUi();vePaint()};
+$('veLDup').onclick=function(){var L=VE.layers[VE.ls];if(!L)return;var n=Object.assign({},L);n.y=Math.min(.95,n.y+.08);VE.layers.push(n);VE.ls=VE.layers.length-1;veLayersUi();vePaint()};
+$('veLDel').onclick=function(){if(VE.ls<0)return;VE.layers.splice(VE.ls,1);VE.ls=VE.layers.length-1;veLayersUi();vePaint()};
+$('veSrt').onchange=function(){var f=this.files[0];this.value='';if(!f)return;f.text().then(function(txt){
+  var n=0,tm=function(s){var m=s.trim().match(/(\d+):(\d+):(\d+)[,.](\d+)/);return m?(+m[1])*3600+(+m[2])*60+(+m[3])+(+m[4])/Math.pow(10,m[4].length):0};
+  txt.replace(/\r/g,'').split(/\n\s*\n/).forEach(function(b){var l=b.split('\n').filter(Boolean),k=l.findIndex(function(x){return x.indexOf('-->')>0});if(k<0)return;var p=l[k].split('-->');var t=l.slice(k+1).join('\n').replace(/<[^>]+>/g,'');if(!t)return;
+    VE.layers.push({t:t,x:.5,y:.86,sz:4.6,c:'#ffffff',bg:'#000000',bgOn:true,out:false,f:'sans',an:'none',s:tm(p[0]),e:tm(p[1])});n++});
+  if(n){VE.ls=VE.layers.length-1;veLayersUi();vePaint();toast('Added '+n+' subtitles')}else toast('No subtitles found in that file')})};
+/* drag text on preview */
+(function(){var cv=VE.cv,drag=null;
+  function pos(e){var r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*VE.W,(e.clientY-r.top)/r.height*VE.H]}
+  cv.addEventListener('pointerdown',function(e){if(VE.playing||VE.rec||!VE.vw)return;var p=pos(e);
+    for(var i=VE.layers.length-1;i>=0;i--){var L=VE.layers[i],b=L._b;if(b&&VE.outT>=L.s-1e-6&&(L.e==null||VE.outT<=L.e)&&p[0]>=b[0]&&p[0]<=b[0]+b[2]&&p[1]>=b[1]&&p[1]<=b[1]+b[3]){VE.ls=i;drag={dx:L.x*VE.W-p[0],dy:L.y*VE.H-p[1]};cv.setPointerCapture(e.pointerId);veLayersUi();vePaint();return}}});
+  cv.addEventListener('pointermove',function(e){if(!drag)return;var L=VE.layers[VE.ls],p=pos(e);L.x=Math.max(0,Math.min(1,(p[0]+drag.dx)/VE.W));L.y=Math.max(0,Math.min(1,(p[1]+drag.dy)/VE.H));vePaint()});
+  ['pointerup','pointercancel'].forEach(function(t){cv.addEventListener(t,function(){drag=null})});
+})();
+/* music */
+$('veMus').onchange=function(){var f=this.files[0];this.value='';if(!f)return;veAudio();
+  if(VE.mAud){VE.mAud.pause()}else if(VE.ac){VE.mAud=new Audio();VE.mAud.loop=true;try{VE.mSrc=VE.ac.createMediaElementSource(VE.mAud);VE.mSrc.connect(VE.gM)}catch(e){}}
+  if(!VE.mAud){toast('Audio is not supported in this browser');return}
+  if(VE.mUrl)URL.revokeObjectURL(VE.mUrl);VE.mUrl=URL.createObjectURL(f);VE.mAud.src=VE.mUrl;VE.mAud.hasMusic=true;$('veMusName').textContent=f.name;veAudioLevel()};
+$('veMusX').onclick=function(){if(VE.mAud){VE.mAud.pause();VE.mAud.removeAttribute('src');VE.mAud.load();VE.mAud.hasMusic=false}$('veMusName').textContent=''};
+/* export */
+$('veMake').onclick=function(){
+  if(!VE.vw||VE.rec)return;var cv=VE.cv;
+  if(!cv.captureStream||!window.MediaRecorder){toast('Video export is not supported in this browser. Try Chrome, Edge or Firefox.');return}
+  veStop();veAudio();if(VE.ac&&VE.ac.state==='suspended')VE.ac.resume();VE.rec=true;$('veMake').disabled=true;$('veBar').classList.remove('hidden');$('veBarI').style.width='0';$('veNote').textContent='Recording your video in real time. Keep this tab open.';
+  veSeek(0).then(function(){
+    var stream=cv.captureStream(30),chunks=[];
+    if(VE.dst)VE.dst.stream.getAudioTracks().forEach(function(t){stream.addTrack(t)});if(VE.spk)VE.spk.gain.value=0;
+    var types=['video/mp4;codecs=avc1,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'],mime=types.filter(function(t){return MediaRecorder.isTypeSupported(t)})[0]||'';
+    var rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:VE.q>=1080?10e6:VE.q>=720?6e6:3e6,audioBitsPerSecond:128000}:undefined);
+    rec.ondataavailable=function(e){if(e.data.size)chunks.push(e.data)};
+    rec.onstop=function(){var type=(rec.mimeType||mime||'video/webm').split(';')[0],b=new Blob(chunks,{type:type});VE.out={blob:b,ext:type.indexOf('mp4')>=0?'mp4':'webm'};
+      if(VE.spk)VE.spk.gain.value=1;VE.rec=false;$('veMake').disabled=false;$('veBar').classList.add('hidden');veSegsUi();
+      if(VE.outUrl)URL.revokeObjectURL(VE.outUrl);VE.outUrl=URL.createObjectURL(b);$('veOut').src=VE.outUrl;$('veOutCard').classList.remove('hidden');$('veOutInfo').textContent=VE.W+'×'+VE.H+' · '+veFmtT(veTotal())+' · '+fmtB(b.size)+' · '+VE.out.ext.toUpperCase();$('veOutCard').scrollIntoView({behavior:'smooth',block:'nearest'});veSeek(0)};
+    VE.endCb=function(){setTimeout(function(){if(rec.state!=='inactive')rec.stop()},250)};
+    rec.start(250);vePlay();
+  });
+};
+$('veDl').onclick=function(){if(VE.out)saveBlob('toolbloom-video.'+VE.out.ext,VE.out.blob)};
+$('veShot').onclick=function(){if(!VE.vw)return;veDraw(VE.g,VE.outT,true);toBlob(VE.cv,'image/png').then(function(b){saveBlob('toolbloom-frame.png',b);vePaint()})};
+/* keys, leaving the tool */
+document.addEventListener('keydown',function(e){
+  if($('veTab').classList.contains('hidden')||$('toolView').classList.contains('hidden')||!VE.vw)return;var tg=e.target&&e.target.tagName;if(tg==='INPUT'&&e.target.type!=='range'||tg==='TEXTAREA'||tg==='SELECT')return;
+  if(e.key===' '&&tg!=='BUTTON'){e.preventDefault();$('vePlay').click()}else if(e.key==='s'||e.key==='S'){$('veSplit').click()}else if(e.key==='ArrowLeft'&&tg!=='INPUT'){veStop();veSeek(VE.outT-.04)}else if(e.key==='ArrowRight'&&tg!=='INPUT'){veStop();veSeek(VE.outT+.04)}});
+window.addEventListener('hashchange',function(){if(location.hash!=='#video-editor'&&!VE.rec)veStop()});
+veEnabled(false);veApplySize();veDraw(VE.g,0);
+(function(){var g=VE.g;g.fillStyle='#111';g.fillRect(0,0,VE.W,VE.H);g.fillStyle='#888';g.font='600 '+VE.W/18+'px sans-serif';g.textAlign='center';g.fillText('Your video appears here',VE.W/2,VE.H/2)})();
+
 /* ===== Background remover ===== */
 var BG={cv:null,w:0,h:0,orig:null,A:null,hist:[],mode:'click',tol:28,contig:true,br:32,sm:1,fill:'none',col:'#ffffff',scale:1,painting:false};
 var bgChk=(function(){var c=document.createElement('canvas');c.width=c.height=16;var g=c.getContext('2d');g.fillStyle='#ddd';g.fillRect(0,0,16,16);g.fillStyle='#fff';g.fillRect(0,0,8,8);g.fillRect(8,8,8,8);return c})();
@@ -2575,7 +2900,7 @@ function smpGet(n){smpStart();
     if(l.length>=n||SMP.done>=SMP.ids.length||Date.now()-t0>9000){var out=l.slice(0,Math.max(l.length,0)),fb=scSamples(),i=0;while(out.length<n)out.push(fb[i++%fb.length]);
       var off=SMP.next;SMP.next+=n;var o2=[];for(var k=0;k<n;k++)o2.push(out[(off+k)%Math.max(out.length,n)]);res(o2)}else setTimeout(chk,150)})()})}
 function smpFile(c,i){return toBlob(c,'image/jpeg',.9).then(function(b){return new File([b],'sample-photo-'+(i+1)+'.jpg',{type:'image/jpeg'})})}
-[].forEach.call(document.querySelectorAll('.drop'),function(dr){var inp=dr.querySelector('input[type=file]');if(!inp)return;
+[].forEach.call(document.querySelectorAll('.drop'),function(dr){var inp=dr.querySelector('input[type=file]');if(!inp||dr.id==='veDrop')return;
   var b=document.createElement('button');b.type='button';b.className='sbtn';b.textContent='＋ No photo handy? Use '+(inp.multiple?'free sample photos':'a free sample photo');
   b.onclick=function(){b.disabled=true;var old=b.textContent;b.textContent='Loading…';smpGet(inp.multiple?6:1).then(function(l){return Promise.all(l.map(smpFile))}).then(function(fs){var dt=new DataTransfer();fs.forEach(function(f){dt.items.add(f)});inp.files=dt.files;inp.dispatchEvent(new Event('change'))}).catch(function(e){toast('Could not load sample: '+e.message)}).then(function(){b.disabled=false;b.textContent=old})};
   dr.parentNode.insertBefore(b,dr.nextSibling)});
@@ -2617,7 +2942,7 @@ var PAGES={
 function faqHtml(){return FAQS.map(function(q){return '<details class="faq"><summary>'+esc(q[0])+'</summary><p>'+esc(q[1])+'</p></details>'}).join('')}
 (function(){
   PAGES.faq[1]=faqHtml()+'<p style="margin-top:18px">Still stuck? <a href="#contact">Contact us</a>.</p>';
-  var pops=['photo-editor','seamless-carousel','collage-maker','background-remover','reel-maker','poster-maker'],pb=$('popular');
+  var pops=['photo-editor','video-editor','seamless-carousel','collage-maker','background-remover','reel-maker','poster-maker'],pb=$('popular');
   pops.forEach(function(id){var t=TOOLS.filter(function(x){return x.id===id})[0];if(t)pb.appendChild(tCard(t))});
   $('whyBox').innerHTML=[['🔒','Private by design','Your photos never leave your device. There is no upload and no account.'],['🆓','Free, no catch','No watermark, no trial, no credits. Download in full quality.'],['⚡','Fast and simple','Open a tool, add a photo, download. Works on phone and desktop.'],['🎯','Made for social','Exact sizes for posts, stories, reels, covers and carousels.']].map(function(w){return '<div class="why"><span>'+w[0]+'</span><b>'+w[1]+'</b><p>'+w[2]+'</p></div>'}).join('');
   $('howBox').innerHTML=[['1','Pick a tool','Search or browse photo, social and utility tools.'],['2','Add your photo','Upload your own or try a free sample photo.'],['3','Download','Get the finished file or a ZIP, no sign-up needed.']].map(function(w){return '<div class="hw"><i>'+w[0]+'</i><b>'+w[1]+'</b><p>'+w[2]+'</p></div>'}).join('');
