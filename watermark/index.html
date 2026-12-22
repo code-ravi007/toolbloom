@@ -443,6 +443,7 @@ a.tcard:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(80,40,160,.
         <div class="lbl" style="font-weight:700">Light and color</div>
         <div class="lbl">Brightness <b id="edbV"></b></div><input type="range" id="edb" min="-100" max="100" value="0" style="width:100%">
         <div class="lbl">Contrast <b id="edcV"></b></div><input type="range" id="edc" min="-100" max="100" value="0" style="width:100%">
+        <div class="lbl">Vibrance (boosts dull colors only) <b id="edvibV"></b></div><input type="range" id="edvib" min="-100" max="100" value="0" style="width:100%">
         <div class="lbl">Color intensity <b id="edsV"></b></div><input type="range" id="eds" min="-100" max="100" value="0" style="width:100%">
         <div class="lbl">Warmth <b id="edwV"></b></div><input type="range" id="edw" min="-100" max="100" value="0" style="width:100%">
         <div class="lbl">Tint (green ↔ magenta) <b id="edtintV"></b></div><input type="range" id="edtint" min="-100" max="100" value="0" style="width:100%">
@@ -1534,9 +1535,9 @@ $('rzDl').onclick=function(){
 };
 
 /* ===== Edit photo ===== */
-var EZ={b:0,c:0,s:0,w:0,hl:0,sh:0,shp:0,soft:0,vig:0,grain:0,str:0,fade:0,tint:0,blur:0,gray:0,sepia:0};
-var EP=[['Original',{}],['Pop',{c:18,s:30,str:25}],['Portrait',{b:6,c:-5,s:8,w:8,soft:12,sh:12}],['Smooth',{soft:30,c:-8,b:4}],['Accentuate',{str:40,s:18,c:10}],['Faded glow',{fade:30,soft:35,b:8,s:-10,w:10}],['Morning',{w:25,b:10,hl:-10,soft:15,s:10}],['Bright',{b:20,c:6,s:12,sh:20}],['Fine art',{c:22,s:-25,str:35,vig:20,fade:12}],['Drama',{c:35,s:-10,str:60,vig:25,shp:20}],['HDR',{str:70,sh:35,hl:-25,s:20}],['Sunset',{w:40,s:25,tint:12,vig:15}],['Cool',{w:-35,s:8,c:8}],['Vintage',{w:25,fade:25,s:-12,vig:30,grain:25,tint:8}],['Film',{fade:18,c:8,grain:35,w:6,s:-8}],['Moody',{b:-10,c:20,s:-20,w:-10,vig:30,fade:10}],['Noir',{gray:1,c:35,vig:35,grain:20}],['Silver',{gray:1,c:12,fade:15,soft:10}],['Sepia',{sepia:1,c:5,vig:15}]];
-var ES={base:null,F:null,b:0,c:0,s:0,w:0,hl:0,sh:0,shp:0,soft:0,vig:0,grain:0,gray:0,sepia:0,bd:0,bdc:'#ffffff',rad:0,T:true,bg:'#ffffff',txt:'',tsz:8,tcol:'#ffffff',font:'sans',bold:true,tx:.5,ty:.85,fmt:'png',str:0,fade:0,tint:0,blur:0,ang:0};
+var EZ={vib:0,b:0,c:0,s:0,w:0,hl:0,sh:0,shp:0,soft:0,vig:0,grain:0,str:0,fade:0,tint:0,blur:0,gray:0,sepia:0};
+var EP=[['Original',{}],['Pop',{c:18,s:30,str:25}],['Portrait',{b:6,c:-5,s:8,w:8,soft:12,sh:12}],['Smooth',{soft:30,c:-8,b:4}],['Accentuate',{str:40,s:18,c:10}],['Faded glow',{fade:30,soft:35,b:8,s:-10,w:10}],['Morning',{w:25,b:10,hl:-10,soft:15,s:10}],['Bright',{b:20,c:6,s:12,sh:20}],['Fine art',{c:22,s:-25,str:35,vig:20,fade:12}],['Drama',{c:35,s:-10,str:60,vig:25,shp:20}],['HDR',{str:70,sh:35,hl:-25,s:20}],['Sunset',{w:40,s:25,tint:12,vig:15}],['Cool',{w:-35,s:8,c:8}],['Vintage',{w:25,fade:25,s:-12,vig:30,grain:25,tint:8}],['Film',{fade:18,c:8,grain:35,w:6,s:-8}],['Moody',{b:-10,c:20,s:-20,w:-10,vig:30,fade:10}],['Noir',{gray:1,c:35,vig:35,grain:20}],['Silver',{gray:1,c:12,fade:15,soft:10}],['Sepia',{sepia:1,c:5,vig:15}],['Golden hour',{w:35,b:6,s:18,hl:-8,fade:8,vib:20,vig:12}],['Teal and orange',{w:12,c:22,s:12,tint:-8,vib:25,vig:18,str:20}],['Cinematic',{c:20,s:-10,w:-8,fade:14,vig:30,grain:12,tint:-6}],['Airy bright',{b:16,c:-8,s:-6,fade:12,soft:14,sh:25}],['Pastel dream',{b:10,c:-12,s:-15,fade:28,soft:20,w:5,tint:8}],['Matcha',{w:-5,s:-10,tint:-14,fade:18,b:4,c:6}],['Cyber neon',{c:30,s:45,w:-18,tint:20,vib:30,vig:25,shp:15}],['Retro 90s',{w:20,fade:30,s:-5,grain:40,vig:25,tint:10,c:10}],['Warm film',{w:18,fade:16,grain:28,c:8,s:6,hl:-10,vig:12}],['Rich food',{w:12,c:16,s:28,str:30,vib:15,sh:10,shp:18}],['Clean product',{b:12,c:10,s:-4,shp:25,sh:18,str:20}],['Dark academia',{b:-12,c:18,s:-22,w:14,fade:14,vig:38,grain:15}],['Summer pop',{b:8,c:14,s:35,w:10,vib:25,hl:-6}],['Cool blue hour',{w:-28,c:12,s:10,tint:-6,vib:15,vig:20,sh:10}],['High contrast B&W',{gray:1,c:50,str:35,vig:20,shp:20}],['Soft matte B&W',{gray:1,c:-6,fade:30,soft:14,b:6}]];
+var ES={base:null,F:null,vib:0,b:0,c:0,s:0,w:0,hl:0,sh:0,shp:0,soft:0,vig:0,grain:0,gray:0,sepia:0,bd:0,bdc:'#ffffff',rad:0,T:true,bg:'#ffffff',txt:'',tsz:8,tcol:'#ffffff',font:'sans',bold:true,tx:.5,ty:.85,fmt:'png',str:0,fade:0,tint:0,blur:0,ang:0};
 (function(){var b=$('edPre');EP.forEach(function(p,i){var x=document.createElement('button');x.className='tpl';x.dataset.p=i;x.setAttribute('aria-pressed',i===0?'true':'false');var c=document.createElement('canvas');c.width=110;c.height=110;x.appendChild(c);var l=document.createElement('span');l.textContent=p[0];x.appendChild(l);b.appendChild(x)})})();
 function edThumbs(){var base=ES.base||scSamples()[0],k=110/Math.max(base.width,base.height),sm=document.createElement('canvas');sm.width=Math.max(1,Math.round(base.width*k));sm.height=Math.max(1,Math.round(base.height*k));sm.getContext('2d').drawImage(base,0,0,sm.width,sm.height);
   [].forEach.call($('edPre').children,function(btn,i){var P=Object.assign({},EZ,EP[i][1]),F=btn.firstChild;P.ang=0;edRender(sm,F,P)})}
@@ -1548,15 +1549,16 @@ function edRender(B,F,P){
   if(P.ang){var an=P.ang*Math.PI/180,sc=Math.abs(Math.cos(an))+Math.abs(Math.sin(an))*Math.max(W/H,H/W);g.save();g.translate(W/2,H/2);g.rotate(an);g.scale(sc,sc);g.drawImage(B,-W/2,-H/2);g.restore()}else g.drawImage(B,0,0);
   if(P.soft){var f=2+P.soft/12,sm=document.createElement('canvas');sm.width=Math.max(1,Math.round(W/f));sm.height=Math.max(1,Math.round(H/f));
     var sg=sm.getContext('2d');sg.imageSmoothingQuality='high';sg.drawImage(F,0,0,sm.width,sm.height);g.imageSmoothingQuality='high';g.globalAlpha=Math.min(1,P.soft/100*.9);g.drawImage(sm,0,0,W,H);g.globalAlpha=1}
-  var L=P.lut,tone=P.b||P.c||P.s||P.w||P.hl||P.sh||P.shp||P.grain||P.gray||P.sepia||P.fade||P.tint||L;
+  var L=P.lut,tone=P.vib||P.b||P.c||P.s||P.w||P.hl||P.sh||P.shp||P.grain||P.gray||P.sepia||P.fade||P.tint||L;
   if(tone){
-    var id=g.getImageData(0,0,W,H),d=id.data,br=P.b*2.55,c2=P.c*2.55,cf=(259*(c2+255))/(255*(259-c2)),sat=1+P.s/100,wm=P.w*.5,hl=P.hl*.6,sh=P.sh*.6,gr=P.grain*.9,fd=P.fade/100,tn=P.tint;
+    var id=g.getImageData(0,0,W,H),d=id.data,br=P.b*2.55,c2=P.c*2.55,cf=(259*(c2+255))/(255*(259-c2)),sat=1+P.s/100,vb=P.vib/100,wm=P.w*.5,hl=P.hl*.6,sh=P.sh*.6,gr=P.grain*.9,fd=P.fade/100,tn=P.tint;
     for(var i=0;i<d.length;i+=4){
       var r=d[i]+br+wm+tn*.15,gg=d[i+1]+br-tn*.3,b=d[i+2]+br-wm+tn*.15;
       if(hl||sh){var l=(.299*r+.587*gg+.114*b)/255;l=l<0?0:l>1?1:l;var k=sh*(1-l)*(1-l)+hl*l*l;r+=k;gg+=k;b+=k}
       r=cf*(r-128)+128;gg=cf*(gg-128)+128;b=cf*(b-128)+128;
       var y=.299*r+.587*gg+.114*b;
       r=y+(r-y)*sat;gg=y+(gg-y)*sat;b=y+(b-y)*sat;
+      if(vb){var mx=Math.max(r,gg,b),mn=Math.min(r,gg,b),cs=mx>0?(mx-mn)/mx:0,vf=1+vb*(1-cs)*(1-cs)*1.2;y=.299*r+.587*gg+.114*b;r=y+(r-y)*vf;gg=y+(gg-y)*vf;b=y+(b-y)*vf}
       if(fd){r=r*(1-.16*fd)+40*fd;gg=gg*(1-.16*fd)+40*fd;b=b*(1-.16*fd)+44*fd}
       if(P.gray){var y2=.299*r+.587*gg+.114*b;r=gg=b=y2}
       if(P.sepia){var sr=.393*r+.769*gg+.189*b,sg=.349*r+.686*gg+.168*b,sb=.272*r+.534*gg+.131*b;r=sr;gg=sg;b=sb}
@@ -1622,7 +1624,7 @@ $('edRotL').onclick=function(){edTransform(function(B,c){c.width=B.height;c.heig
 $('edFlipH').onclick=function(){edTransform(function(B,c){c.width=B.width;c.height=B.height;var g=c.getContext('2d');g.translate(c.width,0);g.scale(-1,1);g.drawImage(B,0,0)},'H')};
 $('edFlipV').onclick=function(){edTransform(function(B,c){c.width=B.width;c.height=B.height;var g=c.getContext('2d');g.translate(0,c.height);g.scale(1,-1);g.drawImage(B,0,0)},'V')};
 var edFilterRaf=raf(function(){edFilter();edPaint()});
-var EDS=[['edtint','tint'],['edfade','fade'],['edstr','str'],['edblur','blur'],['edang','ang'],['edb','b'],['edc','c'],['eds','s'],['edw','w'],['edhl','hl'],['edsh','sh'],['edshp','shp'],['edsoft','soft'],['edvig','vig'],['edgr','grain']];
+var EDS=[['edvib','vib'],['edtint','tint'],['edfade','fade'],['edstr','str'],['edblur','blur'],['edang','ang'],['edb','b'],['edc','c'],['eds','s'],['edw','w'],['edhl','hl'],['edsh','sh'],['edshp','shp'],['edsoft','soft'],['edvig','vig'],['edgr','grain']];
 EDS.forEach(function(p){bindSlider(p[0],function(v){ES[p[1]]=v;edFilterRaf()})});
 function edSyncUI(){EDS.forEach(function(p){$(p[0]).value=ES[p[1]];$(p[0]+'V').textContent=ES[p[1]]})}
 $('edReset').onclick=function(){EDS.forEach(function(p){ES[p[1]]=0});ES.gray=0;ES.sepia=0;edSyncUI();pick('edPre','data-p','0');edFilter();edPaint()};
