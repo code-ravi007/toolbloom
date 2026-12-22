@@ -610,7 +610,7 @@ a.tcard:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(80,40,160,.
           <div data-for="shape"><div class="lbl">Outline <b id="dsSwV"></b></div><input type="range" id="dsSw" min="0" max="40" value="0" style="width:100%"><div class="row" style="margin-top:6px"><span class="hint" style="margin:0">Outline color</span><input type="color" id="dsSc" value="#ffffff" class="col"></div></div>
           <div class="lbl">Rotate <b id="dsRotV"></b></div><input type="range" id="dsRot" min="-180" max="180" value="0" style="width:100%">
           <div class="lbl">Opacity <b id="dsOpV"></b></div><input type="range" id="dsOp" min="5" max="100" value="100" style="width:100%">
-          <div class="dlbar" style="margin-top:12px"><button class="btn ghost" id="dsDup">Duplicate</button><button class="btn ghost" id="dsFront">To front</button><button class="btn ghost" id="dsBack">To back</button><button class="btn ghost" id="dsDel">Delete</button></div>
+          <div class="lbl" style="margin-top:12px">Align on the page</div><div class="chips" id="dsAlign"><button class="chip" data-a="l" title="Left">⇤ Left</button><button class="chip" data-a="c" title="Center">⇔ Center</button><button class="chip" data-a="r" title="Right">Right ⇥</button><button class="chip" data-a="t" title="Top">⤒ Top</button><button class="chip" data-a="m" title="Middle">⇕ Middle</button><button class="chip" data-a="b" title="Bottom">⤓ Bottom</button></div><div class="dlbar" style="margin-top:12px"><button class="btn ghost" id="dsDup">Duplicate</button><button class="btn ghost" id="dsFront">To front</button><button class="btn ghost" id="dsBack">To back</button><button class="btn ghost" id="dsDel">Delete</button></div>
         </div>
       </div>
       <div class="card" style="margin-top:16px"><h2>Layers</h2><div id="dsLayers" class="layers"></div></div>
@@ -1947,6 +1947,7 @@ function dsDraw(g,W,H,k,ui){
     g.strokeStyle='#7c3aed';g.lineWidth=2*u;g.setLineDash([8*u,5*u]);g.strokeRect(e.x,e.y,e.w,e.h);g.setLineDash([]);g.fillStyle='#fff';
     g.beginPath();g.moveTo(e.x+e.w/2,e.y);g.lineTo(e.x+e.w/2,e.y-36*u);g.stroke();g.beginPath();g.arc(e.x+e.w/2,e.y-36*u,hs,0,7);g.fill();g.stroke();
     [[e.x,e.y],[e.x+e.w,e.y],[e.x,e.y+e.h],[e.x+e.w,e.y+e.h]].forEach(function(c){g.fillRect(c[0]-hs,c[1]-hs,hs*2,hs*2);g.strokeRect(c[0]-hs,c[1]-hs,hs*2,hs*2)});g.restore()}
+  if(ui&&DS.guides&&DS.guides.length){var uu=DF[DS.fmt][0]/(($('dsPv').getBoundingClientRect().width)||DF[DS.fmt][0]);g.save();g.strokeStyle='#ec4899';g.lineWidth=2*uu;DS.guides.forEach(function(q){g.beginPath();if(q.v!=null){g.moveTo(q.v,0);g.lineTo(q.v,H)}else{g.moveTo(0,q.h);g.lineTo(W,q.h)}g.stroke()});g.restore()}
   g.restore();
 }
 var dsPaint=raf(function(){var d=DF[DS.fmt],cv=$('dsPv'),w=Math.min(d[0],1000),k=w/d[0];cv.width=w;cv.height=Math.round(d[1]*k);dsDraw(cv.getContext('2d'),d[0],d[1],k,true);$('dsInfo').textContent=d[0]+' × '+d[1]+' px'});
@@ -2027,7 +2028,12 @@ dsEl.addEventListener('pointerdown',function(ev){
 });
 dsEl.addEventListener('pointermove',function(ev){
   if(!dsDrag)return;var p=dsPt(ev),e=dsCur(),o=dsDrag.o;if(!e)return;
-  if(dsDrag.m==='move'){e.x=o.x+(p.x-dsDrag.px);e.y=o.y+(p.y-dsDrag.py)}
+  if(dsDrag.m==='move'){e.x=o.x+(p.x-dsDrag.px);e.y=o.y+(p.y-dsDrag.py);
+    var dd=DF[DS.fmt],tol=10*dd[0]/(($('dsPv').getBoundingClientRect().width)||dd[0]),gs=[],cxs=[[e.x+e.w/2,function(v){e.x=v-e.w/2}],[e.x,function(v){e.x=v}],[e.x+e.w,function(v){e.x=v-e.w}]],cys=[[e.y+e.h/2,function(v){e.y=v-e.h/2}],[e.y,function(v){e.y=v}],[e.y+e.h,function(v){e.y=v-e.h}]];
+    var tx=[dd[0]/2,dd[0]*.08,dd[0]*.92,0,dd[0]],ty=[dd[1]/2,dd[1]*.08,dd[1]*.92,0,dd[1]],bx=null,by=null;
+    cxs.forEach(function(c){tx.forEach(function(t){var df=Math.abs(c[0]-t);if(df<tol&&(!bx||df<bx.df))bx={df:df,t:t,f:c[1]}})});
+    cys.forEach(function(c){ty.forEach(function(t){var df=Math.abs(c[0]-t);if(df<tol&&(!by||df<by.df))by={df:df,t:t,f:c[1]}})});
+    if(bx){bx.f(bx.t);gs.push({v:bx.t})}if(by){by.f(by.t);gs.push({h:by.t})}DS.guides=gs}
   else if(dsDrag.m==='rot'){var cx=o.x+o.w/2,cy=o.y+o.h/2,ang=Math.atan2(p.y-cy,p.x-cx)*180/Math.PI+90,sn=Math.round(ang/15)*15;if(Math.abs(ang-sn)<4)ang=sn;ang=((ang%360)+540)%360-180;e.rot=Math.round(ang*10)/10}
   else{var lp=dsRot(o,p.x,p.y,true),dx=lp.x-dsDrag.ls.x,dy=lp.y-dsDrag.ls.y,left=dsDrag.m.indexOf('l')>=0,top=dsDrag.m.indexOf('t')>=0;
     var nw=Math.max(30,o.w+(left?-dx:dx)),nh=Math.max(30,o.h+(top?-dy:dy));
@@ -2035,7 +2041,9 @@ dsEl.addEventListener('pointermove',function(ev){
     var nx=left?o.x+o.w-nw:o.x,ny=top?o.y+o.h-nh:o.y,wc=dsRot(o,nx+nw/2,ny+nh/2,false);e.x=wc.x-nw/2;e.y=wc.y-nh/2;e.w=nw;e.h=nh}
   dsPaint();
 });
-dsEl.addEventListener('pointerup',function(){dsDrag=null});dsEl.addEventListener('pointercancel',function(){dsDrag=null});
+dsEl.addEventListener('pointerup',function(){dsDrag=null;DS.guides=[];dsPaint()});dsEl.addEventListener('pointercancel',function(){dsDrag=null;DS.guides=[];dsPaint()});
+$('dsAlign').addEventListener('click',function(ev){var b=ev.target.closest('[data-a]'),e=dsCur();if(!b||!e)return;dsSnap();var d=DF[DS.fmt],m=d[0]*.06,a=b.dataset.a;
+  if(a==='l')e.x=m;else if(a==='r')e.x=d[0]-m-e.w;else if(a==='c')e.x=(d[0]-e.w)/2;else if(a==='t')e.y=m;else if(a==='b')e.y=d[1]-m-e.h;else e.y=(d[1]-e.h)/2;dsPaint()});
 document.addEventListener('keydown',function(ev){if($('studioTab').classList.contains('hidden'))return;var tg=ev.target.tagName;if(tg==='INPUT'||tg==='TEXTAREA')return;
   if((ev.ctrlKey||ev.metaKey)&&ev.key.toLowerCase()==='z'){ev.shiftKey?dsRedo():dsUndo();ev.preventDefault();return}
   if((ev.ctrlKey||ev.metaKey)&&ev.key.toLowerCase()==='y'){dsRedo();ev.preventDefault();return}
