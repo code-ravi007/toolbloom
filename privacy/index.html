@@ -754,6 +754,32 @@ body.lxOn header,body.lxOn .topbar{visibility:hidden}
    </div>
   </div>
 
+  <div id="gifTab" class="hidden">
+   <div class="layout">
+    <div class="card">
+      <div class="step"><h2>1 · Photos</h2>
+        <label class="drop" id="gfDrop"><div class="dt"><strong>Tap to add photos</strong>or drag and drop several (up to 60)</div><input type="file" accept="image/*" multiple class="hidden"></label>
+        <div class="tray" id="gfTray"></div><div class="hint">Frames play in the order you added them. Tap a photo to remove it.</div>
+        <button class="btn ghost" id="gfClear" type="button">Clear all</button>
+      </div>
+      <div class="step"><h2>2 · Look</h2>
+        <div class="lbl">Width</div><div class="chips" id="gfSize"><button class="chip" data-s="320" aria-pressed="false">Small 320</button><button class="chip" data-s="480" aria-pressed="true">Medium 480</button><button class="chip" data-s="640" aria-pressed="false">Large 640</button></div>
+        <div class="lbl">Shape</div><div class="chips" id="gfAr"><button class="chip" data-r="1:1" aria-pressed="true">Square</button><button class="chip" data-r="4:5" aria-pressed="false">Portrait 4:5</button><button class="chip" data-r="9:16" aria-pressed="false">Story 9:16</button><button class="chip" data-r="16:9" aria-pressed="false">Wide 16:9</button><button class="chip" data-r="orig" aria-pressed="false">Like photo 1</button></div>
+        <div class="lbl">Photo fit</div><div class="chips" id="gfFit"><button class="chip" data-f="fill" aria-pressed="true">Fill (crop)</button><button class="chip" data-f="blur" aria-pressed="false">Fit + blurred</button></div>
+      </div>
+      <div class="step"><h2>3 · Speed</h2>
+        <div class="lbl">Time per photo <b id="gfDelayV">0.5s</b></div><input type="range" id="gfDelay" min="1" max="30" value="5" style="width:100%">
+        <label style="display:flex;gap:8px;align-items:center;margin-top:10px;cursor:pointer"><input type="checkbox" id="gfLoop" checked> Loop forever</label>
+        <label style="display:flex;gap:8px;align-items:center;margin-top:8px;cursor:pointer"><input type="checkbox" id="gfPP"> Back and forth (boomerang)</label>
+      </div>
+    </div>
+    <div>
+      <div class="card"><h2>Preview</h2><div class="srcwrap"><canvas id="gfPv" style="max-height:70vh"></canvas></div><div class="hint" id="gfInfo"></div>
+        <div class="dlbar" style="margin-top:12px"><button class="btn" id="gfMake" type="button">Create GIF</button></div></div>
+      <div class="card hidden" style="margin-top:16px" id="gfOutCard"><h2>Your GIF</h2><div class="srcwrap"><img id="gfOut" alt="Your animated GIF" style="max-width:100%;max-height:60vh;border-radius:10px"></div><div class="hint" id="gfOutInfo"></div><div class="dlbar"><button class="btn" id="gfDl" type="button">Download GIF</button></div></div>
+    </div>
+   </div>
+  </div>
   <div id="reelTab" class="hidden">
    <div class="layout">
     <div class="card">
@@ -1198,6 +1224,7 @@ var TOOLS=[
  {id:'story-maker',panel:'studioTab',cat:'social',icon:'📱',title:'Story maker',desc:'Design 9:16 Instagram, Facebook and WhatsApp stories.',h1:'Free story maker',lead:'Pick a template for a 9:16 story, change the text and add your own photos.',preset:{fmt:'story',tpl:2}},
  {id:'thumbnail-maker',panel:'studioTab',cat:'social',icon:'▶️',title:'YouTube thumbnail maker',desc:'Bold 16:9 thumbnails with big text and your photo.',h1:'Free YouTube thumbnail maker',lead:'Make a bold 1280×720 thumbnail with big text, shapes, emoji and your own image.',preset:{fmt:'thumb',tpl:5}},
  {id:'cover-maker',panel:'studioTab',cat:'social',icon:'🖼',title:'Facebook cover maker',desc:'Wide banners for Facebook, X and LinkedIn headers.',h1:'Free cover and banner maker',lead:'Design a wide cover for your page or profile with text and images.',preset:{fmt:'fbcover',tpl:2}},
+ {id:'gif-maker',panel:'gifTab',cat:'social',icon:'🎞️',title:'GIF maker',desc:'Turn photos into a looping animated GIF.',h1:'Free animated GIF maker',lead:'Add photos, pick the speed and size, and download a looping GIF for chats, comments and posts. Made in your browser, nothing is uploaded.'},
  {id:'reel-maker',panel:'reelTab',cat:'social',icon:'🎬',title:'Reel & slideshow maker',desc:'Turn photos into a vertical video with transitions and music.',h1:'Free photo slideshow and reel maker',lead:'Add photos, choose transitions and music, then create a video for Reels, Shorts or TikTok.'},
  {id:'meme-maker',panel:'mmTab',cat:'social',icon:'😂',title:'Meme maker',desc:'Top and bottom text in the classic meme style.',h1:'Free meme maker',lead:'Add classic bold meme text to any image.'},
  {id:'compress-convert',panel:'compTab',cat:'utility',icon:'🗜️',title:'Compress & convert',desc:'Shrink images and convert between JPG, PNG and WebP in bulk.',h1:'Free image compressor and converter',lead:'Reduce file size, change format and limit width for many images at once.'},
@@ -1246,7 +1273,7 @@ function route(){
   [].forEach.call($('tnav').children,function(a){a.classList.remove('on')});
   window.scrollTo(0,0);
   if(t.preset)dsSetFmt(t.preset.fmt,t.preset.tpl);else if(t.panel==='studioTab')dsPaint();
-  if(t.id==='reel-maker')rlPaint();else if(t.id==='background-remover')bgPaint();else if(t.id==='qr-code')qrPaint();else if(t.id==='feed-preview')fdPaint();else if(t.id==='seamless-carousel'){smpStart();scPaint()}
+  if(t.id==='gif-maker')gfPaint();else if(t.id==='reel-maker')rlPaint();else if(t.id==='background-remover')bgPaint();else if(t.id==='qr-code')qrPaint();else if(t.id==='feed-preview')fdPaint();else if(t.id==='seamless-carousel'){smpStart();scPaint()}
   if(t.id==='collage-maker')cRender();else if(t.id==='grid-splitter'&&S.img)render();else if(t.id==='quote-card')qPaint();else if(t.id==='photo-editor')edPaint();
 }
 window.addEventListener('hashchange',route);
@@ -2732,7 +2759,7 @@ var FAQS=[
  ['How do I ask for a new tool or report a bug?','Open an issue on our GitHub page. Tell us what you wanted to do and which device you used. We read every request.']
 ];
 var PAGES={
- about:['About Toolbloom','<p>Toolbloom is a growing set of free tools for photos and social media posts. We built it because most online editors hide their useful features behind a sign-up, a paywall or a watermark.</p><h2>What we believe</h2><ul><li><b>Free means free.</b> No trial, no credits, no watermark.</li><li><b>Private by design.</b> Everything runs in your browser. Your photos never leave your device.</li><li><b>Simple first.</b> Every tool is a few steps: add, adjust, download.</li><li><b>Made for creators.</b> Carousels, collages, stories, thumbnails, profile pictures, reels and more, in the sizes each platform needs.</li></ul><h2>How it works</h2><p>Toolbloom is a static website. There is no account system and no image server. The tools are written in plain JavaScript and use your browser’s canvas to edit images. When you press download, the file is created on your device.</p><h2>Open source</h2><p>The site is public on <a href="'+REPO+'" target="_blank" rel="noopener">GitHub</a>. You can read the code, report a problem or suggest a tool there.</p><h2>Version 1.0</h2><p>The first full release: 28 free tools, including a photo editor with curves, retouch brush and undo, a seamless carousel maker with 40 patterns, a poster, story and thumbnail studio, a passport photo maker, and a feed planner. Every tool works offline once the site is installed.</p>'],
+ about:['About Toolbloom','<p>Toolbloom is a growing set of free tools for photos and social media posts. We built it because most online editors hide their useful features behind a sign-up, a paywall or a watermark.</p><h2>What we believe</h2><ul><li><b>Free means free.</b> No trial, no credits, no watermark.</li><li><b>Private by design.</b> Everything runs in your browser. Your photos never leave your device.</li><li><b>Simple first.</b> Every tool is a few steps: add, adjust, download.</li><li><b>Made for creators.</b> Carousels, collages, stories, thumbnails, profile pictures, reels and more, in the sizes each platform needs.</li></ul><h2>How it works</h2><p>Toolbloom is a static website. There is no account system and no image server. The tools are written in plain JavaScript and use your browser’s canvas to edit images. When you press download, the file is created on your device.</p><h2>Open source</h2><p>The site is public on <a href="'+REPO+'" target="_blank" rel="noopener">GitHub</a>. You can read the code, report a problem or suggest a tool there.</p><h2>Version 1.0</h2><p>The first full release: 29 free tools, including a photo editor with curves, retouch brush and undo, a seamless carousel maker with 40 patterns, a poster, story and thumbnail studio, a passport photo maker, and a feed planner. Every tool works offline once the site is installed.</p>'],
  privacy:['Privacy Policy','<p class="upd">Last updated: '+UPD+'</p><p>Short version: Toolbloom does not collect your photos, your personal details or your usage. This page explains the details.</p><h2>Your images and files</h2><p>Images you open in a tool are processed locally in your browser. They are not uploaded, stored or shared by Toolbloom. When you close or reload the page they are gone.</p><h2>Information we collect</h2><p>We do not run accounts, forms, analytics, advertising or tracking scripts, and we do not set cookies. We do not know who uses the site.</p><h2>Third parties</h2><ul><li><b>Hosting.</b> The site is served by GitHub Pages. GitHub may keep standard server logs such as IP address and browser type under its own privacy statement.</li><li><b>Sample photos.</b> When you use sample photos, your browser requests them from picsum.photos, which can see your IP address and the request, like any website image.</li><li><b>QR code tool.</b> The QR code maker loads a small open-source library from cdnjs.cloudflare.com the first time you open it. The text you type for the QR code stays in your browser.</li><li><b>Links.</b> If you follow a link to another site, that site’s policy applies.</li></ul><h2>Children</h2><p>Toolbloom does not knowingly collect information from anyone, including children.</p><h2>Changes</h2><p>If this policy changes, we will update the date above.</p><h2>Contact</h2><p>Questions? Open an issue on <a href="'+REPO+'/issues" target="_blank" rel="noopener">GitHub</a>.</p>'],
  terms:['Terms of Use','<p class="upd">Last updated: '+UPD+'</p><p>By using Toolbloom you agree to these terms. If you do not agree, please do not use the site.</p><h2>Using the tools</h2><p>You may use Toolbloom for personal and commercial work. Please do not use it to break the law, to infringe other people’s rights, or to create harmful, deceptive or abusive content.</p><h2>Your content</h2><p>You keep all rights to the images and text you use. Because processing happens on your device, we never receive your content. You are responsible for having the right to use anything you add, including photos, fonts, music and logos.</p><h2>Sample content</h2><p>Sample photos are provided by Picsum under the Unsplash License and are offered only to let you try the tools.</p><h2>No warranty</h2><p>The tools are provided “as is” and “as available”, without any warranty. Results can vary between browsers and devices. Please keep a copy of your original files.</p><h2>Limitation of liability</h2><p>To the fullest extent allowed by law, Toolbloom and its contributors are not liable for any loss or damage arising from your use of the site.</p><h2>Changes and availability</h2><p>We may change, add or remove tools at any time and may update these terms. Continued use means you accept the updated terms.</p><h2>Contact</h2><p>Open an issue on <a href="'+REPO+'/issues" target="_blank" rel="noopener">GitHub</a>.</p>'],
  cookies:['Cookies and tracking','<p class="upd">Last updated: '+UPD+'</p><p><b>Toolbloom does not use cookies, advertising or analytics.</b> That is why you do not see a cookie banner.</p><h2>What is stored on your device</h2><p>Your edits live in memory and disappear when you close or reload the tab. We do not use cookies, local storage or session storage. To let the site open faster and work offline, your browser keeps a copy of the site’s own files (its code and images) in its cache. You can clear that any time in your browser settings.</p><h2>Requests to other sites</h2><p>Sample photos load from picsum.photos, and the QR code tool loads a library from cdnjs.cloudflare.com. These sites receive a normal web request. See the <a href="#privacy">Privacy Policy</a> for details.</p>'],
@@ -2928,6 +2955,59 @@ ES.q=95;ES.mx=0;bindSlider('edQ',function(v){ES.q=v});bindChips('edMax','data-w'
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.querySelector('.layout.lx'))set(false)});
   function vis(){var L=cur();b.classList.toggle('hidden',!L||(location.hash.length<2))}
   window.addEventListener('hashchange',function(){if(document.querySelector('.layout.lx'))set(false);setTimeout(vis,50)});setTimeout(vis,300);setInterval(vis,1500)})();
+
+/* ===== GIF maker (own encoder, no libraries) ===== */
+var GF={imgs:[],w:480,ar:'1:1',delay:.5,loop:true,pp:false,fit:'fill',timer:0,blob:null,url:''};
+function gfDims(){var w=GF.w,r=GF.ar==='orig'&&GF.imgs[0]?GF.imgs[0].height/GF.imgs[0].width:GF.ar==='4:5'?1.25:GF.ar==='9:16'?16/9:GF.ar==='16:9'?9/16:1;return{w:w,h:Math.max(16,Math.round(w*r))}}
+function gfFrame(src,d){var c=document.createElement('canvas');c.width=d.w;c.height=d.h;var g=c.getContext('2d');g.imageSmoothingQuality='high';
+  if(GF.fit==='fill'){drawPhoto(g,src,0,0,d.w,d.h,{z:1,ox:0,oy:0})}
+  else{blurBg(g,src,0,0,d.w,d.h);g.fillStyle='rgba(0,0,0,.18)';g.fillRect(0,0,d.w,d.h);var s=Math.min(d.w/src.width,d.h/src.height);var w=src.width*s,h=src.height*s;g.drawImage(src,(d.w-w)/2,(d.h-h)/2,w,h)}
+  return c}
+function gfSeq(){var n=GF.imgs.length,o=[];for(var i=0;i<n;i++)o.push(i);if(GF.pp&&n>2)for(var j=n-2;j>=1;j--)o.push(j);return o}
+function gfPaint(){var d=gfDims(),cv=$('gfPv');clearInterval(GF.timer);GF.timer=0;
+  $('gfInfo').textContent=GF.imgs.length?GF.imgs.length+' photo'+(GF.imgs.length>1?'s':'')+' · '+d.w+' × '+d.h+' px':'Add at least 2 photos to make an animation.';
+  cv.width=d.w;cv.height=d.h;var g=cv.getContext('2d');g.fillStyle='#222';g.fillRect(0,0,d.w,d.h);if(!GF.imgs.length)return;
+  var fr=GF.imgs.map(function(s){return gfFrame(s,d)}),seq=gfSeq(),k=0;g.drawImage(fr[seq[0]],0,0);
+  if(fr.length>1)GF.timer=setInterval(function(){if(!$('gifTab')||$('gifTab').classList.contains('hidden')){clearInterval(GF.timer);return}k=(k+1)%seq.length;g.drawImage(fr[seq[k]],0,0)},GF.delay*1000)}
+function gfTray(){var t=$('gfTray');t.innerHTML='';GF.imgs.forEach(function(c,i){var im=document.createElement('canvas');im.width=54;im.height=54;drawPhoto(im.getContext('2d'),c,0,0,54,54,{z:1,ox:0,oy:0});im.style.cssText='border-radius:8px;cursor:pointer';im.title='Tap to remove';im.onclick=function(){GF.imgs.splice(i,1);gfTray();gfPaint()};t.appendChild(im)})}
+bindDrop('gfDrop',function(fs){Promise.all(fs.map(function(f){return readImg(f,1600).catch(function(){return null})})).then(function(a){a.forEach(function(c){if(c&&GF.imgs.length<60)GF.imgs.push(c)});gfTray();gfPaint()})});
+bindChips('gfSize','data-s',function(v){GF.w=+v;gfPaint()});bindChips('gfAr','data-r',function(v){GF.ar=v;gfPaint()});bindChips('gfFit','data-f',function(v){GF.fit=v;gfPaint()});
+bindSlider('gfDelay',function(v){GF.delay=v/10;$('gfDelayV').textContent=GF.delay.toFixed(1)+'s';gfPaint()});
+$('gfLoop').onchange=function(){GF.loop=this.checked};$('gfPP').onchange=function(){GF.pp=this.checked;gfPaint()};
+$('gfClear').onclick=function(){GF.imgs=[];gfTray();gfPaint()};
+/* GIF encoder */
+function gifPalette(frames){var px=[],i,f,d,step;for(f=0;f<frames.length;f++){d=frames[f];step=Math.max(1,Math.floor(d.length/4/6000))*4;for(i=0;i<d.length;i+=step)px.push([d[i],d[i+1],d[i+2]])}
+  var boxes=[px];while(boxes.length<256){var bi=-1,br=0;for(i=0;i<boxes.length;i++){var b=boxes[i];if(b.length<2)continue;var lo=[255,255,255],hi=[0,0,0];for(var j=0;j<b.length;j++)for(var c=0;c<3;c++){if(b[j][c]<lo[c])lo[c]=b[j][c];if(b[j][c]>hi[c])hi[c]=b[j][c]}
+      var rg=Math.max(hi[0]-lo[0],hi[1]-lo[1],hi[2]-lo[2]);if(rg>br){br=rg;bi=i;b.ch=hi[0]-lo[0]>=hi[1]-lo[1]&&hi[0]-lo[0]>=hi[2]-lo[2]?0:hi[1]-lo[1]>=hi[2]-lo[2]?1:2}}
+    if(bi<0)break;var bx=boxes[bi],ch=bx.ch;bx.sort(function(a,b){return a[ch]-b[ch]});var m=bx.length>>1;boxes.splice(bi,1,bx.slice(0,m),bx.slice(m))}
+  var pal=boxes.map(function(b){var r=0,g=0,bl=0;b.forEach(function(p){r+=p[0];g+=p[1];bl+=p[2]});var n=b.length||1;return[Math.round(r/n),Math.round(g/n),Math.round(bl/n)]});
+  while(pal.length<256)pal.push([0,0,0]);return pal}
+function gifIndex(d,pal){var n=d.length/4,out=new Uint8Array(n),cache=new Int16Array(32768).fill(-1);
+  for(var i=0,p=0;i<d.length;i+=4,p++){var r=d[i],g=d[i+1],b=d[i+2],key=((r>>3)<<10)|((g>>3)<<5)|(b>>3),c=cache[key];
+    if(c<0){var best=1e9;c=0;for(var k=0;k<256;k++){var dr=pal[k][0]-r,dg=pal[k][1]-g,db=pal[k][2]-b,dd=dr*dr*2+dg*dg*4+db*db*3;if(dd<best){best=dd;c=k}}cache[key]=c}out[p]=c}
+  return out}
+function gifLZW(ix,min){var clear=1<<min,eoi=clear+1,out=[],buf=0,bits=0,cs=min+1,next=eoi+1,dict=new Map();
+  function emit(c){buf|=c<<bits;bits+=cs;while(bits>=8){out.push(buf&255);buf>>=8;bits-=8}}
+  emit(clear);var pre=ix[0];
+  for(var i=1;i<ix.length;i++){var k=ix[i],key=pre*256+k,v=dict.get(key);
+    if(v!==undefined){pre=v}else{emit(pre);var code=next++;dict.set(key,code);if(code>=(1<<cs)&&cs<12)cs++;
+      if(next>=4096){emit(clear);dict.clear();cs=min+1;next=eoi+1}pre=k}}
+  emit(pre);emit(eoi);if(bits>0)out.push(buf&255);
+  var blocks=[];for(i=0;i<out.length;i+=255){var n=Math.min(255,out.length-i);blocks.push(n);for(var j=0;j<n;j++)blocks.push(out[i+j])}blocks.push(0);return blocks}
+function gifEncode(frames,w,h,delayCs,loop){
+  var datas=frames.map(function(c){return c.getContext('2d').getImageData(0,0,w,h).data}),pal=gifPalette(datas),o=[];
+  function s(t){for(var i=0;i<t.length;i++)o.push(t.charCodeAt(i))}function u16(v){o.push(v&255,(v>>8)&255)}
+  s('GIF89a');u16(w);u16(h);o.push(0xF7,0,0);pal.forEach(function(p){o.push(p[0],p[1],p[2])});
+  if(loop){o.push(0x21,0xFF,0x0B);s('NETSCAPE2.0');o.push(3,1,0,0,0)}
+  datas.forEach(function(d){o.push(0x21,0xF9,4,4);u16(delayCs);o.push(0,0);o.push(0x2C);u16(0);u16(0);u16(w);u16(h);o.push(0);o.push(8);var bl=gifLZW(gifIndex(d,pal),8);for(var i=0;i<bl.length;i++)o.push(bl[i])});
+  o.push(0x3B);return new Blob([new Uint8Array(o)],{type:'image/gif'})}
+window.__gif={enc:gifEncode};
+$('gfMake').onclick=function(){if(GF.imgs.length<2){toast('Add at least 2 photos first');return}var b=this,d=gfDims();b.disabled=true;b.textContent='Creating…';
+  setTimeout(function(){try{var fr=GF.imgs.map(function(s){return gfFrame(s,d)}),seq=gfSeq().map(function(i){return fr[i]});
+    GF.blob=gifEncode(seq,d.w,d.h,Math.max(2,Math.round(GF.delay*100)),GF.loop);if(GF.url)URL.revokeObjectURL(GF.url);GF.url=URL.createObjectURL(GF.blob);
+    $('gfOut').src=GF.url;$('gfOutCard').classList.remove('hidden');$('gfOutInfo').textContent=(GF.blob.size/1048576).toFixed(2)+' MB · '+seq.length+' frames'}catch(e){toast('Could not create the GIF: '+e.message)}
+    b.disabled=false;b.textContent='Create GIF'},30)};
+$('gfDl').onclick=function(){if(GF.blob)saveBlob('toolbloom-animation.gif',GF.blob)};
 route();
 window.__t={DS:DS,FD:FD,DF:DF,SC:SC,QS:QS};
 window.__splitter={S:S,loadFile:loadFile,makeZip:makeZip};
