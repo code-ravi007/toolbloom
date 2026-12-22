@@ -189,6 +189,7 @@ a.tcard:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(80,40,160,.
 .bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2))}
 .pdrow{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.pdrow:last-child{border:0}.pdrow canvas{width:46px;height:46px;object-fit:cover;border-radius:6px}.pdrow .n{flex:1;min-width:0;font-size:.86rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .chip[aria-pressed]{white-space:nowrap}
+#scEdit.dim .chips,#scEdit.dim input,#scEdit.dim .dlbar{opacity:.4;pointer-events:none}
 </style>
 </head>
 <body>
@@ -638,7 +639,13 @@ a.tcard:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(80,40,160,.
         <label class="lbl" style="display:flex;gap:8px;align-items:center;cursor:pointer"><input type="checkbox" id="scArrow" checked> “Swipe →” hint on slide 1</label></div>
     </div>
     <div>
-      <div class="card"><h2>Whole carousel</h2><div class="srcwrap"><canvas id="scStrip" style="cursor:pointer"></canvas></div><div class="hint">Dashed lines show where one slide ends and the next begins. Pictures that cross a line continue on the next slide.</div></div>
+      <div class="card"><h2>Whole carousel</h2><div class="srcwrap"><canvas id="scStrip" style="cursor:grab;touch-action:none"></canvas></div><div class="hint">Dashed lines show where one slide ends and the next begins. Pictures that cross a line continue on the next slide.</div>
+        <div id="scEdit" class="dim" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line,#e5e7eb)"><div class="lbl" style="font-weight:700">Edit like a design tool</div><div class="hint" id="scEditHint"></div>
+          <div class="chips" id="scMode" style="margin:8px 0"><button class="chip" data-m="frame" aria-pressed="true">✋ Move frame</button><button class="chip" data-m="photo" aria-pressed="false">🖼 Move photo inside</button></div>
+          <div class="lbl">Size <b id="scSzV"></b></div><input type="range" id="scSz" min="20" max="300" value="100" style="width:100%">
+          <div class="lbl">Rotate <b id="scRotV"></b></div><input type="range" id="scRot" min="-180" max="180" value="0" style="width:100%">
+          <div class="lbl">Zoom photo <b id="scZmV"></b></div><input type="range" id="scZm" min="100" max="400" value="100" style="width:100%">
+          <div class="dlbar"><button class="btn ghost" id="scResetF">Reset frame</button><button class="btn ghost" id="scDelF">Remove frame</button><button class="btn ghost" id="scResetAll">Reset all edits</button></div></div></div>
       <div class="card" style="margin-top:16px"><h2>Download</h2><div class="dlbar"><button class="btn" id="scZip">All slides (ZIP, in order)</button><button class="btn ghost" id="scFull">Full strip (JPG)</button></div><div class="hint" id="scInfo"></div></div>
       <div class="card" style="margin-top:16px"><h2>Swipe preview</h2><div class="scswipe" id="scSwipe"></div><div class="hint" id="scSwLbl"></div></div>
     </div>
@@ -2404,7 +2411,7 @@ fdPaint();
 
 
 /* ===== Seamless carousel maker ===== */
-var SC={n:6,ratio:'4:5',pat:2,bgm:'solid',bg:'#f4efe6',bgg:0,bw:0,bc:'#ffffff',rad:14,shadow:true,arrow:true,photos:[],shift:0,asg:{},sel:-1,frames:[]};
+var SC={n:6,ratio:'4:5',pat:2,bgm:'solid',bg:'#f4efe6',bgg:0,bw:0,bc:'#ffffff',rad:14,shadow:true,arrow:true,photos:[],shift:0,asg:{},sel:-1,frames:[],ov:{},sig:'',mode:'frame'};
 var SCS=null;
 function scSamples(){
   if(SCS)return SCS;SCS=[];
@@ -2515,29 +2522,33 @@ function scDraw(g,k,ox,d,opt){
   else if(SC.bgm==='grad'){var p=DG[SC.bgg],gr=g.createLinearGradient(0,0,T,0);gr.addColorStop(0,p[0]);gr.addColorStop(1,p[1]);g.fillStyle=gr;g.fillRect(0,0,T,d.sh)}
   else{g.fillStyle=SC.bg;g.fillRect(0,0,T,d.sh)}
   opt.frames.forEach(function(f,i){
-    g.save();g.translate(f.x,f.y);g.rotate(f.rot*Math.PI/180);
+    if(f.hide)return;g.save();g.translate(f.x,f.y);g.rotate(f.rot*Math.PI/180);
     var idx=(opt.asg&&opt.asg[i]!=null?opt.asg[i]:(i+SC.shift))%np,cv=((f.flat||f.pano)&&!SC.photos.length&&N>1?scPano():ph[idx]);
     if(f.solid){g.fillStyle=f.solid;rr(g,-f.w/2,-f.h/2,f.w,f.h,0);g.fill()}
     else if(f.pol||f.stamp){var pw=f.stamp?f.w*.08:f.w*.055,bot=f.stamp?f.w*.08:f.w*.2;
       if(SC.shadow){g.shadowColor='rgba(0,0,0,.35)';g.shadowBlur=34*k;g.shadowOffsetY=10*k}
       g.fillStyle='#fff';rr(g,-f.w/2,-f.h/2,f.w,f.h,6);g.fill();g.shadowColor='transparent';
-      var px=-f.w/2+pw,py=-f.h/2+pw,pwid=f.w-pw*2,phh=f.h-pw-bot;g.save();g.beginPath();g.rect(px,py,pwid,phh);g.clip();drawPhoto(g,cv,px,py,pwid,phh,{z:1,ox:0,oy:0});g.restore()}
+      var px=-f.w/2+pw,py=-f.h/2+pw,pwid=f.w-pw*2,phh=f.h-pw-bot;g.save();g.beginPath();g.rect(px,py,pwid,phh);g.clip();drawPhoto(g,cv,px,py,pwid,phh,{z:f.z||1,ox:f.ox||0,oy:f.oy||0});g.restore()}
     else{
       if(SC.shadow&&!f.flat){scPath(g,f,0);g.shadowColor='rgba(0,0,0,.35)';g.shadowBlur=34*k;g.shadowOffsetY=10*k;g.fillStyle='#000';g.fill();g.shadowColor='transparent'}
-      g.save();scPath(g,f,0);g.clip();drawPhoto(g,cv,-f.w/2,-f.h/2,f.w,f.h,{z:1,ox:0,oy:0});
+      g.save();scPath(g,f,0);g.clip();drawPhoto(g,cv,-f.w/2,-f.h/2,f.w,f.h,{z:f.z||1,ox:f.ox||0,oy:f.oy||0});
       if(SC.bw>0&&!f.flat){scPath(g,f,0);g.lineWidth=SC.bw*2;g.strokeStyle=SC.bc;g.stroke()}g.restore()}
-    if(opt.ui&&opt.sel===i){scPath(g,f,0);g.lineWidth=6/k*.5;g.strokeStyle='#7c3aed';g.stroke()}
+    if(opt.ui&&opt.sel===i){scPath(g,f,0);g.lineWidth=6/k*.5;g.strokeStyle='#7c3aed';g.stroke();var hr=12/k;g.lineWidth=2/k;g.beginPath();g.moveTo(0,-f.h/2);g.lineTo(0,-f.h/2-40/k);g.stroke();[[f.w/2,f.h/2],[0,-f.h/2-40/k]].forEach(function(q){g.beginPath();g.arc(q[0],q[1],hr,0,7);g.fillStyle='#fff';g.fill();g.stroke()})}
     g.restore()});
   if(SC.arrow&&!opt.thumb){var ax=d.sw-60,ay=d.sh-70;g.font='700 34px '+DFONT.sans;var tw=g.measureText('SWIPE  →').width;g.fillStyle='rgba(0,0,0,.55)';rr(g,ax-tw-48,ay-36,tw+48,64,32);g.fill();g.fillStyle='#fff';g.textAlign='right';g.textBaseline='middle';g.fillText('SWIPE  →',ax-12,ay-4);g.textAlign='left';g.textBaseline='alphabetic'}
   if(opt.ui){g.setLineDash([14/k*.5,10/k*.5]);g.strokeStyle='rgba(124,58,237,.9)';g.lineWidth=3/k*.5;for(var s=1;s<N;s++){g.beginPath();g.moveTo(s*d.sw,0);g.lineTo(s*d.sw,d.sh);g.stroke()}g.setLineDash([])}
   g.restore();
 }
-function scBuild(){var d=scDims();SC.frames=SCP[SC.pat][1](SC.n,d.sw,d.sh);return d}
-var scPaint=raf(function(){
-  var d=scBuild(),T=SC.n*d.sw,cw=Math.min(1800,T),k=cw/T,cv=$('scStrip');cv.width=cw;cv.height=Math.round(d.sh*k);
+function scBuild(){var d=scDims(),sg=SC.pat+'|'+SC.n+'|'+SC.ratio;if(SG_()!==sg){SC.sig=sg;SC.ov={};SC.sel=-1}function SG_(){return SC.sig}
+  SC.frames=SCP[SC.pat][1](SC.n,d.sw,d.sh);
+  SC.frames.forEach(function(f,i){var o=SC.ov[i];f.rot0=f.rot;if(!o)return;f.x+=o.dx||0;f.y+=o.dy||0;if(o.sc){f.w*=o.sc;f.h*=o.sc}f.rot+=o.dr||0;f.z=o.z||1;f.ox=o.ox||0;f.oy=o.oy||0;f.hide=!!o.hide});return d}
+function scMain(d){var T=SC.n*d.sw,cw=Math.min(1800,T),k=cw/T,cv=$('scStrip');cv.width=cw;cv.height=Math.round(d.sh*k);
   scDraw(cv.getContext('2d'),k,0,d,{N:SC.n,frames:SC.frames,asg:SC.asg,sel:SC.sel,ui:true});
   var sw=$('scSwipe');sw.innerHTML='';var cw2=380,k2=cw2/d.sw;
-  for(var i=0;i<SC.n;i++){var c=document.createElement('canvas');c.width=cw2;c.height=Math.round(d.sh*k2);scDraw(c.getContext('2d'),k2,i*d.sw,d,{N:SC.n,frames:SC.frames,asg:SC.asg});sw.appendChild(c)}
+  for(var i=0;i<SC.n;i++){var c=document.createElement('canvas');c.width=cw2;c.height=Math.round(d.sh*k2);scDraw(c.getContext('2d'),k2,i*d.sw,d,{N:SC.n,frames:SC.frames,asg:SC.asg});sw.appendChild(c)}}
+var scLite=raf(function(){scMain(scBuild())});
+var scPaint=raf(function(){
+  var d=scBuild();scMain(d);scSync();
   scLbl();
   scThumbs(d);
   var tr=$('scTray');tr.innerHTML='';scPh().forEach(function(p,i){var c=document.createElement('canvas');c.width=108;c.height=108;drawPhoto(c.getContext('2d'),p,0,0,108,108,{z:1,ox:0,oy:0});c.onclick=function(){if(SC.sel<0){toast('Tap a frame in the preview first');return}SC.asg[SC.sel]=i;scPaint()};tr.appendChild(c)});
@@ -2566,10 +2577,40 @@ $('scMinus').onclick=function(){scN(SC.n-1)};$('scPlus').onclick=function(){scN(
 $('scShuffle').onclick=function(){SC.shift++;SC.asg={};scPaint()};
 $('scClear').onclick=function(){SC.photos=[];SC.asg={};scPaint()};
 bindDrop('scDrop',function(fs){Promise.all(fs.map(function(f){return readImg(f,3200).then(function(c){return{c:c}},function(){return null})})).then(function(a){a.forEach(function(x){if(x)SC.photos.push(x)});SC.asg={};scPaint()})});
-$('scStrip').addEventListener('pointerdown',function(ev){
-  var r=this.getBoundingClientRect(),d=scDims(),T=SC.n*d.sw,x=(ev.clientX-r.left)/r.width*T,y=(ev.clientY-r.top)/r.width*T;SC.sel=-1;
-  for(var i=SC.frames.length-1;i>=0;i--){var f=SC.frames[i];if(f.solid)continue;var a=-f.rot*Math.PI/180,dx=x-f.x,dy=y-f.y,lx=dx*Math.cos(a)-dy*Math.sin(a),ly=dx*Math.sin(a)+dy*Math.cos(a);if(Math.abs(lx)<=f.w/2&&Math.abs(ly)<=f.h/2){SC.sel=i;break}}
-  scPaint()});
+(function(){var cv=$('scStrip'),dr=null;
+  function pos(ev){var r=cv.getBoundingClientRect(),d=scDims(),T=SC.n*d.sw;return{x:(ev.clientX-r.left)/r.width*T,y:(ev.clientY-r.top)/r.width*T,T:T,k:cv.width/T}}
+  function rot(f,x,y){var a=-f.rot*Math.PI/180,dx=x-f.x,dy=y-f.y;return[dx*Math.cos(a)-dy*Math.sin(a),dx*Math.sin(a)+dy*Math.cos(a)]}
+  function loc2w(f,lx,ly){var a=f.rot*Math.PI/180;return[f.x+lx*Math.cos(a)-ly*Math.sin(a),f.y+lx*Math.sin(a)+ly*Math.cos(a)]}
+  cv.style.touchAction='none';
+  cv.addEventListener('pointerdown',function(ev){ev.preventDefault();var p=pos(ev),f,hit=-1,h=null;
+    if(SC.sel>=0&&(f=SC.frames[SC.sel])&&!f.hide){var s1=loc2w(f,f.w/2,f.h/2),r1=loc2w(f,0,-f.h/2-40/p.k),R=26/p.k;
+      if(Math.hypot(p.x-s1[0],p.y-s1[1])<R)h='scale';else if(Math.hypot(p.x-r1[0],p.y-r1[1])<R)h='rot'}
+    if(!h){for(var i=SC.frames.length-1;i>=0;i--){f=SC.frames[i];if(f.solid||f.hide)continue;var l=rot(f,p.x,p.y);if(Math.abs(l[0])<=f.w/2&&Math.abs(l[1])<=f.h/2){hit=i;break}}
+      SC.sel=hit}
+    if(SC.sel<0){dr=null;scPaint();return}
+    f=SC.frames[SC.sel];var o=SC.ov[SC.sel]=SC.ov[SC.sel]||{};
+    dr={h:h,x:p.x,y:p.y,o:o,f:f,dx:o.dx||0,dy:o.dy||0,sc:o.sc||1,d0:Math.hypot(p.x-f.x,p.y-f.y)||1,ox:o.ox||0,oy:o.oy||0,w:f.w,rot:f.rot};
+    cv.setPointerCapture(ev.pointerId);scPaint()});
+  cv.addEventListener('pointermove',function(ev){if(!dr)return;var p=pos(ev),o=dr.o,f=dr.f;
+    if(dr.h==='scale'){o.sc=Math.max(.2,Math.min(4,dr.sc*Math.hypot(p.x-f.x,p.y-f.y)/dr.d0))}
+    else if(dr.h==='rot'){var an=Math.atan2(p.x-f.x,-(p.y-f.y))*180/Math.PI;if(!ev.altKey){var q=Math.round(an/15)*15;if(Math.abs(an-q)<4)an=q}o.dr=an-f.rot0}
+    else if(SC.mode==='photo'){var l0=rot(f,dr.x,dr.y),l1=rot(f,p.x,p.y);o.ox=Math.max(-1,Math.min(1,dr.ox-(l1[0]-l0[0])*2/dr.w*1.4));o.oy=Math.max(-1,Math.min(1,dr.oy-(l1[1]-l0[1])*2/dr.w*1.4));if(!o.z)o.z=1}
+    else{o.dx=dr.dx+(p.x-dr.x);o.dy=dr.dy+(p.y-dr.y)}
+    scLite();scSync()});
+  function up(){if(dr){dr=null;scPaint()}}
+  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+})();
+function scSync(){var f=SC.frames[SC.sel],on=SC.sel>=0&&f&&!f.hide,o=SC.ov[SC.sel]||{};$('scEdit').classList.toggle('dim',!on);
+  [['scSz',Math.round((o.sc||1)*100)],['scRot',Math.round(((f?f.rot:0)+540)%360-180)],['scZm',Math.round((o.z||1)*100)]].forEach(function(a){$(a[0]).value=a[1];$(a[0]+'V').textContent=a[1]+(a[0]==='scRot'?'°':'%')});
+  $('scEditHint').textContent=on?'Frame '+(SC.sel+1)+' selected. Drag it to move. Use the round handles to resize or rotate.':'Tap a picture in the strip to edit it.'}
+function scOv(fn){if(SC.sel<0)return;var o=SC.ov[SC.sel]=SC.ov[SC.sel]||{};fn(o);scPaint()}
+bindSlider('scSz',function(v){scOv(function(o){o.sc=v/100})});
+bindSlider('scRot',function(v){scOv(function(o){var f=SC.frames[SC.sel];o.dr=v-f.rot0})});
+bindSlider('scZm',function(v){scOv(function(o){o.z=v/100})});
+bindChips('scMode','data-m',function(v){SC.mode=v});
+$('scResetF').onclick=function(){if(SC.sel>=0){delete SC.ov[SC.sel];scPaint()}};
+$('scDelF').onclick=function(){scOv(function(o){o.hide=true});SC.sel=-1;scPaint()};
+$('scResetAll').onclick=function(){SC.ov={};scPaint()};
 function scSlideBlob(i,d){var c=document.createElement('canvas');c.width=d.sw;c.height=d.sh;scDraw(c.getContext('2d'),1,i*d.sw,d,{N:SC.n,frames:SC.frames,asg:SC.asg});return toBlob(c,'image/jpeg',.93)}
 $('scZip').onclick=function(){var b=this,d=scBuild(),files=[],p=Promise.resolve();b.disabled=true;
   for(var i=0;i<SC.n;i++)(function(i){p=p.then(function(){return scSlideBlob(i,d)}).then(function(bl){return bl.arrayBuffer()}).then(function(ab){files.push({name:'slide-'+pad(i+1)+'.jpg',data:new Uint8Array(ab)})})})(i);
