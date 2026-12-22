@@ -745,7 +745,7 @@ a.tcard:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(80,40,160,.
     <div class="card">
       <div class="step"><h2>1 · Photos</h2>
         <label class="drop" id="rlDrop"><div class="dt"><strong>Tap to add photos</strong>or drag and drop several</div><input type="file" accept="image/*" multiple class="hidden"></label>
-        <div class="tray" id="rlTray"></div><div class="hint">Tap a photo to remove it. Order is the order you added them.</div>
+        <div class="tray" id="rlTray"></div><div class="dlbar" id="rlEd" style="margin-top:8px;justify-content:flex-start"><button class="btn ghost" id="rlL" type="button">← Earlier</button><button class="btn ghost" id="rlR" type="button">Later →</button><button class="btn ghost" id="rlDup" type="button">Repeat</button><button class="btn ghost" id="rlDel" type="button">Remove</button></div><div class="hint" id="rlEdHint"></div>
       </div>
       <div class="step"><h2>2 · Video</h2>
         <div class="lbl">Size</div><div class="chips" id="rlSize"><button class="chip" data-s="720x1280" aria-pressed="true">Reel 720×1280</button><button class="chip" data-s="1080x1920" aria-pressed="false">Reel HD 1080×1920</button><button class="chip" data-s="1080x1080" aria-pressed="false">Square</button></div>
@@ -2088,7 +2088,17 @@ function rlFrame(g,t){
 }
 var rlPaint=raf(function(){var cv=$('rlPv');if(cv.width!==RL.w||cv.height!==RL.h){cv.width=RL.w;cv.height=RL.h}if(!RL.playing)rlFrame(cv.getContext('2d'),0);
   $('rlInfo').textContent=RL.imgs.length<2?'Add at least 2 photos.':RL.imgs.length+' photos · '+rlTotal().toFixed(1)+' seconds'});
-function rlTray(){var t=$('rlTray');t.innerHTML='';RL.imgs.forEach(function(c,i){var im=document.createElement('canvas');im.width=54;im.height=54;drawPhoto(im.getContext('2d'),c,0,0,54,54,{z:1,ox:0,oy:0});im.style.cssText='border-radius:8px;cursor:pointer';im.title='Remove';im.onclick=function(){RL.imgs.splice(i,1);rlTray();rlPaint()};t.appendChild(im)})}
+RL.sel=-1;
+function rlTray(){var t=$('rlTray');t.innerHTML='';if(RL.sel>=RL.imgs.length)RL.sel=RL.imgs.length-1;RL.imgs.forEach(function(c,i){var im=document.createElement('canvas');im.width=54;im.height=54;drawPhoto(im.getContext('2d'),c,0,0,54,54,{z:1,ox:0,oy:0});im.style.cssText='border-radius:8px;cursor:pointer;'+(i===RL.sel?'outline:3px solid #7c3aed;outline-offset:2px':'');im.title='Photo '+(i+1)+' (drag to reorder)';im.draggable=true;
+  im.onclick=function(){RL.sel=i===RL.sel?-1:i;rlTray()};
+  im.ondragstart=function(e){e.dataTransfer.setData('text/plain',''+i)};im.ondragover=function(e){e.preventDefault()};
+  im.ondrop=function(e){e.preventDefault();var f=parseInt(e.dataTransfer.getData('text/plain'),10);if(isNaN(f)||f===i)return;var x=RL.imgs.splice(f,1)[0];RL.imgs.splice(i,0,x);RL.sel=i;rlTray();rlPaint()};
+  t.appendChild(im)});
+  var on=RL.sel>=0;[].forEach.call($('rlEd').querySelectorAll('button'),function(b){b.disabled=!on});$('rlEdHint').textContent=on?'Photo '+(RL.sel+1)+' of '+RL.imgs.length+' selected.':'Tap a photo to select it, or drag photos to reorder.'}
+function rlMove(d){var i=RL.sel,j=i+d;if(i<0||j<0||j>=RL.imgs.length)return;var x=RL.imgs.splice(i,1)[0];RL.imgs.splice(j,0,x);RL.sel=j;rlTray();rlPaint()}
+$('rlL').onclick=function(){rlMove(-1)};$('rlR').onclick=function(){rlMove(1)};
+$('rlDup').onclick=function(){if(RL.sel<0)return;RL.imgs.splice(RL.sel+1,0,RL.imgs[RL.sel]);RL.sel++;rlTray();rlPaint()};
+$('rlDel').onclick=function(){if(RL.sel<0)return;RL.imgs.splice(RL.sel,1);rlTray();rlPaint()};rlTray();
 bindDrop('rlDrop',function(fs){Promise.all(fs.map(function(f){return readImg(f,2200).catch(function(){return null})})).then(function(a){a.forEach(function(c){if(c)RL.imgs.push(c)});rlTray();rlPaint()})});
 bindChips('rlSize','data-s',function(v){var p=v.split('x');RL.w=+p[0];RL.h=+p[1];rlPaint()});
 bindChips('rlTr','data-t',function(v){RL.tr=v});bindChips('rlFit','data-f',function(v){RL.fit=v;rlPaint()});bindChips('rlPos','data-p',function(v){RL.pos=v;rlPaint()});
