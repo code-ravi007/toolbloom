@@ -2590,7 +2590,7 @@ bindDrop('scDrop',function(fs){Promise.all(fs.map(function(f){return readImg(f,3
     f=SC.frames[SC.sel];var o=SC.ov[SC.sel]=SC.ov[SC.sel]||{};
     dr={h:h,x:p.x,y:p.y,o:o,f:f,dx:o.dx||0,dy:o.dy||0,sc:o.sc||1,d0:Math.hypot(p.x-f.x,p.y-f.y)||1,ox:o.ox||0,oy:o.oy||0,w:f.w,rot:f.rot};
     cv.setPointerCapture(ev.pointerId);scPaint()});
-  cv.addEventListener('pointermove',function(ev){if(!dr)return;var p=pos(ev),o=dr.o,f=dr.f;
+  cv.addEventListener('pointermove',function(ev){if(!dr)return;if(ev.pointerType==='mouse'&&!(ev.buttons&1)){dr=null;return}var p=pos(ev),o=dr.o,f=dr.f;
     if(dr.h==='scale'){o.sc=Math.max(.2,Math.min(4,dr.sc*Math.hypot(p.x-f.x,p.y-f.y)/dr.d0))}
     else if(dr.h==='rot'){var an=Math.atan2(p.x-f.x,-(p.y-f.y))*180/Math.PI;if(!ev.altKey){var q=Math.round(an/15)*15;if(Math.abs(an-q)<4)an=q}o.dr=an-f.rot0}
     else if(SC.mode==='photo'){var l0=rot(f,dr.x,dr.y),l1=rot(f,p.x,p.y);o.ox=Math.max(-1,Math.min(1,dr.ox-(l1[0]-l0[0])*2/dr.w*1.4));o.oy=Math.max(-1,Math.min(1,dr.oy-(l1[1]-l0[1])*2/dr.w*1.4));if(!o.z)o.z=1}
