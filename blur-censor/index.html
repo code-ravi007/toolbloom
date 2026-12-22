@@ -438,6 +438,8 @@ a.tcard:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(80,40,160,.
         <label class="drop" id="edDrop"><div class="dt"><strong>Tap to choose an image</strong>or drag and drop it here</div><input type="file" accept="image/*" class="hidden"></label>
         <div class="chips" style="margin-top:10px"><button class="chip" id="edCropBtn">✂ Crop</button><button class="chip" id="edAuto">✨ Auto enhance</button><button class="chip" id="edRotL">⟲ Rotate</button><button class="chip" id="edRotR">⟳ Rotate</button><button class="chip" id="edFlipH">⇋ Flip</button><button class="chip" id="edFlipV">⇅ Flip</button><button class="chip" id="edUndoBtn">↶ Undo</button></div>
         <div class="lbl">Straighten <b id="edangV"></b></div><input type="range" id="edang" min="-45" max="45" step=".5" value="0" style="width:100%">
+        <div class="lbl">Perspective: up/down (fix leaning buildings) <b id="edpvV"></b></div><input type="range" id="edpv" min="-60" max="60" value="0" style="width:100%">
+        <div class="lbl">Perspective: left/right <b id="edphV"></b></div><input type="range" id="edph" min="-60" max="60" value="0" style="width:100%">
       </div>
       <div class="step"><h2>2 · Looks</h2>
         <div class="hint" style="margin:0 0 10px">Tap a look. It shows on your own photo once you add one.</div>
@@ -488,7 +490,8 @@ a.tcard:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(80,40,160,.
       <div class="step"><h2>6 · Text</h2>
         <input type="text" id="edtxt" class="txt" placeholder="Type your text (drag it on the preview)" maxlength="80">
         <div class="lbl">Size <b id="edtszV"></b></div><input type="range" id="edtsz" min="2" max="25" value="8" style="width:100%">
-        <div class="chips" id="edfont" style="margin-top:8px"><button class="chip" data-n="sans" aria-pressed="true">Sans</button><button class="chip" data-n="serif" aria-pressed="false">Serif</button><button class="chip" data-n="mono" aria-pressed="false">Mono</button></div>
+        <div class="chips" id="edfont" style="margin-top:8px"><button class="chip" data-n="sans" aria-pressed="true">Sans</button><button class="chip" data-n="serif" aria-pressed="false">Serif</button><button class="chip" data-n="mono" aria-pressed="false">Mono</button><button class="chip" data-n="impact" aria-pressed="false">Impact</button><button class="chip" data-n="script" aria-pressed="false">Script</button></div>
+        <div class="lbl" style="margin-top:8px">Style</div><div class="chips" id="edtst"><button class="chip" data-s="plain" aria-pressed="true">Plain</button><button class="chip" data-s="shadow" aria-pressed="false">Shadow</button><button class="chip" data-s="outline" aria-pressed="false">Outline</button><button class="chip" data-s="box" aria-pressed="false">Label box</button><button class="chip" data-s="neon" aria-pressed="false">Glow</button></div>
         <div class="row" style="margin-top:10px"><label style="display:flex;gap:8px;align-items:center;cursor:pointer"><input type="checkbox" id="edbold" checked> Bold</label><span style="flex:1"></span><span class="hint" style="margin:0">Color</span><input type="color" id="edtcol" value="#ffffff" class="col"></div>
       </div>
     </div>
@@ -1281,7 +1284,7 @@ function drawPhoto(g,cv,x,y,w,h,a){
   var sx=(cv.width-vw)*(0.5+a.ox/2),sy=(cv.height-vh)*(0.5+a.oy/2);
   g.drawImage(cv,sx,sy,vw,vh,x,y,w,h);
 }
-var FONTS={serif:'Georgia,"Times New Roman",serif',sans:'system-ui,-apple-system,"Segoe UI",Roboto,sans-serif',mono:'ui-monospace,Menlo,Consolas,monospace'};
+var FONTS={impact:'Impact,Haettenschweiler,"Arial Narrow Bold",sans-serif',script:'"Brush Script MT","Segoe Script","Lucida Handwriting",cursive',serif:'Georgia,"Times New Roman",serif',sans:'system-ui,-apple-system,"Segoe UI",Roboto,sans-serif',mono:'ui-monospace,Menlo,Consolas,monospace'};
 function firstPhoto(){var a=C.asg[0];if(a&&a.p!=null&&C.photos[a.p])return C.photos[a.p];return C.photos[0]||null}
 function cDraw(g,d,k,ui){
   var W=d.W,H=d.H,fr=cOv(layoutFrames(C.tpl,d,C.mar,C.gap));
@@ -1565,9 +1568,9 @@ $('rzDl').onclick=function(){
 };
 
 /* ===== Edit photo ===== */
-var EZ={vib:0,b:0,c:0,s:0,w:0,hl:0,sh:0,shp:0,soft:0,vig:0,grain:0,str:0,fade:0,tint:0,blur:0,gray:0,sepia:0};
+var EZ={pv:0,ph:0,vib:0,b:0,c:0,s:0,w:0,hl:0,sh:0,shp:0,soft:0,vig:0,grain:0,str:0,fade:0,tint:0,blur:0,gray:0,sepia:0};
 var EP=[['Original',{}],['Pop',{c:18,s:30,str:25}],['Portrait',{b:6,c:-5,s:8,w:8,soft:12,sh:12}],['Smooth',{soft:30,c:-8,b:4}],['Accentuate',{str:40,s:18,c:10}],['Faded glow',{fade:30,soft:35,b:8,s:-10,w:10}],['Morning',{w:25,b:10,hl:-10,soft:15,s:10}],['Bright',{b:20,c:6,s:12,sh:20}],['Fine art',{c:22,s:-25,str:35,vig:20,fade:12}],['Drama',{c:35,s:-10,str:60,vig:25,shp:20}],['HDR',{str:70,sh:35,hl:-25,s:20}],['Sunset',{w:40,s:25,tint:12,vig:15}],['Cool',{w:-35,s:8,c:8}],['Vintage',{w:25,fade:25,s:-12,vig:30,grain:25,tint:8}],['Film',{fade:18,c:8,grain:35,w:6,s:-8}],['Moody',{b:-10,c:20,s:-20,w:-10,vig:30,fade:10}],['Noir',{gray:1,c:35,vig:35,grain:20}],['Silver',{gray:1,c:12,fade:15,soft:10}],['Sepia',{sepia:1,c:5,vig:15}],['Golden hour',{w:35,b:6,s:18,hl:-8,fade:8,vib:20,vig:12}],['Teal and orange',{w:12,c:22,s:12,tint:-8,vib:25,vig:18,str:20}],['Cinematic',{c:20,s:-10,w:-8,fade:14,vig:30,grain:12,tint:-6}],['Airy bright',{b:16,c:-8,s:-6,fade:12,soft:14,sh:25}],['Pastel dream',{b:10,c:-12,s:-15,fade:28,soft:20,w:5,tint:8}],['Matcha',{w:-5,s:-10,tint:-14,fade:18,b:4,c:6}],['Cyber neon',{c:30,s:45,w:-18,tint:20,vib:30,vig:25,shp:15}],['Retro 90s',{w:20,fade:30,s:-5,grain:40,vig:25,tint:10,c:10}],['Warm film',{w:18,fade:16,grain:28,c:8,s:6,hl:-10,vig:12}],['Rich food',{w:12,c:16,s:28,str:30,vib:15,sh:10,shp:18}],['Clean product',{b:12,c:10,s:-4,shp:25,sh:18,str:20}],['Dark academia',{b:-12,c:18,s:-22,w:14,fade:14,vig:38,grain:15}],['Summer pop',{b:8,c:14,s:35,w:10,vib:25,hl:-6}],['Cool blue hour',{w:-28,c:12,s:10,tint:-6,vib:15,vig:20,sh:10}],['High contrast B&W',{gray:1,c:50,str:35,vig:20,shp:20}],['Soft matte B&W',{gray:1,c:-6,fade:30,soft:14,b:6}]];
-var ES={base:null,F:null,vib:0,b:0,c:0,s:0,w:0,hl:0,sh:0,shp:0,soft:0,vig:0,grain:0,gray:0,sepia:0,bd:0,bdc:'#ffffff',rad:0,T:true,bg:'#ffffff',txt:'',tsz:8,tcol:'#ffffff',font:'sans',bold:true,tx:.5,ty:.85,fmt:'png',str:0,fade:0,tint:0,blur:0,ang:0};
+var ES={base:null,F:null,pv:0,ph:0,vib:0,b:0,c:0,s:0,w:0,hl:0,sh:0,shp:0,soft:0,vig:0,grain:0,gray:0,sepia:0,bd:0,bdc:'#ffffff',rad:0,T:true,bg:'#ffffff',txt:'',tsz:8,tcol:'#ffffff',font:'sans',bold:true,tx:.5,ty:.85,fmt:'png',str:0,fade:0,tint:0,blur:0,ang:0};
 (function(){var b=$('edPre');EP.forEach(function(p,i){var x=document.createElement('button');x.className='tpl';x.dataset.p=i;x.setAttribute('aria-pressed',i===0?'true':'false');var c=document.createElement('canvas');c.width=110;c.height=110;x.appendChild(c);var l=document.createElement('span');l.textContent=p[0];x.appendChild(l);b.appendChild(x)})})();
 function edThumbs(){var base=ES.base||scSamples()[0],k=110/Math.max(base.width,base.height),sm=document.createElement('canvas');sm.width=Math.max(1,Math.round(base.width*k));sm.height=Math.max(1,Math.round(base.height*k));sm.getContext('2d').drawImage(base,0,0,sm.width,sm.height);
   [].forEach.call($('edPre').children,function(btn,i){var P=Object.assign({},EZ,EP[i][1]),F=btn.firstChild;P.ang=0;edRender(sm,F,P)})}
@@ -1577,6 +1580,10 @@ function edFilter(){var B=ES.base;if(!B)return;edRender(B,ES.F||(ES.F=document.c
 function edRender(B,F,P){
   var W=B.width,H=B.height;F.width=W;F.height=H;var g=F.getContext('2d');
   if(P.ang){var an=P.ang*Math.PI/180,sc=Math.abs(Math.cos(an))+Math.abs(Math.sin(an))*Math.max(W/H,H/W);g.save();g.translate(W/2,H/2);g.rotate(an);g.scale(sc,sc);g.drawImage(B,-W/2,-H/2);g.restore()}else g.drawImage(B,0,0);
+  if(P.pv){var T=document.createElement('canvas');T.width=W;T.height=H;T.getContext('2d').drawImage(F,0,0);g.clearRect(0,0,W,H);g.imageSmoothingQuality='high';
+    var kv=P.pv/100,sv=Math.max(1,Math.round(H/900));for(var yy=0;yy<H;yy+=sv){var s1=kv>0?1+kv*(yy/H):1+(-kv)*(1-yy/H);g.drawImage(T,(W-W/s1)/2,yy,W/s1,sv,0,yy,W,sv)}}
+  if(P.ph){var T3=document.createElement('canvas');T3.width=W;T3.height=H;T3.getContext('2d').drawImage(F,0,0);g.clearRect(0,0,W,H);g.imageSmoothingQuality='high';
+    var kh=P.ph/100,sx=Math.max(1,Math.round(W/900));for(var xx=0;xx<W;xx+=sx){var s2=kh>0?1+kh*(xx/W):1+(-kh)*(1-xx/W);g.drawImage(T3,xx,(H-H/s2)/2,sx,H/s2,xx,0,sx,H)}}
   if(P.soft){var f=2+P.soft/12,sm=document.createElement('canvas');sm.width=Math.max(1,Math.round(W/f));sm.height=Math.max(1,Math.round(H/f));
     var sg=sm.getContext('2d');sg.imageSmoothingQuality='high';sg.drawImage(F,0,0,sm.width,sm.height);g.imageSmoothingQuality='high';g.globalAlpha=Math.min(1,P.soft/100*.9);g.drawImage(sm,0,0,W,H);g.globalAlpha=1}
   var L=P.lut,tone=P.vib||P.b||P.c||P.s||P.w||P.hl||P.sh||P.shp||P.grain||P.gray||P.sepia||P.fade||P.tint||L;
@@ -1623,8 +1630,12 @@ function edCompose(){
   g.restore();
   if(ES.txt){
     var sz=ES.tsz*W/100;g.fillStyle=ES.tcol;g.font=(ES.bold?'700 ':'400 ')+sz+'px '+FONTS[ES.font];g.textAlign='center';g.textBaseline='middle';
-    g.shadowColor='rgba(0,0,0,.4)';g.shadowBlur=sz*.15;
+    var st=ES.tst||'plain';g.shadowColor='rgba(0,0,0,.4)';g.shadowBlur=sz*.15;
     var ls=ES.txt.split('\n'),lh=sz*1.2,y0=ES.ty*H-(ls.length-1)*lh/2;
+    if(st==='box'){g.shadowColor='transparent';var mw=0;ls.forEach(function(l){mw=Math.max(mw,g.measureText(l).width)});var pd=sz*.45;g.fillStyle='rgba(0,0,0,.62)';rr(g,ES.tx*W-mw/2-pd,y0-lh/2-pd*.5,mw+pd*2,ls.length*lh+pd,sz*.3);g.fill();g.fillStyle=ES.tcol}
+    if(st==='shadow'){g.shadowColor='rgba(0,0,0,.75)';g.shadowBlur=sz*.25;g.shadowOffsetX=sz*.06;g.shadowOffsetY=sz*.08}
+    if(st==='neon'){g.shadowColor=ES.tcol;g.shadowBlur=sz*.45;ls.forEach(function(l,i){g.fillText(l,ES.tx*W,y0+i*lh)})}
+    if(st==='outline'){g.shadowColor='transparent';g.lineJoin='round';g.lineWidth=sz*.14;g.strokeStyle='#000';ls.forEach(function(l,i){g.strokeText(l,ES.tx*W,y0+i*lh)})}
     ls.forEach(function(l,i){g.fillText(l,ES.tx*W,y0+i*lh)});
   }
   return cv;
@@ -1654,7 +1665,7 @@ $('edRotL').onclick=function(){edTransform(function(B,c){c.width=B.height;c.heig
 $('edFlipH').onclick=function(){edTransform(function(B,c){c.width=B.width;c.height=B.height;var g=c.getContext('2d');g.translate(c.width,0);g.scale(-1,1);g.drawImage(B,0,0)},'H')};
 $('edFlipV').onclick=function(){edTransform(function(B,c){c.width=B.width;c.height=B.height;var g=c.getContext('2d');g.translate(0,c.height);g.scale(1,-1);g.drawImage(B,0,0)},'V')};
 var edFilterRaf=raf(function(){edFilter();edPaint()});
-var EDS=[['edvib','vib'],['edtint','tint'],['edfade','fade'],['edstr','str'],['edblur','blur'],['edang','ang'],['edb','b'],['edc','c'],['eds','s'],['edw','w'],['edhl','hl'],['edsh','sh'],['edshp','shp'],['edsoft','soft'],['edvig','vig'],['edgr','grain']];
+var EDS=[['edpv','pv'],['edph','ph'],['edvib','vib'],['edtint','tint'],['edfade','fade'],['edstr','str'],['edblur','blur'],['edang','ang'],['edb','b'],['edc','c'],['eds','s'],['edw','w'],['edhl','hl'],['edsh','sh'],['edshp','shp'],['edsoft','soft'],['edvig','vig'],['edgr','grain']];
 EDS.forEach(function(p){bindSlider(p[0],function(v){ES[p[1]]=v;edFilterRaf()})});
 function edSyncUI(){EDS.forEach(function(p){$(p[0]).value=ES[p[1]];$(p[0]+'V').textContent=ES[p[1]]})}
 $('edReset').onclick=function(){EDS.forEach(function(p){ES[p[1]]=0});ES.gray=0;ES.sepia=0;edSyncUI();pick('edPre','data-p','0');edFilter();edPaint()};
@@ -1672,7 +1683,7 @@ $('edbdc').oninput=function(){ES.bdc=this.value;edPaint()};$('edbg').oninput=fun
 $('edT').onchange=function(){ES.T=this.checked;edPaint()};
 $('edtxt').oninput=function(){ES.txt=this.value;edPaint()};$('edtcol').oninput=function(){ES.tcol=this.value;edPaint()};
 $('edbold').onchange=function(){ES.bold=this.checked;edPaint()};
-bindChips('edfont','data-n',function(v){ES.font=v;edPaint()});
+bindChips('edfont','data-n',function(v){ES.font=v;edPaint()});bindChips('edtst','data-s',function(v){ES.tst=v;edPaint()});
 bindChips('edfmt','data-f',function(v){ES.fmt=v});
 var edDrag=false,edPv=$('edPv');
 function edMove(e){var r=edPv.getBoundingClientRect();ES.tx=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));ES.ty=Math.max(0,Math.min(1,(e.clientY-r.top)/r.height));edPaint()}
