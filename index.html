@@ -264,7 +264,7 @@ a.tcard:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(80,40,160,.
             <button class="chip" data-t="1:1" aria-pressed="false">1:1</button>
           </div>
         </div>
-        <div class="hint">The image is centre-cropped to fit the grid. Slices are exported at up to 1080 px wide.</div>
+        <div class="hint">The grid starts in the middle of your image. Drag on the picture to move it, or zoom in. Slices are exported at up to 1080 px wide.</div>
       </div>
     </div>
 
@@ -274,7 +274,9 @@ a.tcard:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(80,40,160,.
       <div id="results" class="hidden">
         <div class="card">
           <h2>Where it will be cut</h2>
-          <div class="srcwrap"><canvas id="src"></canvas></div>
+          <div class="srcwrap"><canvas id="src" style="cursor:grab;touch-action:none"></canvas></div>
+          <div class="hint">Drag on the picture to move the grid over the part you want.</div>
+          <div class="lbl">Zoom in <b id="spZmV">100%</b></div><input type="range" id="spZm" min="100" max="400" value="100" style="width:100%">
         </div>
 
         <div class="card" style="margin-top:16px">
@@ -387,6 +389,8 @@ a.tcard:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(80,40,160,.
           <input type="range" id="czoom" min="100" max="300" value="100">
           <button class="btn ghost" id="creset">Reset</button>
         </div>
+        <div class="chips" id="cmode" style="margin-top:8px"><button class="chip" data-m="photo" aria-pressed="true">🖼 Drag moves the photo</button><button class="chip" data-m="frame" aria-pressed="false">✋ Drag moves the frame</button><button class="chip" id="cresetL" type="button">Reset layout</button></div>
+        <div class="hint">Pull the round handle on the selected frame's corner to resize it.</div>
         <div class="hint" id="cselInfo"></div>
       </div>
       <div class="card" style="margin-top:16px">
@@ -977,7 +981,7 @@ link in bio</textarea><div class="lbl">Followers</div><input class="txt" id="fdI
 (function(){
 'use strict';
 var $=function(id){return document.getElementById(id)};
-var S={img:null,name:'image',mode:'carousel',ratio:'4:5',n:3,grid:[3,3],tile:'3:4',L:null};
+var S={img:null,name:'image',mode:'carousel',ratio:'4:5',n:3,grid:[3,3],tile:'3:4',L:null,fx:.5,fy:.5,zm:1};
 
 /* ---------- layout maths ---------- */
 function layout(){
@@ -986,7 +990,7 @@ function layout(){
   else{cols=S.grid[0];rows=S.grid[1];var q=S.tile.split(':');rw=+q[0];rh=+q[1];}
   var iw=S.img.naturalWidth,ih=S.img.naturalHeight;
   var ca=(cols*rw)/(rows*rh),sa=iw/ih,cw,chh,x,y;
-  if(sa>ca){chh=ih;cw=ih*ca;x=(iw-cw)/2;y=0}else{cw=iw;chh=iw/ca;x=0;y=(ih-chh)/2}
+  if(sa>ca){chh=ih;cw=ih*ca}else{cw=iw;chh=iw/ca}cw/=S.zm;chh/=S.zm;x=(iw-cw)*S.fx;y=(ih-chh)*S.fy;
   var cellW=Math.max(1,Math.min(1080,Math.floor(cw/cols)));
   var cellH=Math.max(1,Math.round(cellW*rh/rw));
   return {cols:cols,rows:rows,rw:rw,rh:rh,cx:x,cy:y,cw:cw,ch:chh,cellW:cellW,cellH:cellH};
@@ -1056,6 +1060,12 @@ function drawSource(){
   for(var j=1;j<L.rows;j++){var ly=y+ch*j/L.rows;g.beginPath();g.moveTo(x,ly);g.lineTo(x+cw,ly);g.stroke()}
   g.setLineDash([]);g.strokeStyle='#a78bfa';g.lineWidth=2;g.strokeRect(x,y,cw,ch);
 }
+(function(){var cv=$('src'),d=null;
+  cv.addEventListener('pointerdown',function(e){if(!S.img)return;d={x:e.clientX,y:e.clientY,fx:S.fx,fy:S.fy};cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'});
+  cv.addEventListener('pointermove',function(e){if(!d||!S.img)return;var L=S.L,sc=cv.clientWidth/S.img.naturalWidth,iw=S.img.naturalWidth,ih=S.img.naturalHeight,sx=iw-L.cw,sy=ih-L.ch;
+    if(sx>1)S.fx=Math.max(0,Math.min(1,d.fx+(e.clientX-d.x)/sc/sx));if(sy>1)S.fy=Math.max(0,Math.min(1,d.fy+(e.clientY-d.y)/sc/sy));S.L=layout();drawSource()});
+  function up(){if(d){d=null;cv.style.cursor='grab';render()}}cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  $('spZm').addEventListener('input',function(){S.zm=this.value/100;$('spZmV').textContent=this.value+'%';if(S.img){S.L=layout();render()}})})();
 function updDots(){
   var tr=$('track'),n=tr.children.length;
   var i=Math.max(0,Math.min(n-1,Math.round(tr.scrollLeft/(tr.clientWidth||1))));
@@ -1142,7 +1152,7 @@ function loadFile(f){
   if(!f||!/^image\//.test(f.type)){toast('Please choose an image file');return}
   var url=URL.createObjectURL(f),im=new Image();
   im.onload=function(){
-    S.img=im;S.name=f.name.replace(/\.[^.]+$/,'');
+    S.img=im;S.fx=.5;S.fy=.5;S.zm=1;if($('spZm')){$('spZm').value=100;$('spZmV').textContent='100%'}S.name=f.name.replace(/\.[^.]+$/,'');
     $('dropText').innerHTML='<img alt="" src="'+url+'"><strong>'+esc(f.name)+'</strong>Tap to change image';
     render();
   };
@@ -1260,7 +1270,8 @@ function layoutFrames(tid,d,m,g){
   }
   return res;
 }
-function frames(){return layoutFrames(C.tpl,cDims(),C.mar,C.gap)}
+function frames(){var sg=C.tpl+'|'+C.fmt+'|'+C.slides;if(C.sig!==sg){C.sig=sg;C.ov={}}
+  return layoutFrames(C.tpl,cDims(),C.mar,C.gap).map(function(r,i){var o=C.ov&&C.ov[i];return o?R(r.x+o.dx,r.y+o.dy,Math.max(160,r.w+o.dw),Math.max(160,r.h+o.dh)):r})}
 
 function rr(g,x,y,w,h,r){r=Math.max(0,Math.min(r,w/2,h/2));g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
 function drawPhoto(g,cv,x,y,w,h,a){
@@ -1295,7 +1306,7 @@ function cDraw(g,d,k,ui){
     else{g.fillStyle='rgba(255,255,255,.3)';g.fillRect(ix,iy,iw,ih);
       if(ui){g.fillStyle='rgba(0,0,0,.45)';g.font='bold 90px system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('+',ix+iw/2,iy+ih/2)}}
     g.restore();
-    if(ui&&i===C.sel){g.save();g.strokeStyle='#7c3aed';g.lineWidth=7;g.setLineDash([22,12]);rr(g,r.x-3,r.y-3,r.w+6,r.h+6,C.rad+3);g.stroke();g.restore()}
+    if(ui&&i===C.sel){g.save();g.strokeStyle='#7c3aed';g.lineWidth=7;g.setLineDash([22,12]);rr(g,r.x-3,r.y-3,r.w+6,r.h+6,C.rad+3);g.stroke();g.setLineDash([]);g.beginPath();g.arc(r.x+r.w,r.y+r.h,26,0,7);g.fillStyle='#fff';g.fill();g.lineWidth=6;g.stroke();g.restore()}
   });
   if(ui&&d.n>1){g.save();g.strokeStyle='rgba(255,255,255,.9)';g.lineWidth=4;g.setLineDash([16,12]);for(var s=1;s<d.n;s++){g.beginPath();g.moveTo(s*SW,0);g.lineTo(s*SW,H);g.stroke()}g.restore()}
   var txt=C.upper?C.text.toUpperCase():C.text;
@@ -1368,13 +1379,16 @@ function toU(e){var cv=$('cpv'),r=cv.getBoundingClientRect(),d=cDims();return{x:
 function hit(x,y){var fr=frames();for(var i=fr.length-1;i>=0;i--){var r=fr[i];if(x>=r.x&&x<=r.x+r.w&&y>=r.y&&y<=r.y+r.h)return i}return -1}
 var drag=null,cpv=$('cpv');
 cpv.addEventListener('pointerdown',function(e){
-  var p=toU(e),i=hit(p.x,p.y);if(i<0)return;
-  C.sel=i;drag={i:i,x:e.clientX,y:e.clientY};cpv.setPointerCapture(e.pointerId);cpv.style.cursor='grabbing';cSync();cRender();
+  var p=toU(e),i=hit(p.x,p.y),rs=false,sf=frames()[C.sel];
+  if(sf&&Math.hypot(p.x-(sf.x+sf.w),p.y-(sf.y+sf.h))<44*Math.max(1,p.u/1.4)){i=C.sel;rs=true}
+  if(i<0)return;
+  C.sel=i;drag={i:i,x:e.clientX,y:e.clientY,rs:rs};cpv.setPointerCapture(e.pointerId);cpv.style.cursor='grabbing';cSync();cRender();
 });
 cpv.addEventListener('pointermove',function(e){
   if(!drag)return;
   var p=toU(e),a=C.asg[drag.i],r=frames()[drag.i],ph=a&&a.p!=null?C.photos[a.p]:null;
   var dx=(e.clientX-drag.x)*p.u,dy=(e.clientY-drag.y)*p.u;drag.x=e.clientX;drag.y=e.clientY;
+  if(drag.rs||C.mode==='frame'){C.ov=C.ov||{};var o=C.ov[drag.i]=C.ov[drag.i]||{dx:0,dy:0,dw:0,dh:0};if(drag.rs){o.dw+=dx;o.dh+=dy}else{o.dx+=dx;o.dy+=dy}cRender();return}
   if(!ph)return;
   var bw=Math.max(0,Math.min(C.bw,r.w/2-1,r.h/2-1)),iw=r.w-2*bw,ih=r.h-2*bw,s=Math.max(iw/ph.cv.width,ih/ph.cv.height)*a.z;
   var ox=(ph.cv.width*s-iw)/2,oy=(ph.cv.height*s-ih)/2;
@@ -1387,6 +1401,7 @@ cpv.addEventListener('pointerup',endDrag);cpv.addEventListener('pointercancel',e
 cpv.addEventListener('dragover',function(e){e.preventDefault()});
 cpv.addEventListener('drop',function(e){e.preventDefault();var p=toU(e),i=hit(p.x,p.y),n=parseInt(e.dataTransfer.getData('text/plain'),10);if(i>=0&&!isNaN(n)){C.sel=i;assign(i,n)}});
 $('czoom').oninput=function(){var a=C.asg[C.sel];if(a){a.z=this.value/100;cRender()}};
+bindChips('cmode','data-m',function(v){C.mode=v});$('cresetL').onclick=function(){C.ov={};cRender()};
 $('creset').onclick=function(){var a=C.asg[C.sel];if(a){a.z=1;a.ox=0;a.oy=0;cSync();cRender()}};
 
 /* format + layouts */
@@ -1461,7 +1476,7 @@ function cBuildDl(){
   }
 }
 cBuildTpls();cFill();cSync();cBuildDl();
-window.__collage={C:C,cPaint:cPaint,cFmt:cFmt,cExport:cExport};
+window.__collage={C:C,cPaint:cPaint,cFmt:cFmt,cExport:cExport,frames:frames};
 
 /* ===== shared helpers for more tools ===== */
 function isImg(f){return /^image\//.test(f.type)}
