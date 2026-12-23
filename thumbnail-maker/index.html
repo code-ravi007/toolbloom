@@ -40,6 +40,18 @@ header p{margin:0 0 18px;color:var(--mute)}
 .chip[aria-pressed=true]{border-color:var(--acc);background:var(--accsoft);color:var(--acc)}
 .chip:disabled{opacity:.45;cursor:not-allowed}
 .chip small{font-weight:500;color:var(--mute);margin-left:4px}
+.pkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;align-items:start}
+@media(min-width:821px){#pkTab .layout>div:last-child>.card:first-child{position:static}}
+.pkt{border:2px solid var(--line);border-radius:12px;padding:6px;background:var(--accsoft);cursor:pointer;text-align:center}
+.pkt[aria-pressed=true]{border-color:var(--acc)}
+.pkt canvas{width:100%;height:auto;border-radius:8px;display:block;background:#0001}
+.pkt span{display:block;font-size:.78rem;margin-top:5px;color:var(--mute);line-height:1.25}
+.pkt b{color:var(--ink)}
+.pkcap{border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:10px}
+.pkcap textarea{width:100%;min-height:90px;border:1.5px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);font:inherit;padding:8px;resize:vertical}
+.pkcap .h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;font-weight:700}
+.pkcap .h small{color:var(--mute);font-weight:500}.pkcap .over{color:#d33}
+.pkswatch{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}
 .drop{display:block;border:2px dashed var(--line);border-radius:12px;padding:22px 12px;text-align:center;cursor:pointer;color:var(--mute);transition:.15s}
 .drop:hover,.drop.over{border-color:var(--acc);background:var(--accsoft);color:var(--acc)}
 .drop strong{display:block;color:var(--ink);font-size:1rem}
@@ -457,6 +469,46 @@ body.lxOn header,body.lxOn .topbar{visibility:hidden}
     <div>
       <div class="card"><h2 id="rzTitle">Preview</h2><div class="empty" id="rzEmpty" style="padding:40px 0">Choose an image to resize it.</div><div class="srcwrap"><canvas id="rzPv" class="hidden"></canvas></div></div>
       <div class="card" style="margin-top:16px"><h2>Download</h2><button class="btn" id="rzDl">Download</button><div class="hint" id="rzInfo"></div></div>
+    </div>
+   </div>
+  </div>
+
+  <div id="pkTab" class="hidden">
+   <div class="layout">
+    <div class="card">
+      <div class="step"><h2>1 · Your photo</h2>
+        <label class="drop" id="pkDrop"><div class="dt"><strong>Tap to choose a photo</strong>or drag and drop it here</div><input type="file" accept="image/*" class="hidden"></label>
+        <div class="dlbar"><button class="btn ghost" id="pkSample">Try a free sample photo</button></div>
+        <div class="hint" id="pkFocusInfo">Toolbloom finds the main subject and keeps it in frame in every size.</div>
+        <div class="lbl">Brand colors found in your photo (tap one to use it)</div>
+        <div class="chips" id="pkPal"></div>
+      </div>
+      <div class="step"><h2>2 · Your message</h2>
+        <div class="lbl">Headline</div><input class="txt" id="pkHead" maxlength="80" placeholder="Summer sale starts now">
+        <div class="lbl">Small line (optional)</div><input class="txt" id="pkSub" maxlength="90" placeholder="Up to 40% off this week">
+        <div class="lbl">Handle or brand name</div><input class="txt" id="pkHandle" maxlength="30" placeholder="@yourbrand">
+        <div class="lbl">What is the post about? (used for captions and hashtags)</div><input class="txt" id="pkTopic" maxlength="80" placeholder="summer sale, sneakers, free shipping">
+        <div class="lbl">Logo (optional)</div><input type="file" accept="image/*" id="pkLogoIn" class="txt">
+      </div>
+      <div class="step"><h2>3 · Brand look</h2>
+        <div class="chips" id="pkStyle"></div>
+        <div class="row" style="margin-top:12px"><span class="hint" style="margin:0">Accent color</span><input type="color" id="pkAcc" value="#ff5a36" class="col"><label class="hint" style="margin:0 0 0 12px"><input type="checkbox" id="pkSafe" checked> Show Story/Reel safe zones</label></div>
+        <div class="lbl">Caption tone</div><div class="chips" id="pkTone"></div>
+        <div class="hint" id="pkSaved">Your handle, color and style are remembered on this device only.</div>
+      </div>
+      <div class="step"><h2>4 · Platforms</h2>
+        <div class="hint" style="margin:0 0 8px">Every size is made at once. Untick the ones you do not need.</div>
+        <div class="chips" id="pkTargets"></div>
+      </div>
+    </div>
+    <div>
+      <div class="card"><h2 id="pkTitle">Your post kit</h2>
+        <div class="empty" id="pkEmpty" style="padding:40px 0">Choose a photo to get a matching post for every platform.</div>
+        <div id="pkGrid" class="pkgrid hidden"></div>
+        <div class="hint" id="pkHint">Tip: tap a preview, then tap where the subject is, to re-aim just that crop.</div>
+      </div>
+      <div class="card" style="margin-top:16px"><h2>Captions and hashtags</h2><div id="pkCaps" class="pkcaps"><div class="empty" style="padding:18px 0">Captions appear here once you add a photo.</div></div></div>
+      <div class="card" style="margin-top:16px"><h2>Download</h2><div class="dlbar"><button class="btn" id="pkDl">Download the whole kit (ZIP)</button><button class="btn ghost" id="pkShuffle">Try another look</button></div><div class="hint" id="pkInfo">The ZIP has one image per platform plus captions.txt.</div></div>
     </div>
    </div>
   </div>
@@ -1240,6 +1292,7 @@ window.addEventListener('resize',function(){if(!$('collageTab').classList.contai
 /* ===== Site routing and home ===== */
 var CATS=[['photo','Photo editing','Fix, enhance and style a single photo.'],['social','Social media','Make posts, carousels and covers that fit every platform.'],['utility','Utilities','Small helpers for everyday image jobs.']];
 var TOOLS=[
+ {id:'post-kit',panel:'pkTab',cat:'social',icon:'🚀',title:'Post Kit: one photo, every platform',desc:'Auto-finds your subject, applies your brand look and makes posts, stories, covers and captions for every platform in one ZIP.',h1:'Free social media post kit generator',lead:'Add one photo and get matching, on-brand posts for Instagram, TikTok, Facebook, X, LinkedIn, YouTube and Pinterest, with captions and hashtags. Nothing is uploaded.'},
  {id:'photo-editor',panel:'editTab',cat:'photo',icon:'🖼️',title:'Photo editor',desc:'Crop, filters, auto enhance, sliders, borders, rounded corners and text.',h1:'Free online photo editor',lead:'Crop, enhance and style your photo. Everything runs in your browser, nothing is uploaded.'},
  {id:'background-remover',panel:'bgTab',cat:'photo',icon:'✂️',title:'Background remover',desc:'Remove a plain background and save a transparent PNG.',h1:'Free background remover',lead:'Tap the background color to remove it, then touch up with the brushes. Best on plain backgrounds.'},
  {id:'watermark',panel:'wmTab',cat:'photo',icon:'💧',title:'Watermark & logo',desc:'Stamp text or your logo on many photos at once.',h1:'Free watermark maker',lead:'Add a text or logo watermark to one photo or a whole batch, then download them as a ZIP.'},
@@ -1633,6 +1686,157 @@ $('rzDl').onclick=function(){
     if(fs.length===1)return saveBlob(fs[0].name,fs[0].blob);
     return Promise.all(fs.map(function(f){return f.blob.arrayBuffer().then(function(ab){return{name:f.name,data:new Uint8Array(ab)}})})).then(function(a){return saveBlob('resized-images.zip',makeZip(a))});
   }).catch(function(e){toast('Something went wrong: '+e.message)}).then(function(){btn.disabled=false});
+};
+
+/* ===== Post kit: one photo, every platform ===== */
+var PKT=[
+ ['ig-post','Instagram','Post 4:5',1080,1350,'ig'],['ig-grid','Instagram','Grid 3:4',1080,1440,'ig'],['ig-square','Instagram','Square',1080,1080,'ig'],
+ ['ig-story','Instagram','Story / Reel',1080,1920,'tall'],['tiktok','TikTok','Video cover',1080,1920,'tall'],
+ ['fb-post','Facebook','Post',1200,630,'wide'],['x-post','X (Twitter)','Post',1600,900,'wide'],['li-post','LinkedIn','Post',1200,627,'wide'],
+ ['yt-thumb','YouTube','Thumbnail',1280,720,'wide'],['pin','Pinterest','Pin 2:3',1000,1500,'ig']];
+var PKS=[['clean','Clean'],['bold','Bold band'],['split','Brand panel'],['editorial','Editorial'],['neon','Night glow'],['minimal','Minimal']];
+var PKTN=[['friendly','Friendly'],['pro','Professional'],['punchy','Punchy']];
+var PK={img:null,fx:.5,fy:.5,pal:[],head:'',sub:'',handle:'',topic:'',logo:null,style:'clean',tone:'friendly',acc:'#ff5a36',safe:true,off:{},sel:{},cap:{},capEdited:{},sampleText:false};
+try{var pks=JSON.parse(localStorage.getItem('tb-brand')||'{}');['handle','acc','style','tone'].forEach(function(k){if(pks[k])PK[k]=pks[k]})}catch(e){}
+PKT.forEach(function(t){PK.sel[t[0]]=true});
+function pkSave(){try{localStorage.setItem('tb-brand',JSON.stringify({handle:PK.handle,acc:PK.acc,style:PK.style,tone:PK.tone}))}catch(e){}}
+function pkLum(h){var c=pkRgb(h);return(0.299*c[0]+0.587*c[1]+0.114*c[2])/255}
+function pkRgb(h){h=h.replace('#','');if(h.length===3)h=h.replace(/./g,'$&$&');var n=parseInt(h,16);return[n>>16&255,n>>8&255,n&255]}
+function pkHex(r,g,b){return'#'+[r,g,b].map(function(v){return('0'+Math.max(0,Math.min(255,Math.round(v))).toString(16)).slice(-2)}).join('')}
+/* Find the main subject: contrast + color + skin tone + a pull toward the middle. Returns focal point (0..1). */
+function pkAnalyse(cv){
+  var W=72,H=Math.max(8,Math.round(72*cv.height/cv.width)),t=document.createElement('canvas');t.width=W;t.height=H;
+  var g=t.getContext('2d');g.drawImage(cv,0,0,W,H);var d=g.getImageData(0,0,W,H).data,L=new Float32Array(W*H),S=new Float32Array(W*H),sc=new Float32Array(W*H),i,x,y;
+  var buckets={};
+  for(i=0;i<W*H;i++){var r=d[i*4],gg=d[i*4+1],b=d[i*4+2],mx=Math.max(r,gg,b),mn=Math.min(r,gg,b);L[i]=.299*r+.587*gg+.114*b;S[i]=mx?(mx-mn)/mx:0;
+    var skin=(r>gg&&gg>b&&r>70&&S[i]>.18&&S[i]<.7&&(r-b)>25)?1:0;S[i]+=skin*.35;
+    var k=(r>>4)+','+(gg>>4)+','+(b>>4),o=buckets[k]||(buckets[k]={n:0,r:0,g:0,b:0,s:0});o.n++;o.r+=r;o.g+=gg;o.b+=b;o.s+=mx?(mx-mn)/mx:0}
+  var tot=0,sx=0,sy=0,mxs=0;
+  for(y=1;y<H-1;y++)for(x=1;x<W-1;x++){i=y*W+x;var gx=L[i+1]-L[i-1],gy=L[i+W]-L[i-W],e=Math.sqrt(gx*gx+gy*gy)/255;
+    var dx=(x/W-.5)*2,dy=(y/H-.5)*2,cen=Math.exp(-(dx*dx+dy*dy)*.9);
+    sc[i]=(e*1.4+S[i]*.9+.12)*(.45+.55*cen);if(sc[i]>mxs)mxs=sc[i]}
+  var cut=mxs*.45;
+  for(y=1;y<H-1;y++)for(x=1;x<W-1;x++){var v=sc[y*W+x];if(v>cut){v=(v-cut)*(v-cut);tot+=v;sx+=v*x;sy+=v*y}}
+  var fx=tot?sx/tot/W:.5,fy=tot?sy/tot/H:.5;
+  var arr=Object.keys(buckets).map(function(k){var o=buckets[k],s=o.s/o.n;return{r:o.r/o.n,g:o.g/o.n,b:o.b/o.n,n:o.n,s:s,w:o.n*(.35+s*1.6)}}).sort(function(a,b){return b.w-a.w}),pal=[];
+  arr.forEach(function(c){if(pal.length>=6)return;var ok=pal.every(function(p){return Math.abs(p.r-c.r)+Math.abs(p.g-c.g)+Math.abs(p.b-c.b)>90});if(ok)pal.push(c)});
+  return{fx:Math.min(.92,Math.max(.08,fx)),fy:Math.min(.92,Math.max(.08,fy)),pal:pal.map(function(c){return pkHex(c.r,c.g,c.b)})};
+}
+function pkCrop(im,w,h,f){var s=Math.max(w/im.width,h/im.height),vw=w/s,vh=h/s;
+  var sx=Math.max(0,Math.min(im.width-vw,f[0]*im.width-vw/2)),sy=Math.max(0,Math.min(im.height-vh,f[1]*im.height-vh/2));return[sx,sy,vw,vh]}
+function pkWrap(g,txt,maxW){var words=txt.split(/\s+/).filter(Boolean),lines=[],cur='';words.forEach(function(w){var t=cur?cur+' '+w:w;if(g.measureText(t).width>maxW&&cur){lines.push(cur);cur=w}else cur=t});if(cur)lines.push(cur);return lines}
+function pkFit(g,txt,font,maxW,maxH,start,minS,lh){var s=start,L;for(;;){g.font=font(s);L=pkWrap(g,txt,maxW);if((L.length*s*lh<=maxH&&L.every(function(l){return g.measureText(l).width<=maxW}))||s<=minS)break;s-=Math.max(1,Math.round(s*.06))}return{s:s,L:L}}
+function pkFont(style){return style==='editorial'?function(s){return'700 '+s+'px Georgia,"Times New Roman",serif'}:style==='bold'?function(s){return'900 '+s+'px Impact,Haettenschweiler,"Arial Narrow Bold",system-ui,sans-serif'}:function(s){return'800 '+s+'px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif'}}
+/* Draw one post at design size w x h (canvas may be scaled by k for previews). */
+function pkDraw(cv,t,k){
+  var w=t[3],h=t[4],kind=t[5],im=PK.img;cv.width=Math.round(w*k);cv.height=Math.round(h*k);var g=cv.getContext('2d');g.scale(k,k);g.imageSmoothingQuality='high';
+  var f=PK.off[t[0]]||[PK.fx,PK.fy],c=pkCrop(im,w,h,f),acc=PK.acc,style=PK.style,u=Math.min(w,h)/1080,wide=w>h*1.2,tall=h>w*1.6;
+  var padX=wide?w*.06:w*.075,safeT=tall?h*.13:0,safeB=tall?h*.2:0,px=padX,pw=w-padX*2,head=PK.head||'',sub=PK.sub||'',hand=PK.handle||'',fontF=pkFont(style);
+  var panel=null;
+  if(style==='split'){panel=wide?{x:w*.58,y:0,w:w*.42,h:h}:{x:0,y:h*(tall?.6:.66),w:w,h:h*(tall?.4:.34)}}
+  if(panel&&wide){g.drawImage(im,c[0],c[1],c[2],c[3],0,0,w,h)}else g.drawImage(im,c[0],c[1],c[2],c[3],0,0,w,h);
+  var ink='#fff',area={x:px,y:h*.5,w:pw,h:h*.4},align='left';
+  function scrim(y0,y1,a){var gr=g.createLinearGradient(0,y0,0,y1);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,0,0,'+a+')');g.fillStyle=gr;g.fillRect(0,Math.min(y0,y1),w,Math.abs(y1-y0))}
+  if(style==='clean'){scrim(h*.38,h,.78);area={x:px,y:h*(wide?.5:.58),w:pw*(wide?.8:1),h:h*(wide?.34:.24)-safeB}}
+  else if(style==='bold'){g.fillStyle='rgba(0,0,0,.22)';g.fillRect(0,0,w,h)}
+  else if(style==='split'){g.fillStyle=acc;g.fillRect(panel.x,panel.y,panel.w,panel.h);ink=pkLum(acc)>.62?'#111':'#fff';area={x:panel.x+padX*(wide?.7:1),y:panel.y+panel.h*.12,w:panel.w-padX*(wide?1.4:2),h:panel.h*.62-(tall?safeB*.6:0)};if(wide)area.y=h*.14,area.h=h*.62}
+  else if(style==='editorial'){scrim(h*.5,h,.55);g.strokeStyle='rgba(255,255,255,.9)';g.lineWidth=Math.max(2,3*u);var m=Math.min(w,h)*.04;g.strokeRect(m,m+safeT*.5,w-2*m,h-2*m-safeT*.5-safeB*.4);px=m*2.4;pw=w-px*2;area={x:px,y:h*.56,w:pw,h:h*.26-safeB*.4};align='center'}
+  else if(style==='neon'){var rg=g.createRadialGradient(w/2,h/2,Math.min(w,h)*.25,w/2,h/2,Math.max(w,h)*.75);rg.addColorStop(0,'rgba(8,6,20,.15)');rg.addColorStop(1,'rgba(8,6,20,.88)');g.fillStyle=rg;g.fillRect(0,0,w,h);area={x:px,y:h*.58,w:pw,h:h*.26-safeB};align='center'}
+  else{scrim(h*.7,h,.5);area={x:px,y:h*.8,w:pw*.8,h:h*.1}}
+  var base=Math.min(w,h)*(wide?.12:.095)*(style==='bold'?1.15:1),maxLines=wide?3:4;
+  if(style==='minimal')base=Math.min(w,h)*.065;
+  var hd=head?pkFit(g,head,fontF,area.w,area.h*(sub?.72:.9),base,14*u,1.12):{s:0,L:[]},ty=area.y;
+  var subS=Math.max(14*u,hd.s*.42),totalH=hd.L.length*hd.s*1.12+(sub?subS*1.6:0);
+  if(style==='clean'||style==='editorial'||style==='neon'||style==='bold')ty=area.y+Math.max(0,(area.h-totalH));
+  if(style==='bold'&&hd.L.length){var bw=0;g.font=fontF(hd.s);hd.L.forEach(function(l){bw=Math.max(bw,g.measureText(l).width)});var bx=px-hd.s*.3,by=ty-hd.s*.05;g.fillStyle=acc;g.fillRect(bx,by,bw+hd.s*.6,hd.L.length*hd.s*1.12+hd.s*.2);ink=pkLum(acc)>.62?'#111':'#fff'}
+  g.textBaseline='top';g.textAlign=align;var tx=align==='center'?area.x+area.w/2:area.x;if(style==='bold'){tx=px}
+  if(style==='neon'){g.shadowColor=acc;g.shadowBlur=26*u}else if(style!=='split'&&style!=='bold'){g.shadowColor='rgba(0,0,0,.45)';g.shadowBlur=10*u}
+  g.fillStyle=style==='neon'?'#fff':ink;g.font=fontF(hd.s);hd.L.forEach(function(l,i){g.fillText(l,tx,ty+i*hd.s*1.12)});g.shadowBlur=0;
+  if(sub){g.font='600 '+subS+'px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';g.fillStyle=style==='neon'?acc:ink;g.globalAlpha=style==='neon'?1:.92;var sl=pkWrap(g,sub,area.w).slice(0,2);sl.forEach(function(l,i){g.fillText(l,tx,ty+hd.L.length*hd.s*1.12+subS*.35+i*subS*1.25)});g.globalAlpha=1}
+  /* handle + logo */
+  var hs=Math.max(15*u,Math.min(w,h)*.032),hy=h-safeB-Math.min(w,h)*.055-hs;if(style==='minimal')hy=h-hs-Math.min(w,h)*.04;
+  if(style==='split'&&!wide){hy=panel.y+panel.h-hs-Math.min(w,h)*.05-safeB*.4}
+  if(hand||PK.logo){var lx=px,hw=0;g.textAlign='left';g.font='700 '+hs+'px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';
+    if(wide&&style==='split'){lx=panel.x+padX*.7;hy=h-hs-h*.08}
+    if(PK.logo){var lh=hs*2.2,lw=PK.logo.width*lh/PK.logo.height;g.drawImage(PK.logo,lx,hy-lh/2+hs/2,lw,lh);lx+=lw+hs*.6}
+    if(hand){g.fillStyle=style==='split'?ink:'#fff';g.shadowColor='rgba(0,0,0,.4)';g.shadowBlur=style==='split'?0:6*u;g.fillText(hand,lx,hy);g.shadowBlur=0}}
+  /* safe zone overlay only on previews */
+  if(k<1&&PK.safe&&tall){g.fillStyle='rgba(255,255,255,.14)';g.fillRect(0,0,w,safeT);g.fillRect(0,h-safeB,w,safeB);g.strokeStyle='rgba(255,255,255,.55)';g.setLineDash([14,10]);g.lineWidth=3;g.beginPath();g.moveTo(0,safeT);g.lineTo(w,safeT);g.moveTo(0,h-safeB);g.lineTo(w,h-safeB);g.stroke();g.setLineDash([])}
+  if(k<1&&PK.aim===t[0]){var fx=f[0],fy=f[1],cx=(fx*im.width-c[0])/c[2]*w,cy=(fy*im.height-c[1])/c[3]*h;g.strokeStyle='#fff';g.lineWidth=4;g.beginPath();g.arc(cx,cy,34,0,7);g.stroke();g.strokeStyle='#000';g.lineWidth=1.5;g.stroke()}
+}
+function pkCaps(){
+  var tp=PK.topic||PK.head||'my latest post',words=tp.toLowerCase().replace(/[^a-z0-9\u00c0-\u024f, ]/g,'').split(/[, ]+/).filter(function(x){return x.length>2&&['the','and','for','with','your','from','this','that','are'].indexOf(x)<0}),uniq=[];
+  words.forEach(function(x){if(uniq.indexOf(x)<0)uniq.push(x)});
+  var tags=uniq.slice(0,6).map(function(x){return'#'+x.replace(/\s+/g,'')}),hh=PK.head||tp,sb=PK.sub?(PK.sub.replace(/[.!]*$/,'')+'.'):'',hd=PK.handle?' '+PK.handle:'',T=PK.tone;
+  var hook={friendly:'✨ '+hh,pro:hh,punchy:hh.toUpperCase()+' 🔥'}[T],cta={friendly:'Tell us what you think in the comments 👇',pro:'Learn more and share your thoughts below.',punchy:'Don\'t scroll past. Save it. Share it.'}[T];
+  var out={};
+  out.ig={n:'Instagram',lim:2200,t:hook+'\n\n'+(sb?sb+'\n\n':'')+cta+'\n\n'+tags.concat(['#instagood','#instadaily']).slice(0,8).join(' ')};
+  out.tiktok={n:'TikTok',lim:2200,t:hook+' '+(sb||'')+' '+tags.slice(0,4).concat(['#fyp']).join(' ')};
+  out.fb={n:'Facebook',lim:63206,t:hook+'\n\n'+(sb?sb+'\n\n':'')+cta+(tags.length?'\n\n'+tags.slice(0,3).join(' '):'')};
+  out.x={n:'X (Twitter)',lim:280,t:(hook+(sb?' '+sb:'')+' '+tags.slice(0,2).join(' ')).trim()};
+  out.li={n:'LinkedIn',lim:3000,t:hh+'\n\n'+(sb?sb+'\n\n':'')+({friendly:'Here is what we learned and what comes next. What would you add?',pro:'Key takeaway: put the customer first. What is your experience?',punchy:'Here is the point in one line. Agree or disagree?'}[T])+'\n\n'+tags.slice(0,3).join(' ')};
+  out.yt={n:'YouTube title',lim:100,t:hh.slice(0,95)};
+  out.pin={n:'Pinterest',lim:500,t:hh+(sb?' - '+sb:'')+'\n'+tags.slice(0,5).join(' ')};
+  return out;
+}
+var pkCapMap={ig:['ig-post','ig-grid','ig-square','ig-story'],tiktok:['tiktok'],fb:['fb-post'],x:['x-post'],li:['li-post'],yt:['yt-thumb'],pin:['pin']};
+function pkCapsPaint(){
+  var box=$('pkCaps');if(!PK.img){return}
+  var c=pkCaps(),h='';
+  Object.keys(c).forEach(function(k){if(!pkCapMap[k].some(function(id){return PK.sel[id]}))return;var v=PK.capEdited[k]?PK.cap[k]:c[k].t;PK.cap[k]=v;
+    h+='<div class="pkcap" data-k="'+k+'"><div class="h"><span>'+c[k].n+'</span><small class="cnt"></small></div><textarea>'+esc(v)+'</textarea><div class="dlbar"><button class="btn ghost" data-copy="'+k+'">Copy</button></div></div>'});
+  box.innerHTML=h||'<div class="empty" style="padding:18px 0">Tick a platform to see its caption.</div>';
+  [].forEach.call(box.querySelectorAll('.pkcap'),function(el){var k=el.dataset.k,ta=el.querySelector('textarea');function cnt(){var n=ta.value.length,o=n>c[k].lim,sm=el.querySelector('.cnt');sm.textContent=n+' / '+c[k].lim;sm.className='cnt'+(o?' over':'')}cnt();ta.oninput=function(){PK.cap[k]=ta.value;PK.capEdited[k]=true;cnt()}})
+}
+$('pkCaps').addEventListener('click',function(e){var b=e.target.closest('[data-copy]');if(!b)return;copyText(PK.cap[b.dataset.copy]||'')});
+var pkGridBuilt=false;
+function pkBuildGrid(){
+  var g=$('pkGrid');g.innerHTML='';PKT.forEach(function(t){var b=document.createElement('div');b.className='pkt';b.dataset.id=t[0];b.setAttribute('aria-pressed',PK.sel[t[0]]?'true':'false');
+    b.innerHTML='<canvas></canvas><span><b>'+t[1]+'</b> '+t[2]+'<br>'+t[3]+' × '+t[4]+'</span>';g.appendChild(b)});pkGridBuilt=true}
+var pkPaint=raf(function(){
+  var has=!!PK.img;$('pkEmpty').classList.toggle('hidden',has);$('pkGrid').classList.toggle('hidden',!has);if(!has)return;
+  if(!pkGridBuilt)pkBuildGrid();
+  PKT.forEach(function(t,i){var el=$('pkGrid').children[i];el.style.display=PK.sel[t[0]]?'':'none';if(!PK.sel[t[0]])return;pkDraw(el.firstChild,t,Math.min(1,Math.min(520/t[3],520/t[4],1))*.5)});
+  $('pkTitle').textContent='Your post kit · '+Object.keys(PK.sel).filter(function(k){return PK.sel[k]}).length+' sizes';
+  pkCapsPaint();
+});
+function pkSetImg(c,name){
+  PK.img=c;var a=pkAnalyse(c);PK.fx=a.fx;PK.fy=a.fy;PK.off={};PK.pal=a.pal;PK.aim=null;
+  var box=$('pkPal');box.innerHTML='';a.pal.forEach(function(h){var b=document.createElement('button');b.className='pkswatch';b.style.background=h;b.title=h;b.dataset.c=h;box.appendChild(b)});
+  if(!PK.accTouched&&a.pal.length){var best=a.pal.slice().sort(function(x,y){var f=function(h){var c=pkRgb(h),mx=Math.max.apply(0,c),mn=Math.min.apply(0,c);return(mx-mn)/(mx||1)*(1-Math.abs(pkLum(h)-.5))};return f(y)-f(x)})[0];PK.acc=best;$('pkAcc').value=best}
+  $('pkFocusInfo').textContent='Main subject found at '+Math.round(a.fx*100)+'% across, '+Math.round(a.fy*100)+'% down. Every crop is centered on it.';
+  if(!PK.head&&!PK.sampleText){PK.head='Your headline here';PK.sub='Add a short line';$('pkHead').value=PK.head;$('pkSub').value=PK.sub;PK.sampleText=true}
+  pkPaint();
+}
+$('pkPal').onclick=function(e){var b=e.target.closest('[data-c]');if(!b)return;PK.acc=b.dataset.c;PK.accTouched=true;$('pkAcc').value=PK.acc;pkSave();pkPaint()};
+$('pkAcc').oninput=function(){PK.acc=this.value;PK.accTouched=true;pkSave();pkPaint()};
+bindDrop('pkDrop',function(fs){readImg(fs[0]).then(function(c){setDrop('pkDrop',fs[0].name);pkSetImg(c)},function(e){toast(e.message)})});
+$('pkSample').onclick=function(){var b=this;b.disabled=true;smpGet(1).then(function(l){pkSetImg(l[0])}).then(function(){b.disabled=false})};
+[['pkHead','head'],['pkSub','sub'],['pkHandle','handle'],['pkTopic','topic']].forEach(function(p){$(p[0]).oninput=function(){PK[p[1]]=this.value;PK.sampleText=true;if(p[1]==='handle')pkSave();PK.capEdited={};pkPaint()}});
+$('pkHandle').value=PK.handle;$('pkAcc').value=PK.acc;
+$('pkLogoIn').onchange=function(){var f=this.files[0];if(!f)return;readImg(f,600).then(function(c){PK.logo=c;pkPaint()})};
+(function(){var b=$('pkStyle');PKS.forEach(function(s){var x=document.createElement('button');x.className='chip';x.dataset.s=s[0];x.textContent=s[1];x.setAttribute('aria-pressed',PK.style===s[0]?'true':'false');b.appendChild(x)});
+  var tn=$('pkTone');PKTN.forEach(function(s){var x=document.createElement('button');x.className='chip';x.dataset.s=s[0];x.textContent=s[1];x.setAttribute('aria-pressed',PK.tone===s[0]?'true':'false');tn.appendChild(x)});
+  var tg=$('pkTargets');PKT.forEach(function(t){var x=document.createElement('button');x.className='chip';x.dataset.i=t[0];x.setAttribute('aria-pressed','true');x.innerHTML=t[1]+' '+t[2]+'<small>'+t[3]+'×'+t[4]+'</small>';tg.appendChild(x)})})();
+bindChips('pkStyle','data-s',function(v){PK.style=v;pkSave();pkPaint()});
+bindChips('pkTone','data-s',function(v){PK.tone=v;pkSave();PK.capEdited={};pkPaint()});
+$('pkTargets').onclick=function(e){var b=e.target.closest('[data-i]');if(!b)return;var i=b.dataset.i;PK.sel[i]=!PK.sel[i];b.setAttribute('aria-pressed',PK.sel[i]?'true':'false');pkPaint()};
+$('pkSafe').onchange=function(){PK.safe=this.checked;pkPaint()};
+$('pkShuffle').onclick=function(){var ids=PKS.map(function(s){return s[0]}),i=ids.indexOf(PK.style);PK.style=ids[(i+1)%ids.length];pick('pkStyle','data-s',PK.style);
+  if(PK.pal.length>1){var j=(PK.pal.indexOf(PK.acc)+1)%PK.pal.length;PK.acc=PK.pal[j];$('pkAcc').value=PK.acc;PK.accTouched=true}pkSave();pkPaint()};
+$('pkGrid').onclick=function(e){var el=e.target.closest('.pkt');if(!el||!PK.img)return;var t=PKT.filter(function(x){return x[0]===el.dataset.id})[0],cv=el.firstChild,r=cv.getBoundingClientRect();
+  if(PK.aim===t[0]){var f=PK.off[t[0]]||[PK.fx,PK.fy],c=pkCrop(PK.img,t[3],t[4],f),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    PK.off[t[0]]=[Math.max(.02,Math.min(.98,(c[0]+x*c[2])/PK.img.width)),Math.max(.02,Math.min(.98,(c[1]+y*c[3])/PK.img.height))];PK.aim=null;$('pkHint').textContent='Re-aimed. Tap another preview to adjust it too.'}
+  else{PK.aim=t[0];$('pkHint').textContent='Now tap the spot you want centered in this crop.'}
+  pkPaint()};
+$('pkDl').onclick=function(){
+  if(!PK.img){toast('Add a photo first');return}
+  var btn=this,list=PKT.filter(function(t){return PK.sel[t[0]]});if(!list.length){toast('Tick at least one platform');return}
+  btn.disabled=true;var asAim=PK.aim;PK.aim=null;
+  Promise.all(list.map(function(t){var c=document.createElement('canvas');pkDraw(c,t,1);return toBlob(c,'image/jpeg',.93).then(function(b){return b.arrayBuffer().then(function(ab){return{name:t[0]+'-'+t[3]+'x'+t[4]+'.jpg',data:new Uint8Array(ab)}})})}))
+  .then(function(fs){var cp=pkCaps(),txt='';Object.keys(cp).forEach(function(k){if(pkCapMap[k].some(function(id){return PK.sel[id]}))txt+='=== '+cp[k].n+' ===\n'+(PK.cap[k]||cp[k].t)+'\n\n'});
+    fs.push({name:'captions.txt',data:new TextEncoder().encode(txt)});return saveBlob('toolbloom-post-kit.zip',makeZip(fs))})
+  .catch(function(e){toast('Something went wrong: '+e.message)}).then(function(){btn.disabled=false;PK.aim=asAim;pkPaint()});
 };
 
 /* ===== Edit photo ===== */
