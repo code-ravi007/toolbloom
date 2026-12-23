@@ -212,6 +212,7 @@ body.lxOn header,body.lxOn .topbar{visibility:hidden}
 .info .ic{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.info .ic b{display:block;margin-bottom:4px}.info .ic p{margin:0;color:var(--mute);font-size:.9rem}
 .info details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:8px}.info summary{cursor:pointer;font-weight:700}.info details p{margin:8px 0 0;color:var(--mute);font-size:.92rem}
 .info .num{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accsoft);color:var(--acc);font-size:.8rem;margin-right:8px}
+@media(min-width:821px){.layout:not(.lx)>.card.tabbed.stk{position:sticky;top:70px;align-self:start}}
 </style>
 </head>
 <body>
@@ -3088,6 +3089,9 @@ function fillInfo(t,hw){var b=$('toolInfo');if(!b)return;var steps=hw?hw.split('
   var tp=TTIPS[t.id];if(tp)h+='<h2>Tips</h2><div class="ig">'+tp.map(function(x){return '<div class="ic"><p>'+esc(x)+'</p></div>'}).join('')+'</div>';
   var q=[['Is '+t.title+' really free?','Yes. There is no sign-up, no watermark and no daily limit.'],['Are my photos uploaded anywhere?','No. Everything runs inside your browser, so your files never leave your device. You can check this in your browser tools, in the Network tab.'],['Does it work on my phone?','Yes. It works in any modern phone or computer browser, and you can install Toolbloom as an app from the Install button.'],['What size are the files I download?','The preview shows the exact size in pixels. Posts and stories export at full social media size.']];
   h+='<h2>Questions</h2>'+q.map(function(x){return '<details><summary>'+esc(x[0])+'</summary><p>'+esc(x[1])+'</p></details>'}).join('');b.innerHTML=h}
+(function(){var ro=window.ResizeObserver&&new ResizeObserver(function(es){es.forEach(function(e){var c=e.target;c.classList.remove('stk');var f=c.offsetHeight<innerHeight-100;c.classList.toggle('stk',f)})});
+function scan(){document.querySelectorAll('.layout>.card.tabbed').forEach(function(c){if(!c.__ro){c.__ro=1;ro&&ro.observe(c)}})}
+if(ro){scan();window.addEventListener('hashchange',function(){setTimeout(scan,300)});setInterval(scan,1500)}})();
 route();
 window.__t={DS:DS,FD:FD,DF:DF,SC:SC,QS:QS};
 window.__splitter={S:S,loadFile:loadFile,makeZip:makeZip};
