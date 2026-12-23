@@ -220,6 +220,7 @@ body.lxOn header,body.lxOn .topbar{visibility:hidden}
 .layout:not(.lx)>div:last-child>.card:first-child canvas{max-height:30vh!important;min-height:0!important}
 .layout:not(.lx)>div:last-child>.card:first-child .srcwrap canvas{max-height:30vh!important}
 .layout:not(.lx)>.card.tabbed{order:-1}.chip,.tabs button{min-height:40px}.nextbtn{min-height:46px}}
+.startc{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);cursor:pointer;font-weight:600;color:inherit;font-family:inherit}.startc small{color:var(--mute);font-weight:500}.startc:hover{border-color:var(--acc)}#startChips{display:flex;flex-wrap:wrap;gap:10px}
 </style>
 </head>
 <body>
@@ -236,6 +237,7 @@ body.lxOn header,body.lxOn .topbar{visibility:hidden}
     <div class="search"><input type="search" id="tsearch" placeholder="Search tools, e.g. crop, resize, collage" aria-label="Search tools"></div>
     <div class="trust"><span>✓ 100% free</span><span>✓ No sign-up</span><span>✓ Private, runs on your device</span><span>✓ No watermark</span></div>
   </div>
+  <section class="cat" id="starts"><h2>Start with the right size</h2><p class="sub">Pick where you will post. We open the right tool at the exact size.</p><div class="chips" id="startChips"></div></section>
   <section class="cat" id="pop"><h2>Most popular</h2><p class="sub">Start here. These are the tools people use most.</p><div class="cards" id="popular"></div></section>
   <div id="cats"></div>
   <section class="band"><h2>Why Toolbloom</h2><div class="whys" id="whyBox"></div></section>
@@ -623,7 +625,7 @@ body.lxOn header,body.lxOn .topbar{visibility:hidden}
     <div class="card">
       <div class="step"><h2>1 · Format</h2>
         <div class="chips" id="dsFmt">
-          <button class="chip" data-f="post" aria-pressed="true">Post 4:5 · 1080×1350</button><button class="chip" data-f="square" aria-pressed="false">Square · 1080×1080</button><button class="chip" data-f="story" aria-pressed="false">Story 9:16 · 1080×1920</button><button class="chip" data-f="thumb" aria-pressed="false">Thumbnail · 1280×720</button><button class="chip" data-f="poster" aria-pressed="false">Poster A4 · 1240×1754</button><button class="chip" data-f="fbcover" aria-pressed="false">Facebook cover · 1640×624</button><button class="chip" data-f="xhead" aria-pressed="false">X header · 1500×500</button>
+          <button class="chip" data-f="post" aria-pressed="true">Post 4:5 · 1080×1350</button><button class="chip" data-f="square" aria-pressed="false">Square · 1080×1080</button><button class="chip" data-f="story" aria-pressed="false">Story 9:16 · 1080×1920</button><button class="chip" data-f="thumb" aria-pressed="false">Thumbnail · 1280×720</button><button class="chip" data-f="poster" aria-pressed="false">Poster A4 · 1240×1754</button><button class="chip" data-f="fbcover" aria-pressed="false">Facebook cover · 1640×624</button><button class="chip" data-f="xhead" aria-pressed="false">X header · 1500×500</button><button class="chip" data-f="lnbanner" aria-pressed="false">LinkedIn banner · 1584×396</button><button class="chip" data-f="pin" aria-pressed="false">Pinterest pin · 1000×1500</button>
         </div></div>
       <div class="step"><h2>2 · Start from a template</h2><div class="tpls" id="dsTpls"></div></div>
       <div class="step"><h2>3 · Add</h2>
@@ -1300,7 +1302,7 @@ function route(){
   var shown=t.panel;TOOLS.forEach(function(x){if(x.panel&&x.panel!==shown)$(x.panel).classList.add('hidden')});$(shown).classList.remove('hidden');
   var hw=$(shown).dataset.tabs,hx=$('toolHow');hx.innerHTML='';hx.style.display=hw?'none':'';(t.how?t.how:hw?hw.split('|').concat(['Download']):['Add your image','Adjust','Download']).forEach(function(x,i,a){var b=document.createElement('b');b.textContent=(i+1)+' '+x;hx.appendChild(b)});var fr=document.createElement('span');fr.textContent='Free · no login · stays on your device';hx.appendChild(fr);
   $('toolName').textContent=t.title;$('toolH1').textContent=t.h1;$('toolLead').textContent=t.lead;document.title=t.h1+' | Toolbloom';
-  fillInfo(t,hw);var mc=$('moreCards');mc.innerHTML='';TOOLS.filter(function(x){return x.panel&&x.id!==t.id}).slice(0,4).forEach(function(x){mc.appendChild(tCard(x))});
+  fillInfo(t,hw);setTimeout(applyPreset,50);var mc=$('moreCards');mc.innerHTML='';TOOLS.filter(function(x){return x.panel&&x.id!==t.id}).slice(0,4).forEach(function(x){mc.appendChild(tCard(x))});
   [].forEach.call($('tnav').children,function(a){a.classList.remove('on')});
   window.scrollTo(0,0);
   if(t.preset)dsSetFmt(t.preset.fmt,t.preset.tpl);else if(t.panel==='studioTab')dsPaint();
@@ -1992,7 +1994,7 @@ $('plCss').onclick=function(){copyText(':root{\n'+PL.cols.concat(PL.picked).map(
 qPaint();
 
 /* ===== Design studio ===== */
-var DF={post:[1080,1350],square:[1080,1080],story:[1080,1920],thumb:[1280,720],poster:[1240,1754],fbcover:[1640,624],xhead:[1500,500]};
+var DF={post:[1080,1350],square:[1080,1080],story:[1080,1920],thumb:[1280,720],poster:[1240,1754],fbcover:[1640,624],xhead:[1500,500],lnbanner:[1584,396],pin:[1000,1500]};
 var DFONT={sans:'system-ui,-apple-system,"Segoe UI",Roboto,sans-serif',serif:'Georgia,"Times New Roman",serif',impact:'Impact,Haettenschweiler,"Arial Narrow Bold",sans-serif',script:'"Brush Script MT","Segoe Script","Lucida Handwriting",cursive',mono:'ui-monospace,Menlo,Consolas,monospace'};
 var DG=[['#7c3aed','#db2777'],['#f97316','#ec4899'],['#06b6d4','#3b82f6'],['#10b981','#065f46'],['#111827','#4b5563'],['#fde68a','#f59e0b'],['#fbcfe8','#a78bfa'],['#0f172a','#1e3a8a']];
 var DS={fmt:'post',bg:{m:'grad',g:0,solid:'#222222',photo:null,dim:30},els:[],sel:-1,out:'png'};
@@ -3121,6 +3123,10 @@ var HOWTO={
 'fancy-text':[['Type your text','Type a name or caption.'],['Tap Copy','Pick a style you like, then tap Copy.'],['Paste anywhere','Paste it into your bio or post.']],
 'caption-counter':[['Paste your caption','Write or paste your text.'],['Watch the counts','See characters, words and hashtags against each platform limit.'],['Copy it','Copy the finished caption.']],
 'images-to-pdf':[['Add images','Choose pictures. Drag to reorder pages.'],['Pick page size','A4, Letter or fit to image.'],['Download','Save the PDF.']]};
+var STARTS=[['📸','Instagram post','1080×1350','poster-maker','post'],['📱','Instagram story','1080×1920','poster-maker','story'],['🖼️','Instagram carousel','swipe slides','seamless-carousel'],['🧩','Instagram grid','cut into tiles','grid-splitter'],['▶️','YouTube thumbnail','1280×720','poster-maker','thumb'],['📌','Pinterest pin','1000×1500','poster-maker','pin'],['💼','LinkedIn banner','1584×396','poster-maker','lnbanner'],['👍','Facebook cover','1640×624','poster-maker','fbcover'],['𝕏','X header','1500×500','poster-maker','xhead'],['👤','Profile picture','round crop','profile-picture']];
+var PRESET=null;
+(function(){var b=$('startChips');if(!b)return;STARTS.forEach(function(x){var a=document.createElement('button');a.className='startc';a.innerHTML='<span>'+x[0]+'</span>'+esc(x[1])+' <small>'+esc(x[2])+'</small>';a.onclick=function(){PRESET=x;if(location.hash==='#'+x[3])route();else location.hash='#'+x[3]};b.appendChild(a)})})();
+function applyPreset(){if(!PRESET)return;var p=PRESET;PRESET=null;if(p[3]==='poster-maker'&&p[4]){var c=document.querySelector('#dsFmt [data-f='+p[4]+']');if(c)c.click()}}
 function fillInfo(t,hw){var b=$('toolInfo');if(!b)return;var st=HOWTO[t.id];if(!st){var nm=hw?hw.split('|'):['Add your image','Adjust'];st=nm.map(function(x){return [x,'Open the "'+x+'" tab. The preview updates as you change things.']}).concat([['Download','Download your result in one tap. Nothing is uploaded.']])}
   var h='<h2>How to use '+esc(t.title)+'</h2><div class="ig">'+st.map(function(x,i){return '<div class="ic"><b><span class="num">'+(i+1)+'</span>'+esc(x[0])+'</b><p>'+esc(x[1])+'</p></div>'}).join('')+'</div>';
   var tp=TTIPS[t.id];if(tp)h+='<h2>Tips</h2><div class="ig">'+tp.map(function(x){return '<div class="ic"><p>'+esc(x)+'</p></div>'}).join('')+'</div>';
